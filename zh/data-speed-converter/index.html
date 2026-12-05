@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宽带 Mbps ↔ 下载速度 MB/s 与存储容量换算器 | Imuxuan DevTools</title>
+<meta name="description" content="宽带兆数 Mbps 换算真实下载速度 MB/s、文件传输耗时估算与 GB/GiB 大小换算。">
+<link rel="canonical" href="https://tools.imuxuan.com/zh/data-speed-converter/">
+<link rel="alternate" hreflang="en" href="https://tools.imuxuan.com/data-speed-converter/">
+<link rel="alternate" hreflang="zh-CN" href="https://tools.imuxuan.com/zh/data-speed-converter/">
+<link rel="alternate" hreflang="x-default" href="https://tools.imuxuan.com/data-speed-converter/">
+<meta property="og:title" content="宽带 Mbps ↔ 下载速度 MB/s 与存储容量换算器 | Imuxuan DevTools">
+<meta property="og:description" content="宽带兆数 Mbps 换算真实下载速度 MB/s、文件传输耗时估算与 GB/GiB 大小换算。">
+<meta property="og:url" content="https://tools.imuxuan.com/zh/data-speed-converter/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tools.imuxuan.com/apple-touch-icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="宽带 Mbps ↔ 下载速度 MB/s 与存储容量换算器 | Imuxuan DevTools">
+<meta name="twitter:description" content="宽带兆数 Mbps 换算真实下载速度 MB/s、文件传输耗时估算与 GB/GiB 大小换算。">
+<meta name="twitter:image" content="https://tools.imuxuan.com/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="https://tools.imuxuan.com/llms.txt">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261130a">
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261130a">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>(function(){if(localStorage.getItem('imuxuan_tools_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
+<link rel="stylesheet" href="/assets/style.css?v=20261130a">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3NH7JFM');</script>
+<!-- End Google Tag Manager -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6702418077134170" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"宽带 Mbps ↔ MB/s 网速与容量换算","url":"https://tools.imuxuan.com/zh/data-speed-converter/","inLanguage":"zh-CN","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"100M / 千兆宽带实际下载速度是多少 MB/s？","acceptedAnswer":{"@type":"Answer","text":"100M 宽带理论峰值 12.5 MB/s，千兆宽带（1000 Mbps）理论峰值 125 MB/s。"}},{"@type":"Question","name":"为什么 1TB 硬盘电脑里只显示 931G？","acceptedAnswer":{"@type":"Answer","text":"硬盘厂商按十进制 1000 进位（TB），而操作系统常按二进制 1024 进位（GiB），两者换算即差约 7%。"}},{"@type":"Question","name":"云主机买 5M 带宽实际下载多快？","acceptedAnswer":{"@type":"Answer","text":"云服务器 5 Mbps 固定带宽对应约 640 KB/s（0.625 MB/s），高并发静态资源建议搭配 OSS/CDN。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://tools.imuxuan.com/zh/"},{"@type":"ListItem","position":2,"name":"数学与单位换算","item":"https://tools.imuxuan.com/zh/category/math/"},{"@type":"ListItem","position":3,"name":"宽带 Mbps ↔ MB/s 网速与容量换算","item":"https://tools.imuxuan.com/zh/data-speed-converter/"}]}</script>
+<script>var _hmt = _hmt || [];(function() {var hm = document.createElement("script");hm.src = "https://hm.baidu.com/hm.js?e43e40b41d741225ccd9eb34b49f2533";var s = document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm, s);})();</script>
+</head>
+<body data-engine="math-speed">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3NH7JFM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div class="wrap">
+<nav class="nav">
+  <a class="brand" href="/zh"><span class="brand-mark"><svg viewBox="0 0 64 64" fill="none"><path d="M47 16C31 16 18.5 25.5 17 41.5c-.2 2.2 1.4 3.5 3.4 3.5 14.5 0 26.6-10.5 26.6-29z" fill="#fff"/><path d="M16 48c5.5-5.5 14-12.5 24-18.5" stroke="#059669" stroke-width="3.6" stroke-linecap="round"/><path d="M48 44l1.4 3.4L53 48.8l-3.6 1.4L48 53.5l-1.4-3.3L43 48.8l3.6-1.4L48 44z" fill="#fef08a"/></svg></span><span>Imuxuan DevTools</span></a>
+  <div class="nav-links">
+    <a href="/ai-token-calculator/">AI 计费</a>
+    <a href="/zh/vram-calculator/">显存计算</a>
+    <a href="/zh/image-compressor/">图片压缩</a>
+    <a href="/json-formatter/">JSON</a>
+    <a href="https://blog.imuxuan.com/" target="_blank" rel="noopener">技术博客</a>
+    <button id="themeToggle" class="icon-btn" onclick="toggleTheme()" title="Theme" aria-label="Toggle color theme">🌙</button>
+    <a id="langToggle" class="lang-btn" href="/data-speed-converter/">English</a>
+  </div>
+</nav>
+<div class="breadcrumb">
+  <a href="/zh">首页</a><span>/</span>
+  <a href="/zh/category/math/">数学与单位换算</a><span>/</span>
+  <span>宽带 Mbps ↔ MB/s 网速与容量换算</span>
+</div>
+<section class="hero tool-hero">
+  <h1>宽带 Mbps ↔ MB/s 网速与容量换算</h1>
+  <p>把运营商/云主机标称带宽（Mbps/Gbps）换算成实际下载速度（MB/s），并计算大文件传输耗时与进制容量。</p>
+</section>
+<div class="panel" id="tool-root"></div>
+<div class="ad-slot">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6702418077134170" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<div class="panel">
+  <h2>计算原理与使用说明</h2>
+  <p style="color:var(--muted);margin:0">1 字节(Byte) = 8 比特(bit)，因此 100 Mbps 理论极限是 12.5 MB/s（扣除 TCP/IP 协议开销后实际约 11 MB/s）。</p>
+</div>
+<div class="panel">
+  <h2>宽带 / 云服务器带宽与下载速度对照表</h2>
+  <table><thead><tr><th>标称带宽</th><th>理论峰值速度</th><th>实际稳定速度 (~88%)</th><th>下载 10 GB 耗时</th></tr></thead><tbody>
+  <tr><td>5 Mbps (Cloud ECS)</td><td>0.63 MB/s</td><td>~0.55 MB/s</td><td>~5h 3m</td></tr>
+<tr><td>50 Mbps</td><td>6.25 MB/s</td><td>~5.5 MB/s</td><td>~30m 18s</td></tr>
+<tr><td>100 Mbps</td><td>12.5 MB/s</td><td>~11.0 MB/s</td><td>~15m 9s</td></tr>
+<tr><td>500 Mbps</td><td>62.5 MB/s</td><td>~55.0 MB/s</td><td>~3m 2s</td></tr>
+<tr><td>1000 Mbps (1G)</td><td>125 MB/s</td><td>~110 MB/s</td><td>~1m 31s</td></tr>
+  </tbody></table>
+</div>
+<div class="panel">
+  <h2>常见问题</h2>
+  <details class="faq-item" open>
+  <summary>100M / 千兆宽带实际下载速度是多少 MB/s？</summary>
+  <p>100M 宽带理论峰值 12.5 MB/s，千兆宽带（1000 Mbps）理论峰值 125 MB/s。</p>
+</details>
+<details class="faq-item" open>
+  <summary>为什么 1TB 硬盘电脑里只显示 931G？</summary>
+  <p>硬盘厂商按十进制 1000 进位（TB），而操作系统常按二进制 1024 进位（GiB），两者换算即差约 7%。</p>
+</details>
+<details class="faq-item" open>
+  <summary>云主机买 5M 带宽实际下载多快？</summary>
+  <p>云服务器 5 Mbps 固定带宽对应约 640 KB/s（0.625 MB/s），高并发静态资源建议搭配 OSS/CDN。</p>
+</details>
+</div>
+<div class="panel">
+  <h2>相关工具推荐</h2>
+  <div class="grid" style="margin-bottom:0">  <a class="card cat-math" href="/zh/base-converter/" data-cat="math" data-search="base-converter math Math &amp; Units 数学与单位换算 Binary / Octal / Decimal / Hex Converter 二 / 八 / 十 / 十六进制实时互转 Convert binary, octal, decimal, hexadecimal, and arbitrary radix (2–36) numbers using BigInt precision in your browser. 支持超大整数（BigInt）的二进制、八进制、十进制、十六进制与任意进制在线转换工具。 binary octal decimal hex converter base radix bigint">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="16" x2="10" y2="16"/><line x1="14" y1="16" x2="16" y2="16"/></svg></div>
+      <span class="badge">数学与单位换算</span>
+    </div>
+    <h2>二 / 八 / 十 / 十六进制实时互转</h2>
+    <p>支持超大整数（BigInt）的二进制、八进制、十进制、十六进制与任意进制在线转换工具。</p>
+  </a>
+  <a class="card cat-ai" href="/ai-token-calculator/" data-cat="ai" data-search="ai-token-calculator ai AI &amp; LLM AI 与大模型 AI Token Counter &amp; LLM API Cost Calculator AI Token 估算与大模型 API 成本计算器 Estimate input/output tokens and compare API costs across GPT, Claude, Gemini, and DeepSeek. 快速估算中英文文本 Token 数量，并实时对比主流大模型 API 调用成本。 ai token calculator llm api cost gpt claude gemini deepseek">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M5 18l.8 1.8L7.5 20.5l-1.7.7L5 23l-.8-1.8-1.7-.7 1.7-.7L5 18z"/></svg></div>
+      <span class="badge">AI 与大模型</span>
+    </div>
+    <h2>AI Token 估算与大模型 API 成本计算器</h2>
+    <p>快速估算中英文文本 Token 数量，并实时对比主流大模型 API 调用成本。</p>
+  </a>
+  <a class="card cat-design" href="/android-dp-converter/" data-cat="design" data-search="android-dp-converter design Mobile &amp; UI 移动端与 UI Android DP / PX / SP &amp; Screen Density Converter Android DP / PX / SP 与屏幕密度换算 Convert px, dp, and sp across mdpi, hdpi, xhdpi, xxhdpi, and xxxhdpi with smallest-width qualifiers. 一键换算 mdpi 到 xxxhdpi 像素与 dp/sp，附带 sw360dp 等多屏幕适配值。 android dp px sp density converter xxhdpi smallest width">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg></div>
+      <span class="badge">移动端与 UI</span>
+    </div>
+    <h2>Android DP / PX / SP 与屏幕密度换算</h2>
+    <p>一键换算 mdpi 到 xxxhdpi 像素与 dp/sp，附带 sw360dp 等多屏幕适配值。</p>
+  </a>
+  <a class="card cat-dev" href="/json-formatter/" data-cat="dev" data-search="json-formatter dev Developer &amp; Code 开发编码工具 JSON Formatter, Validator &amp; Minifier JSON 格式化、校验与压缩工具 Beautify, validate, sort keys, and minify JSON locally in your browser. 纯本地 JSON 美化、语法校验、键排序与压缩，敏感接口数据不上传。 json formatter validator minifier pretty print">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+      <span class="badge">开发编码工具</span>
+    </div>
+    <h2>JSON 格式化、校验与压缩工具</h2>
+    <p>纯本地 JSON 美化、语法校验、键排序与压缩，敏感接口数据不上传。</p>
+  </a></div>
+</div>
+<footer>
+  <div>&copy; 2009-2026 <a href="https://imuxuan.com/">imuxuan.com</a> &middot; <a href="https://imuxuan.com/archive/">沐暄时光馆</a> &middot; <a href="https://blog.imuxuan.com/">blog.imuxuan.com</a> &middot; <a href="/zh/links/">友情链接</a> &middot; <a href="/about/">关于</a> &middot; <a href="/privacy/">隐私政策</a></div>
+  <div><a href="https://beian.miit.gov.cn/" rel="external nofollow" target="_blank">京ICP备19033033号</a></div>
+</footer>
+</div>
+<script src="/assets/common.js?v=20261130a"></script>
+<script src="/assets/engines/math.js?v=20261130a"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek-R1 &amp; V3 GPU VRAM Calculator (FP8 / INT4 / Q4) | Imuxuan DevTools</title>
+<meta name="description" content="Calculate exact VRAM and GPU cluster sizing for DeepSeek-R1 Distill 7B/14B/32B/70B and 671B MoE across FP8, INT8, and Q4_K_M quantization.">
+<link rel="canonical" href="https://tools.imuxuan.com/deepseek-vram-calculator/">
+<link rel="alternate" hreflang="en" href="https://tools.imuxuan.com/deepseek-vram-calculator/">
+<link rel="alternate" hreflang="zh-CN" href="https://tools.imuxuan.com/zh/deepseek-vram-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://tools.imuxuan.com/deepseek-vram-calculator/">
+<meta property="og:title" content="DeepSeek-R1 &amp; V3 GPU VRAM Calculator (FP8 / INT4 / Q4) | Imuxuan DevTools">
+<meta property="og:description" content="Calculate exact VRAM and GPU cluster sizing for DeepSeek-R1 Distill 7B/14B/32B/70B and 671B MoE across FP8, INT8, and Q4_K_M quantization.">
+<meta property="og:url" content="https://tools.imuxuan.com/deepseek-vram-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tools.imuxuan.com/apple-touch-icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="DeepSeek-R1 &amp; V3 GPU VRAM Calculator (FP8 / INT4 / Q4) | Imuxuan DevTools">
+<meta name="twitter:description" content="Calculate exact VRAM and GPU cluster sizing for DeepSeek-R1 Distill 7B/14B/32B/70B and 671B MoE across FP8, INT8, and Q4_K_M quantization.">
+<meta name="twitter:image" content="https://tools.imuxuan.com/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="https://tools.imuxuan.com/llms.txt">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261130a">
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261130a">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>(function(){if(localStorage.getItem('imuxuan_tools_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
+<link rel="stylesheet" href="/assets/style.css?v=20261130a">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3NH7JFM');</script>
+<!-- End Google Tag Manager -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6702418077134170" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DeepSeek-R1 & V3 GPU VRAM Calculator","url":"https://tools.imuxuan.com/deepseek-vram-calculator/","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much VRAM does DeepSeek-R1 32B need locally?","acceptedAnswer":{"@type":"Answer","text":"In Q4_K_M (~19 GB weights), a single 24GB GPU (RTX 3090/4090) handles 8K–16K context comfortably; 32GB+ VRAM gives generous headroom for 32K context."}},{"@type":"Question","name":"Why does 671B MoE still need huge VRAM if only 37B is active?","acceptedAnswer":{"@type":"Answer","text":"Because the router can dispatch any token to any expert layer dynamically, all expert weights must stay loaded in fast memory to avoid PCIe bottlenecks."}},{"@type":"Question","name":"Does MLA (Multi-head Latent Attention) reduce KV cache?","acceptedAnswer":{"@type":"Answer","text":"Yes. DeepSeek's MLA compresses KV representations significantly compared to standard MHA, making long-context serving far more memory efficient."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tools.imuxuan.com/"},{"@type":"ListItem","position":2,"name":"AI & LLM","item":"https://tools.imuxuan.com/category/ai/"},{"@type":"ListItem","position":3,"name":"DeepSeek-R1 & V3 GPU VRAM Calculator","item":"https://tools.imuxuan.com/deepseek-vram-calculator/"}]}</script>
+<script>var _hmt = _hmt || [];(function() {var hm = document.createElement("script");hm.src = "https://hm.baidu.com/hm.js?e43e40b41d741225ccd9eb34b49f2533";var s = document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm, s);})();</script>
+</head>
+<body data-engine="ai-vram">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3NH7JFM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div class="wrap">
+<nav class="nav">
+  <a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 64 64" fill="none"><path d="M47 16C31 16 18.5 25.5 17 41.5c-.2 2.2 1.4 3.5 3.4 3.5 14.5 0 26.6-10.5 26.6-29z" fill="#fff"/><path d="M16 48c5.5-5.5 14-12.5 24-18.5" stroke="#059669" stroke-width="3.6" stroke-linecap="round"/><path d="M48 44l1.4 3.4L53 48.8l-3.6 1.4L48 53.5l-1.4-3.3L43 48.8l3.6-1.4L48 44z" fill="#fef08a"/></svg></span><span>Imuxuan DevTools</span></a>
+  <div class="nav-links">
+    <a href="/ai-token-calculator/">AI Token</a>
+    <a href="/vram-calculator/">LLM VRAM</a>
+    <a href="/image-compressor/">Image Compress</a>
+    <a href="/json-formatter/">JSON</a>
+    <a href="https://blog.imuxuan.com/" target="_blank" rel="noopener">Tech Blog</a>
+    <button id="themeToggle" class="icon-btn" onclick="toggleTheme()" title="Theme" aria-label="Toggle color theme">🌙</button>
+    <a id="langToggle" class="lang-btn" href="/zh/deepseek-vram-calculator/">中文</a>
+  </div>
+</nav>
+<div class="breadcrumb">
+  <a href="/">Home</a><span>/</span>
+  <a href="/category/ai/">AI &amp; LLM</a><span>/</span>
+  <span>DeepSeek-R1 &amp; V3 GPU VRAM Calculator</span>
+</div>
+<section class="hero tool-hero">
+  <h1>DeepSeek-R1 &amp; V3 GPU VRAM Calculator</h1>
+  <p>Size exact GPU memory for DeepSeek-R1 Distill (7B/14B/32B/70B) and full 671B MoE in FP8, INT4, and Q4_K_M with KV cache.</p>
+</section>
+<div class="panel" id="tool-root"></div>
+<div class="panel" data-affiliate="gpu" style="border-left:4px solid #059669"></div>
+<div class="ad-slot">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6702418077134170" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<div class="panel">
+  <h2>How It Works &amp; Reference</h2>
+  <p style="color:var(--muted);margin:0">DeepSeek-R1 671B uses a Mixture-of-Experts (MoE) architecture: only 37B parameters activate per token, but ALL 671B weights must reside in GPU VRAM (or host RAM for hybrid offload). In native FP8 (~1.05 B/param) full weights require ~700 GB VRAM (e.g., 8x H200 or 16x H100 80GB), while 32B/70B Distill models fit comfortably on 1–2 consumer 24GB GPUs in Q4_K_M.</p>
+</div>
+<div class="panel">
+  <h2>DeepSeek-R1 / V3 Model Sizing Quick Reference</h2>
+  <table><thead><tr><th>Model Variant</th><th>Q4_K_M Weights</th><th>Recommended VRAM</th><th>Typical Hardware</th></tr></thead><tbody>
+  <tr><td>DeepSeek-R1-Distill-7B</td><td>~4.7 GB</td><td>8 GB</td><td>RTX 4060 / 16GB Mac</td></tr>
+<tr><td>DeepSeek-R1-Distill-14B</td><td>~9.0 GB</td><td>12–16 GB</td><td>RTX 4070 Ti / 24GB Mac</td></tr>
+<tr><td>DeepSeek-R1-Distill-32B</td><td>~19.8 GB</td><td>24–32 GB</td><td>1x RTX 4090 / 36GB Mac</td></tr>
+<tr><td>DeepSeek-R1-Distill-70B</td><td>~42.5 GB</td><td>48–64 GB</td><td>2x RTX 4090 / 1x A100 80G</td></tr>
+<tr><td>DeepSeek-R1 / V3 671B (FP8)</td><td>~685 GB</td><td>760–800 GB+</td><td>8x H200 / 16x H100 80G</td></tr>
+  </tbody></table>
+</div>
+<div class="panel">
+  <h2>Frequently Asked Questions</h2>
+  <details class="faq-item" open>
+  <summary>How much VRAM does DeepSeek-R1 32B need locally?</summary>
+  <p>In Q4_K_M (~19 GB weights), a single 24GB GPU (RTX 3090/4090) handles 8K–16K context comfortably; 32GB+ VRAM gives generous headroom for 32K context.</p>
+</details>
+<details class="faq-item" open>
+  <summary>Why does 671B MoE still need huge VRAM if only 37B is active?</summary>
+  <p>Because the router can dispatch any token to any expert layer dynamically, all expert weights must stay loaded in fast memory to avoid PCIe bottlenecks.</p>
+</details>
+<details class="faq-item" open>
+  <summary>Does MLA (Multi-head Latent Attention) reduce KV cache?</summary>
+  <p>Yes. DeepSeek&#x27;s MLA compresses KV representations significantly compared to standard MHA, making long-context serving far more memory efficient.</p>
+</details>
+</div>
+<div class="panel">
+  <h2>Related Tools</h2>
+  <div class="grid" style="margin-bottom:0">  <a class="card cat-ai" href="/ai-token-calculator/" data-cat="ai" data-search="ai-token-calculator ai AI &amp; LLM AI 与大模型 AI Token Counter &amp; LLM API Cost Calculator AI Token 估算与大模型 API 成本计算器 Estimate input/output tokens and compare API costs across GPT, Claude, Gemini, and DeepSeek. 快速估算中英文文本 Token 数量，并实时对比主流大模型 API 调用成本。 ai token calculator llm api cost gpt claude gemini deepseek">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M5 18l.8 1.8L7.5 20.5l-1.7.7L5 23l-.8-1.8-1.7-.7 1.7-.7L5 18z"/></svg></div>
+      <span class="badge">AI &amp; LLM</span>
+    </div>
+    <h2>AI Token Counter &amp; LLM API Cost Calculator</h2>
+    <p>Estimate input/output tokens and compare API costs across GPT, Claude, Gemini, and DeepSeek.</p>
+  </a>
+  <a class="card cat-ai" href="/vram-calculator/" data-cat="ai" data-search="vram-calculator ai AI &amp; LLM AI 与大模型 LLM VRAM &amp; GPU Sizing Calculator 大模型显存 (VRAM) 与云 GPU 选型计算器 Estimate exact GPU VRAM needed to run 7B, 14B, 32B, 70B, or 405B LLMs locally or on cloud GPUs across FP16, INT8, and Q4_K_M quantization. 在线估算 7B/14B/32B/70B 等大模型在 FP16、INT8、Q4 量化下的显存占用，含 KV Cache 与云端 GPU 选型建议。 llm vram calculator gpu memory quantization q4 fp16 llama qwen deepseek">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M5 18l.8 1.8L7.5 20.5l-1.7.7L5 23l-.8-1.8-1.7-.7 1.7-.7L5 18z"/></svg></div>
+      <span class="badge">AI &amp; LLM</span>
+    </div>
+    <h2>LLM VRAM &amp; GPU Sizing Calculator</h2>
+    <p>Estimate exact GPU VRAM needed to run 7B, 14B, 32B, 70B, or 405B LLMs locally or on cloud GPUs across FP16, INT8, and Q4_K_M quantization.</p>
+  </a>
+  <a class="card cat-ai" href="/json-to-schema/" data-cat="ai" data-search="json-to-schema ai AI &amp; LLM AI 与大模型 JSON to Schema / TS / Kotlin / Swift JSON 一键转 JSON Schema / TS / Kotlin / Swift Convert any JSON payload into Draft 2020-12 JSON Schema for LLM Structured Outputs, TypeScript interfaces, Kotlin data classes, or Swift Codable structs locally. 纯本地把 JSON 转换成适用于大模型结构化输出的 JSON Schema，或 TypeScript / Kotlin / Swift 强类型实体代码。 json to json schema typescript kotlin swift generator structured output">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M5 18l.8 1.8L7.5 20.5l-1.7.7L5 23l-.8-1.8-1.7-.7 1.7-.7L5 18z"/></svg></div>
+      <span class="badge">AI &amp; LLM</span>
+    </div>
+    <h2>JSON to Schema / TS / Kotlin / Swift</h2>
+    <p>Convert any JSON payload into Draft 2020-12 JSON Schema for LLM Structured Outputs, TypeScript interfaces, Kotlin data classes, or Swift Codable structs locally.</p>
+  </a>
+  <a class="card cat-ai" href="/llama-vram-calculator/" data-cat="ai" data-search="llama-vram-calculator ai AI &amp; LLM AI 与大模型 Llama &amp; Qwen Local GPU VRAM Calculator Llama / Qwen 本地 Ollama 显存计算器 Calculate GPU VRAM and Apple Silicon unified memory requirements for Llama 3/4 and Qwen 7B, 14B, 32B, and 72B models in Ollama, llama.cpp, and vLLM. 快速估算 Ollama、llama.cpp 与 vLLM 本地部署 Llama 与 Qwen 系列开源模型所需显存与 Apple Silicon 统一内存。 llama 3 vram calculator qwen 32b 72b ollama gpu memory mac unified memory">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M5 18l.8 1.8L7.5 20.5l-1.7.7L5 23l-.8-1.8-1.7-.7 1.7-.7L5 18z"/></svg></div>
+      <span class="badge">AI &amp; LLM</span>
+    </div>
+    <h2>Llama &amp; Qwen Local GPU VRAM Calculator</h2>
+    <p>Calculate GPU VRAM and Apple Silicon unified memory requirements for Llama 3/4 and Qwen 7B, 14B, 32B, and 72B models in Ollama, llama.cpp, and vLLM.</p>
+  </a></div>
+</div>
+<footer>
+  <div>&copy; 2009-2026 <a href="https://imuxuan.com/">imuxuan.com</a> &middot; <a href="https://imuxuan.com/archive/">Archive</a> &middot; <a href="https://blog.imuxuan.com/">blog.imuxuan.com</a> &middot; <a href="/links/">Links</a> &middot; <a href="/about/">About</a> &middot; <a href="/privacy/">Privacy Policy</a></div>
+  <div><a href="https://beian.miit.gov.cn/" rel="external nofollow" target="_blank">京ICP备19033033号</a></div>
+</footer>
+</div>
+<script src="/assets/common.js?v=20261130a"></script>
+<script src="/assets/engines/ai.js?v=20261130a"></script>
+<script src="/assets/affiliate-config.js?v=20261205"></script>
+</body>
+</html>

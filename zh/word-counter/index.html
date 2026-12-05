@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>字数统计、中英字符数与阅读时长估算 | Imuxuan DevTools</title>
+<meta name="description" content="免费中英文字数与字符统计工具，自动区分中文汉字和英文单词，估算阅读时长与 SEO 标题长度。">
+<link rel="canonical" href="https://tools.imuxuan.com/zh/word-counter/">
+<link rel="alternate" hreflang="en" href="https://tools.imuxuan.com/word-counter/">
+<link rel="alternate" hreflang="zh-CN" href="https://tools.imuxuan.com/zh/word-counter/">
+<link rel="alternate" hreflang="x-default" href="https://tools.imuxuan.com/word-counter/">
+<meta property="og:title" content="字数统计、中英字符数与阅读时长估算 | Imuxuan DevTools">
+<meta property="og:description" content="免费中英文字数与字符统计工具，自动区分中文汉字和英文单词，估算阅读时长与 SEO 标题长度。">
+<meta property="og:url" content="https://tools.imuxuan.com/zh/word-counter/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tools.imuxuan.com/apple-touch-icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="字数统计、中英字符数与阅读时长估算 | Imuxuan DevTools">
+<meta name="twitter:description" content="免费中英文字数与字符统计工具，自动区分中文汉字和英文单词，估算阅读时长与 SEO 标题长度。">
+<meta name="twitter:image" content="https://tools.imuxuan.com/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="https://tools.imuxuan.com/llms.txt">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261130a">
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261130a">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>(function(){if(localStorage.getItem('imuxuan_tools_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
+<link rel="stylesheet" href="/assets/style.css?v=20261130a">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3NH7JFM');</script>
+<!-- End Google Tag Manager -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6702418077134170" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"中英文字数、字符与阅读时长统计","url":"https://tools.imuxuan.com/zh/word-counter/","inLanguage":"zh-CN","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"阅读时长是如何估算的？","acceptedAnswer":{"@type":"Answer","text":"按英文每分钟约 220 词、中文每分钟约 400 字的成人平均阅读速度合并计算。"}},{"@type":"Question","name":"SEO 页面描述写多少字合适？","acceptedAnswer":{"@type":"Answer","text":"英文建议 140–160 字符，中文建议 70–80 字，避免在搜索结果中被截断。"}},{"@type":"Question","name":"文章内容会被保存吗？","acceptedAnswer":{"@type":"Answer","text":"不会，全部在浏览器本地内存计算。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://tools.imuxuan.com/zh/"},{"@type":"ListItem","position":2,"name":"SEO 与内容","item":"https://tools.imuxuan.com/zh/category/seo/"},{"@type":"ListItem","position":3,"name":"中英文字数、字符与阅读时长统计","item":"https://tools.imuxuan.com/zh/word-counter/"}]}</script>
+<script>var _hmt = _hmt || [];(function() {var hm = document.createElement("script");hm.src = "https://hm.baidu.com/hm.js?e43e40b41d741225ccd9eb34b49f2533";var s = document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm, s);})();</script>
+</head>
+<body data-engine="seo-word">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3NH7JFM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div class="wrap">
+<nav class="nav">
+  <a class="brand" href="/zh"><span class="brand-mark"><svg viewBox="0 0 64 64" fill="none"><path d="M47 16C31 16 18.5 25.5 17 41.5c-.2 2.2 1.4 3.5 3.4 3.5 14.5 0 26.6-10.5 26.6-29z" fill="#fff"/><path d="M16 48c5.5-5.5 14-12.5 24-18.5" stroke="#059669" stroke-width="3.6" stroke-linecap="round"/><path d="M48 44l1.4 3.4L53 48.8l-3.6 1.4L48 53.5l-1.4-3.3L43 48.8l3.6-1.4L48 44z" fill="#fef08a"/></svg></span><span>Imuxuan DevTools</span></a>
+  <div class="nav-links">
+    <a href="/ai-token-calculator/">AI 计费</a>
+    <a href="/zh/vram-calculator/">显存计算</a>
+    <a href="/zh/image-compressor/">图片压缩</a>
+    <a href="/json-formatter/">JSON</a>
+    <a href="https://blog.imuxuan.com/" target="_blank" rel="noopener">技术博客</a>
+    <button id="themeToggle" class="icon-btn" onclick="toggleTheme()" title="Theme" aria-label="Toggle color theme">🌙</button>
+    <a id="langToggle" class="lang-btn" href="/word-counter/">English</a>
+  </div>
+</nav>
+<div class="breadcrumb">
+  <a href="/zh">首页</a><span>/</span>
+  <a href="/zh/category/seo/">SEO 与内容</a><span>/</span>
+  <span>中英文字数、字符与阅读时长统计</span>
+</div>
+<section class="hero tool-hero">
+  <h1>中英文字数、字符与阅读时长统计</h1>
+  <p>精准统计英文单词、中文汉字、不含空格字符数、段落行数以及预计阅读/演讲时长。</p>
+</section>
+<div class="panel" id="tool-root"></div>
+<div class="ad-slot">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6702418077134170" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<div class="panel">
+  <h2>计算原理与使用说明</h2>
+  <p style="color:var(--muted);margin:0">粘贴文章、技术文档或 SEO Meta 描述，工具会分别统计中文汉字数与英文单词数，给出准确的阅读时长。</p>
+</div>
+<div class="panel">
+  <h2>SEO 与常见平台字数长度限制速查</h2>
+  <table><thead><tr><th>内容位置</th><th>英文建议长度</th><th>中文建议长度</th></tr></thead><tbody>
+  <tr><td>Google Title Tag</td><td>50–60 chars</td><td>25–30 字</td></tr>
+<tr><td>Meta Description</td><td>140–160 chars</td><td>70–80 字</td></tr>
+<tr><td>X (Twitter) Post</td><td>280 chars</td><td>140 字</td></tr>
+  </tbody></table>
+</div>
+<div class="panel">
+  <h2>常见问题</h2>
+  <details class="faq-item" open>
+  <summary>阅读时长是如何估算的？</summary>
+  <p>按英文每分钟约 220 词、中文每分钟约 400 字的成人平均阅读速度合并计算。</p>
+</details>
+<details class="faq-item" open>
+  <summary>SEO 页面描述写多少字合适？</summary>
+  <p>英文建议 140–160 字符，中文建议 70–80 字，避免在搜索结果中被截断。</p>
+</details>
+<details class="faq-item" open>
+  <summary>文章内容会被保存吗？</summary>
+  <p>不会，全部在浏览器本地内存计算。</p>
+</details>
+</div>
+<div class="panel">
+  <h2>相关工具推荐</h2>
+  <div class="grid" style="margin-bottom:0">  <a class="card cat-seo" href="/zh/utm-builder/" data-cat="seo" data-search="utm-builder seo SEO &amp; Content SEO 与内容 GA4 Campaign UTM Link Builder GA4 推广 UTM 参数链接生成器 Generate GA4-compliant UTM tracking URLs with source, medium, campaign, term, and content parameters cleanly encoded. 规范生成 Google Analytics 4 (GA4) 推广追踪 UTM 链接，支持一键复制与参数校验。 utm builder google analytics ga4 campaign url generator">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+      <span class="badge">SEO 与内容</span>
+    </div>
+    <h2>GA4 推广 UTM 参数链接生成器</h2>
+    <p>规范生成 Google Analytics 4 (GA4) 推广追踪 UTM 链接，支持一键复制与参数校验。</p>
+  </a>
+  <a class="card cat-ai" href="/ai-token-calculator/" data-cat="ai" data-search="ai-token-calculator ai AI &amp; LLM AI 与大模型 AI Token Counter &amp; LLM API Cost Calculator AI Token 估算与大模型 API 成本计算器 Estimate input/output tokens and compare API costs across GPT, Claude, Gemini, and DeepSeek. 快速估算中英文文本 Token 数量，并实时对比主流大模型 API 调用成本。 ai token calculator llm api cost gpt claude gemini deepseek">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M5 18l.8 1.8L7.5 20.5l-1.7.7L5 23l-.8-1.8-1.7-.7 1.7-.7L5 18z"/></svg></div>
+      <span class="badge">AI 与大模型</span>
+    </div>
+    <h2>AI Token 估算与大模型 API 成本计算器</h2>
+    <p>快速估算中英文文本 Token 数量，并实时对比主流大模型 API 调用成本。</p>
+  </a>
+  <a class="card cat-design" href="/android-dp-converter/" data-cat="design" data-search="android-dp-converter design Mobile &amp; UI 移动端与 UI Android DP / PX / SP &amp; Screen Density Converter Android DP / PX / SP 与屏幕密度换算 Convert px, dp, and sp across mdpi, hdpi, xhdpi, xxhdpi, and xxxhdpi with smallest-width qualifiers. 一键换算 mdpi 到 xxxhdpi 像素与 dp/sp，附带 sw360dp 等多屏幕适配值。 android dp px sp density converter xxhdpi smallest width">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg></div>
+      <span class="badge">移动端与 UI</span>
+    </div>
+    <h2>Android DP / PX / SP 与屏幕密度换算</h2>
+    <p>一键换算 mdpi 到 xxxhdpi 像素与 dp/sp，附带 sw360dp 等多屏幕适配值。</p>
+  </a>
+  <a class="card cat-dev" href="/json-formatter/" data-cat="dev" data-search="json-formatter dev Developer &amp; Code 开发编码工具 JSON Formatter, Validator &amp; Minifier JSON 格式化、校验与压缩工具 Beautify, validate, sort keys, and minify JSON locally in your browser. 纯本地 JSON 美化、语法校验、键排序与压缩，敏感接口数据不上传。 json formatter validator minifier pretty print">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+      <span class="badge">开发编码工具</span>
+    </div>
+    <h2>JSON 格式化、校验与压缩工具</h2>
+    <p>纯本地 JSON 美化、语法校验、键排序与压缩，敏感接口数据不上传。</p>
+  </a></div>
+</div>
+<footer>
+  <div>&copy; 2009-2026 <a href="https://imuxuan.com/">imuxuan.com</a> &middot; <a href="https://imuxuan.com/archive/">沐暄时光馆</a> &middot; <a href="https://blog.imuxuan.com/">blog.imuxuan.com</a> &middot; <a href="/zh/links/">友情链接</a> &middot; <a href="/about/">关于</a> &middot; <a href="/privacy/">隐私政策</a></div>
+  <div><a href="https://beian.miit.gov.cn/" rel="external nofollow" target="_blank">京ICP备19033033号</a></div>
+</footer>
+</div>
+<script src="/assets/common.js?v=20261130a"></script>
+<script src="/assets/engines/seo.js?v=20261130a"></script>
+</body>
+</html>

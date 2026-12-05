@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>在线 JSON / YAML / 配置文件差异对比工具 (纯本地) | Imuxuan DevTools</title>
+<meta name="description" content="免费在线对比两段 JSON、YAML 或代码文本的逐行差异，高亮新增与删除行，全程本地计算保护隐私。">
+<link rel="canonical" href="https://tools.imuxuan.com/zh/json-diff-checker/">
+<link rel="alternate" hreflang="en" href="https://tools.imuxuan.com/json-diff-checker/">
+<link rel="alternate" hreflang="zh-CN" href="https://tools.imuxuan.com/zh/json-diff-checker/">
+<link rel="alternate" hreflang="x-default" href="https://tools.imuxuan.com/json-diff-checker/">
+<meta property="og:title" content="在线 JSON / YAML / 配置文件差异对比工具 (纯本地) | Imuxuan DevTools">
+<meta property="og:description" content="免费在线对比两段 JSON、YAML 或代码文本的逐行差异，高亮新增与删除行，全程本地计算保护隐私。">
+<meta property="og:url" content="https://tools.imuxuan.com/zh/json-diff-checker/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tools.imuxuan.com/apple-touch-icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="在线 JSON / YAML / 配置文件差异对比工具 (纯本地) | Imuxuan DevTools">
+<meta name="twitter:description" content="免费在线对比两段 JSON、YAML 或代码文本的逐行差异，高亮新增与删除行，全程本地计算保护隐私。">
+<meta name="twitter:image" content="https://tools.imuxuan.com/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="https://tools.imuxuan.com/llms.txt">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261130a">
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261130a">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>(function(){if(localStorage.getItem('imuxuan_tools_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
+<link rel="stylesheet" href="/assets/style.css?v=20261130a">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3NH7JFM');</script>
+<!-- End Google Tag Manager -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6702418077134170" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"JSON / 配置文件在线 Diff 对比工具","url":"https://tools.imuxuan.com/zh/json-diff-checker/","inLanguage":"zh-CN","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"贴生产环境配置或真实接口数据安全吗？","acceptedAnswer":{"@type":"Answer","text":"安全，所有比对逻辑 100% 在本机浏览器执行，不会向网络发送任何字符。"}},{"@type":"Question","name":"压缩成一行的 JSON 怎么对比更清楚？","acceptedAnswer":{"@type":"Answer","text":"先用本站 JSON 格式化工具把两段 JSON 美化并按键名排序，再贴进来做逐行 Diff 效果最佳。"}},{"@type":"Question","name":"支持几千行的配置文件对比吗？","acceptedAnswer":{"@type":"Answer","text":"支持，常规几千行以内的配置文件和代码片段都能毫秒级出结果。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://tools.imuxuan.com/zh/"},{"@type":"ListItem","position":2,"name":"开发编码工具","item":"https://tools.imuxuan.com/zh/category/dev/"},{"@type":"ListItem","position":3,"name":"JSON / 配置文件在线 Diff 对比工具","item":"https://tools.imuxuan.com/zh/json-diff-checker/"}]}</script>
+<script>var _hmt = _hmt || [];(function() {var hm = document.createElement("script");hm.src = "https://hm.baidu.com/hm.js?e43e40b41d741225ccd9eb34b49f2533";var s = document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm, s);})();</script>
+</head>
+<body data-engine="dev-diff">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3NH7JFM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div class="wrap">
+<nav class="nav">
+  <a class="brand" href="/zh"><span class="brand-mark"><svg viewBox="0 0 64 64" fill="none"><path d="M47 16C31 16 18.5 25.5 17 41.5c-.2 2.2 1.4 3.5 3.4 3.5 14.5 0 26.6-10.5 26.6-29z" fill="#fff"/><path d="M16 48c5.5-5.5 14-12.5 24-18.5" stroke="#059669" stroke-width="3.6" stroke-linecap="round"/><path d="M48 44l1.4 3.4L53 48.8l-3.6 1.4L48 53.5l-1.4-3.3L43 48.8l3.6-1.4L48 44z" fill="#fef08a"/></svg></span><span>Imuxuan DevTools</span></a>
+  <div class="nav-links">
+    <a href="/ai-token-calculator/">AI 计费</a>
+    <a href="/zh/vram-calculator/">显存计算</a>
+    <a href="/zh/image-compressor/">图片压缩</a>
+    <a href="/json-formatter/">JSON</a>
+    <a href="https://blog.imuxuan.com/" target="_blank" rel="noopener">技术博客</a>
+    <button id="themeToggle" class="icon-btn" onclick="toggleTheme()" title="Theme" aria-label="Toggle color theme">🌙</button>
+    <a id="langToggle" class="lang-btn" href="/json-diff-checker/">English</a>
+  </div>
+</nav>
+<div class="breadcrumb">
+  <a href="/zh">首页</a><span>/</span>
+  <a href="/zh/category/dev/">开发编码工具</a><span>/</span>
+  <span>JSON / 配置文件在线 Diff 对比工具</span>
+</div>
+<section class="hero tool-hero">
+  <h1>JSON / 配置文件在线 Diff 对比工具</h1>
+  <p>纯本地对比两个 API 返回 JSON、K8s YAML 或线上配置文件的增删改动，敏感生产配置绝不上传。</p>
+</section>
+<div class="panel" id="tool-root"></div>
+<div class="ad-slot">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6702418077134170" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<div class="panel">
+  <h2>计算原理与使用说明</h2>
+  <p style="color:var(--muted);margin:0">左侧贴基准 JSON/配置、右侧贴变更版本，工具即刻用绿色与红色标出逐行增删差异，非常适合排查接口字段回归或核对发版配置变更。</p>
+</div>
+
+<div class="panel">
+  <h2>常见问题</h2>
+  <details class="faq-item" open>
+  <summary>贴生产环境配置或真实接口数据安全吗？</summary>
+  <p>安全，所有比对逻辑 100% 在本机浏览器执行，不会向网络发送任何字符。</p>
+</details>
+<details class="faq-item" open>
+  <summary>压缩成一行的 JSON 怎么对比更清楚？</summary>
+  <p>先用本站 JSON 格式化工具把两段 JSON 美化并按键名排序，再贴进来做逐行 Diff 效果最佳。</p>
+</details>
+<details class="faq-item" open>
+  <summary>支持几千行的配置文件对比吗？</summary>
+  <p>支持，常规几千行以内的配置文件和代码片段都能毫秒级出结果。</p>
+</details>
+</div>
+<div class="panel">
+  <h2>相关工具推荐</h2>
+  <div class="grid" style="margin-bottom:0">  <a class="card cat-dev" href="/json-formatter/" data-cat="dev" data-search="json-formatter dev Developer &amp; Code 开发编码工具 JSON Formatter, Validator &amp; Minifier JSON 格式化、校验与压缩工具 Beautify, validate, sort keys, and minify JSON locally in your browser. 纯本地 JSON 美化、语法校验、键排序与压缩，敏感接口数据不上传。 json formatter validator minifier pretty print">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+      <span class="badge">开发编码工具</span>
+    </div>
+    <h2>JSON 格式化、校验与压缩工具</h2>
+    <p>纯本地 JSON 美化、语法校验、键排序与压缩，敏感接口数据不上传。</p>
+  </a>
+  <a class="card cat-dev" href="/zh/jwt-decoder/" data-cat="dev" data-search="jwt-decoder dev Developer &amp; Code 开发编码工具 JWT Decoder &amp; Claims Inspector JWT Token 本地解析与过期检查 Safely decode JWT (JSON Web Token) headers, claims, and human-readable exp/iat dates locally in your browser. 安全的在线 JWT 解码工具，自动解析 Header、Payload 及 iat/nbf/exp 人类可读时间与过期状态。 jwt decoder json web token inspector claims exp iat">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+      <span class="badge">开发编码工具</span>
+    </div>
+    <h2>JWT Token 本地解析与过期检查</h2>
+    <p>安全的在线 JWT 解码工具，自动解析 Header、Payload 及 iat/nbf/exp 人类可读时间与过期状态。</p>
+  </a>
+  <a class="card cat-dev" href="/zh/base64-url-codec/" data-cat="dev" data-search="base64-url-codec dev Developer &amp; Code 开发编码工具 Base64, Base64URL &amp; URL Codec Base64 / Base64URL / URL 编解码 Encode and decode UTF-8 text using Base64, Base64URL, or URL percent-encoding locally in your browser. 支持中文 UTF-8 的 Base64、Base64URL 和 URL 百分号编码/解码工具，纯本地运行。 base64 encoder decoder base64url url encode decode utf8">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+      <span class="badge">开发编码工具</span>
+    </div>
+    <h2>Base64 / Base64URL / URL 编解码</h2>
+    <p>支持中文 UTF-8 的 Base64、Base64URL 和 URL 百分号编码/解码工具，纯本地运行。</p>
+  </a>
+  <a class="card cat-dev" href="/zh/regex-tester/" data-cat="dev" data-search="regex-tester dev Developer &amp; Code 开发编码工具 JavaScript Regex Tester &amp; Highlighter 正则表达式实时测试与高亮 Test and debug JavaScript regular expressions with real-time match highlighting, capture group extraction, and developer presets. 在线测试正则表达式，支持 g/i/m/u 修饰符、捕获组提取与常见业务规则一键套用。 regex tester regular expression match highlight capture groups">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+      <span class="badge">开发编码工具</span>
+    </div>
+    <h2>正则表达式实时测试与高亮</h2>
+    <p>在线测试正则表达式，支持 g/i/m/u 修饰符、捕获组提取与常见业务规则一键套用。</p>
+  </a></div>
+</div>
+<footer>
+  <div>&copy; 2009-2026 <a href="https://imuxuan.com/">imuxuan.com</a> &middot; <a href="https://imuxuan.com/archive/">沐暄时光馆</a> &middot; <a href="https://blog.imuxuan.com/">blog.imuxuan.com</a> &middot; <a href="/zh/links/">友情链接</a> &middot; <a href="/about/">关于</a> &middot; <a href="/privacy/">隐私政策</a></div>
+  <div><a href="https://beian.miit.gov.cn/" rel="external nofollow" target="_blank">京ICP备19033033号</a></div>
+</footer>
+</div>
+<script src="/assets/common.js?v=20261130a"></script>
+<script src="/assets/engines/dev.js?v=20261130a"></script>
+</body>
+</html>

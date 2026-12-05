@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="imuxuanLeafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="55%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#84cc16"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#imuxuanLeafGrad)"/>
+  <path d="M47 16C31 16 18.5 25.5 17 41.5c-.2 2.2 1.4 3.5 3.4 3.5 14.5 0 26.6-10.5 26.6-29z" fill="#ffffff"/>
+  <path d="M16 48c5.5-5.5 14-12.5 24-18.5" stroke="#059669" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+  <path d="M27 36.5c2.5-1 5.5-1 8-.5M23 41c2.5-.5 5.2-.3 7.5.4" stroke="#059669" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  <path d="M48 44l1.4 3.4L53 48.8l-3.6 1.4L48 53.5l-1.4-3.3L43 48.8l3.6-1.4L48 44z" fill="#fef08a"/>
+</svg>

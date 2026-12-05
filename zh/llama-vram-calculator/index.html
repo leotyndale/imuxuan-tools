@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Llama 3 / 4 与 Qwen 通义千问本地显存计算器 | Imuxuan DevTools</title>
+<meta name="description" content="快速估算 Ollama、llama.cpp 与 vLLM 本地部署 Llama 与 Qwen 系列开源模型所需显存与 Apple Silicon 统一内存。">
+<link rel="canonical" href="https://tools.imuxuan.com/zh/llama-vram-calculator/">
+<link rel="alternate" hreflang="en" href="https://tools.imuxuan.com/llama-vram-calculator/">
+<link rel="alternate" hreflang="zh-CN" href="https://tools.imuxuan.com/zh/llama-vram-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://tools.imuxuan.com/llama-vram-calculator/">
+<meta property="og:title" content="Llama 3 / 4 与 Qwen 通义千问本地显存计算器 | Imuxuan DevTools">
+<meta property="og:description" content="快速估算 Ollama、llama.cpp 与 vLLM 本地部署 Llama 与 Qwen 系列开源模型所需显存与 Apple Silicon 统一内存。">
+<meta property="og:url" content="https://tools.imuxuan.com/zh/llama-vram-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tools.imuxuan.com/apple-touch-icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Llama 3 / 4 与 Qwen 通义千问本地显存计算器 | Imuxuan DevTools">
+<meta name="twitter:description" content="快速估算 Ollama、llama.cpp 与 vLLM 本地部署 Llama 与 Qwen 系列开源模型所需显存与 Apple Silicon 统一内存。">
+<meta name="twitter:image" content="https://tools.imuxuan.com/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="https://tools.imuxuan.com/llms.txt">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261130a">
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261130a">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>(function(){if(localStorage.getItem('imuxuan_tools_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
+<link rel="stylesheet" href="/assets/style.css?v=20261130a">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3NH7JFM');</script>
+<!-- End Google Tag Manager -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6702418077134170" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Llama / Qwen 本地 Ollama 显存计算器","url":"https://tools.imuxuan.com/zh/llama-vram-calculator/","inLanguage":"zh-CN","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"16G 显存能跑 Qwen 32B 吗？","acceptedAnswer":{"@type":"Answer","text":"Q4 权重约 19 GB 无法完全装入 16G 显存；建议改用 14B Q4（约 9 GB）全卡满速运行，或把部分层卸载到内存。"}},{"@type":"Question","name":"Mac 跑 Llama 70B Q4 需要多大内存？","acceptedAnswer":{"@type":"Answer","text":"64 GB 统一内存是跑 70B Q4（约 40 GB 权重加缓冲）的起步门槛，96 GB 或 128 GB 可兼顾日常多任务。"}},{"@type":"Question","name":"Q4_K_M 和 Q8_0 怎么选？","acceptedAnswer":{"@type":"Answer","text":"Q4_K_M 用四分之一显存即可保留约 97–99% 的原版质量，是性价比最优档；显存充裕且重度写代码/做推理时选 Q8_0。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://tools.imuxuan.com/zh/"},{"@type":"ListItem","position":2,"name":"AI 与大模型","item":"https://tools.imuxuan.com/zh/category/ai/"},{"@type":"ListItem","position":3,"name":"Llama / Qwen 本地 Ollama 显存计算器","item":"https://tools.imuxuan.com/zh/llama-vram-calculator/"}]}</script>
+<script>var _hmt = _hmt || [];(function() {var hm = document.createElement("script");hm.src = "https://hm.baidu.com/hm.js?e43e40b41d741225ccd9eb34b49f2533";var s = document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm, s);})();</script>
+</head>
+<body data-engine="ai-vram">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3NH7JFM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div class="wrap">
+<nav class="nav">
+  <a class="brand" href="/zh"><span class="brand-mark"><svg viewBox="0 0 64 64" fill="none"><path d="M47 16C31 16 18.5 25.5 17 41.5c-.2 2.2 1.4 3.5 3.4 3.5 14.5 0 26.6-10.5 26.6-29z" fill="#fff"/><path d="M16 48c5.5-5.5 14-12.5 24-18.5" stroke="#059669" stroke-width="3.6" stroke-linecap="round"/><path d="M48 44l1.4 3.4L53 48.8l-3.6 1.4L48 53.5l-1.4-3.3L43 48.8l3.6-1.4L48 44z" fill="#fef08a"/></svg></span><span>Imuxuan DevTools</span></a>
+  <div class="nav-links">
+    <a href="/ai-token-calculator/">AI 计费</a>
+    <a href="/zh/vram-calculator/">显存计算</a>
+    <a href="/zh/image-compressor/">图片压缩</a>
+    <a href="/json-formatter/">JSON</a>
+    <a href="https://blog.imuxuan.com/" target="_blank" rel="noopener">技术博客</a>
+    <button id="themeToggle" class="icon-btn" onclick="toggleTheme()" title="Theme" aria-label="Toggle color theme">🌙</button>
+    <a id="langToggle" class="lang-btn" href="/llama-vram-calculator/">English</a>
+  </div>
+</nav>
+<div class="breadcrumb">
+  <a href="/zh">首页</a><span>/</span>
+  <a href="/zh/category/ai/">AI 与大模型</a><span>/</span>
+  <span>Llama / Qwen 本地 Ollama 显存计算器</span>
+</div>
+<section class="hero tool-hero">
+  <h1>Llama / Qwen 本地 Ollama 显存计算器</h1>
+  <p>一键评估 Mac 统一内存、RTX 4090 或 A100 能否本地部署 Llama 8B/70B 及 Qwen 14B/32B/72B。</p>
+</section>
+<div class="panel" id="tool-root"></div>
+<div class="ad-slot">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6702418077134170" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<div class="panel">
+  <h2>计算原理与使用说明</h2>
+  <p style="color:var(--muted);margin:0">Apple Silicon Mac 默认可将约 75% 的统一内存分配给 Metal GPU（例如 64 GB 机型可用约 48 GB）；NVIDIA 显卡运行 Ollama 或 vLLM 时建议预留 15% 余量给 CUDA 内核与并发 KV Cache。</p>
+</div>
+<div class="panel">
+  <h2>Llama 与 Qwen 本地部署显存对照表</h2>
+  <table><thead><tr><th>参数规模</th><th>Q4_K_M 显存</th><th>Q8_0 显存</th><th>FP16 显存</th></tr></thead><tbody>
+  <tr><td>8B (Llama 3 / Qwen)</td><td>~6 GB</td><td>~10 GB</td><td>~18 GB</td></tr>
+<tr><td>14B (Qwen 2.5/3)</td><td>~10 GB</td><td>~17 GB</td><td>~31 GB</td></tr>
+<tr><td>32B (Qwen / Coder)</td><td>~22 GB</td><td>~37 GB</td><td>~68 GB</td></tr>
+<tr><td>70B / 72B</td><td>~46 GB</td><td>~78 GB</td><td>~148 GB</td></tr>
+  </tbody></table>
+</div>
+<div class="panel">
+  <h2>常见问题</h2>
+  <details class="faq-item" open>
+  <summary>16G 显存能跑 Qwen 32B 吗？</summary>
+  <p>Q4 权重约 19 GB 无法完全装入 16G 显存；建议改用 14B Q4（约 9 GB）全卡满速运行，或把部分层卸载到内存。</p>
+</details>
+<details class="faq-item" open>
+  <summary>Mac 跑 Llama 70B Q4 需要多大内存？</summary>
+  <p>64 GB 统一内存是跑 70B Q4（约 40 GB 权重加缓冲）的起步门槛，96 GB 或 128 GB 可兼顾日常多任务。</p>
+</details>
+<details class="faq-item" open>
+  <summary>Q4_K_M 和 Q8_0 怎么选？</summary>
+  <p>Q4_K_M 用四分之一显存即可保留约 97–99% 的原版质量，是性价比最优档；显存充裕且重度写代码/做推理时选 Q8_0。</p>
+</details>
+</div>
+<div class="panel">
+  <h2>相关工具推荐</h2>
+  <div class="grid" style="margin-bottom:0">  <a class="card cat-ai" href="/ai-token-calculator/" data-cat="ai" data-search="ai-token-calculator ai AI &amp; LLM AI 与大模型 AI Token Counter &amp; LLM API Cost Calculator AI Token 估算与大模型 API 成本计算器 Estimate input/output tokens and compare API costs across GPT, Claude, Gemini, and DeepSeek. 快速估算中英文文本 Token 数量，并实时对比主流大模型 API 调用成本。 ai token calculator llm api cost gpt claude gemini deepseek">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M5 18l.8 1.8L7.5 20.5l-1.7.7L5 23l-.8-1.8-1.7-.7 1.7-.7L5 18z"/></svg></div>
+      <span class="badge">AI 与大模型</span>
+    </div>
+    <h2>AI Token 估算与大模型 API 成本计算器</h2>
+    <p>快速估算中英文文本 Token 数量，并实时对比主流大模型 API 调用成本。</p>
+  </a>
+  <a class="card cat-ai" href="/zh/vram-calculator/" data-cat="ai" data-search="vram-calculator ai AI &amp; LLM AI 与大模型 LLM VRAM &amp; GPU Sizing Calculator 大模型显存 (VRAM) 与云 GPU 选型计算器 Estimate exact GPU VRAM needed to run 7B, 14B, 32B, 70B, or 405B LLMs locally or on cloud GPUs across FP16, INT8, and Q4_K_M quantization. 在线估算 7B/14B/32B/70B 等大模型在 FP16、INT8、Q4 量化下的显存占用，含 KV Cache 与云端 GPU 选型建议。 llm vram calculator gpu memory quantization q4 fp16 llama qwen deepseek">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M5 18l.8 1.8L7.5 20.5l-1.7.7L5 23l-.8-1.8-1.7-.7 1.7-.7L5 18z"/></svg></div>
+      <span class="badge">AI 与大模型</span>
+    </div>
+    <h2>大模型显存 (VRAM) 与云 GPU 选型计算器</h2>
+    <p>在线估算 7B/14B/32B/70B 等大模型在 FP16、INT8、Q4 量化下的显存占用，含 KV Cache 与云端 GPU 选型建议。</p>
+  </a>
+  <a class="card cat-ai" href="/zh/json-to-schema/" data-cat="ai" data-search="json-to-schema ai AI &amp; LLM AI 与大模型 JSON to Schema / TS / Kotlin / Swift JSON 一键转 JSON Schema / TS / Kotlin / Swift Convert any JSON payload into Draft 2020-12 JSON Schema for LLM Structured Outputs, TypeScript interfaces, Kotlin data classes, or Swift Codable structs locally. 纯本地把 JSON 转换成适用于大模型结构化输出的 JSON Schema，或 TypeScript / Kotlin / Swift 强类型实体代码。 json to json schema typescript kotlin swift generator structured output">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M5 18l.8 1.8L7.5 20.5l-1.7.7L5 23l-.8-1.8-1.7-.7 1.7-.7L5 18z"/></svg></div>
+      <span class="badge">AI 与大模型</span>
+    </div>
+    <h2>JSON 一键转 JSON Schema / TS / Kotlin / Swift</h2>
+    <p>纯本地把 JSON 转换成适用于大模型结构化输出的 JSON Schema，或 TypeScript / Kotlin / Swift 强类型实体代码。</p>
+  </a>
+  <a class="card cat-ai" href="/zh/deepseek-vram-calculator/" data-cat="ai" data-search="deepseek-vram-calculator ai AI &amp; LLM AI 与大模型 DeepSeek-R1 &amp; V3 GPU VRAM Calculator DeepSeek-R1 / V3 显存与部署 GPU 计算器 Calculate exact VRAM and GPU cluster sizing for DeepSeek-R1 Distill 7B/14B/32B/70B and 671B MoE across FP8, INT8, and Q4_K_M quantization. 在线计算 DeepSeek-R1 与 V3 满血版/蒸馏版在 FP8、INT4、Q4 量化下的显存需求与多卡服务器选型方案。 deepseek r1 vram calculator deepseek v3 671b gpu memory fp8 q4 ollama vllm">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M5 18l.8 1.8L7.5 20.5l-1.7.7L5 23l-.8-1.8-1.7-.7 1.7-.7L5 18z"/></svg></div>
+      <span class="badge">AI 与大模型</span>
+    </div>
+    <h2>DeepSeek-R1 / V3 显存与部署 GPU 计算器</h2>
+    <p>在线计算 DeepSeek-R1 与 V3 满血版/蒸馏版在 FP8、INT4、Q4 量化下的显存需求与多卡服务器选型方案。</p>
+  </a></div>
+</div>
+<footer>
+  <div>&copy; 2009-2026 <a href="https://imuxuan.com/">imuxuan.com</a> &middot; <a href="https://imuxuan.com/archive/">沐暄时光馆</a> &middot; <a href="https://blog.imuxuan.com/">blog.imuxuan.com</a> &middot; <a href="/zh/links/">友情链接</a> &middot; <a href="/about/">关于</a> &middot; <a href="/privacy/">隐私政策</a></div>
+  <div><a href="https://beian.miit.gov.cn/" rel="external nofollow" target="_blank">京ICP备19033033号</a></div>
+</footer>
+</div>
+<script src="/assets/common.js?v=20261130a"></script>
+<script src="/assets/engines/ai.js?v=20261130a"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unix Timestamp Converter & Cron Expression Inspector | Imuxuan DevTools</title>
+<meta name="description" content="Convert Unix epoch timestamps (seconds or milliseconds) across UTC, Asia/Shanghai, and US Pacific timezones, plus parse 5-field Cron expressions.">
+<link rel="canonical" href="https://tools.imuxuan.com/timestamp-cron/">
+<meta property="og:title" content="Unix Timestamp Converter & Cron Expression Inspector | Imuxuan DevTools">
+<meta property="og:description" content="Convert Unix epoch timestamps (seconds or milliseconds) across UTC, Asia/Shanghai, and US Pacific timezones, plus parse 5-field Cron expressions.">
+<meta property="og:url" content="https://tools.imuxuan.com/timestamp-cron/">
+<meta property="og:type" content="website">
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="https://tools.imuxuan.com/llms.txt">
+<rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='18' fill='%23ffffff'>I</text></svg>">
+<script>(function(){if(localStorage.getItem('imuxuan_tools_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261127d">
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261127d">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=20261127d">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3NH7JFM');</script>
+<!-- End Google Tag Manager -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6702418077134170" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Unix Timestamp & Cron Inspector","url":"https://tools.imuxuan.com/timestamp-cron/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script>var _hmt = _hmt || [];(function() {var hm = document.createElement("script");hm.src = "https://hm.baidu.com/hm.js?e43e40b41d741225ccd9eb34b49f2533";var s = document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm, s);})();</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3NH7JFM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap">
+<nav class="nav">
+  <a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 64 64" fill="none"><path d="M47 16C31 16 18.5 25.5 17 41.5c-.2 2.2 1.4 3.5 3.4 3.5 14.5 0 26.6-10.5 26.6-29z" fill="#fff"/><path d="M16 48c5.5-5.5 14-12.5 24-18.5" stroke="#059669" stroke-width="3.6" stroke-linecap="round"/><path d="M48 44l1.4 3.4L53 48.8l-3.6 1.4L48 53.5l-1.4-3.3L43 48.8l3.6-1.4L48 44z" fill="#fef08a"/></svg></span><span>Imuxuan DevTools</span></a>
+  <div class="nav-links">
+    <a href="/android-dp-converter/" data-en="Android DP/SP" data-zh="Android DP/SP 换算">Android DP/SP</a>
+    <a href="/ai-token-calculator/" data-en="AI Token Cost" data-zh="AI Token 计费">AI Token Cost</a>
+    <a href="/json-formatter/" data-en="JSON Formatter" data-zh="JSON 格式化">JSON Formatter</a>
+    <a href="/timestamp-cron/" data-en="Timestamp & Cron" data-zh="时间戳 & Cron">Timestamp & Cron</a>
+    <a href="https://blog.imuxuan.com/" target="_blank" rel="noopener" data-en="Tech Blog" data-zh="技术博客">Tech Blog</a>
+    <button id="themeToggle" class="icon-btn" onclick="toggleTheme()" title="Theme" aria-label="Toggle color theme">🌙</button>
+    <button id="langToggle" class="lang-btn" onclick="toggleLang()">中文</button>
+  </div>
+</nav>
+<div class="panel">
+  <h1 style="margin-top:0" data-en="Unix Timestamp & Cron Inspector" data-zh="Unix 时间戳 & Cron 表达式工具">Unix Timestamp &amp; Cron Inspector</h1>
+  <div class="row">
+    <div><label data-en="Unix Timestamp (sec or ms)" data-zh="Unix 时间戳（秒或毫秒）">Unix Timestamp (sec or ms)</label><input id="tsIn" type="text"></div>
+    <div style="display:flex;align-items:flex-end;gap:8px"><button class="btn" onclick="setNow()" data-en="Use Now" data-zh="当前时间">Use Now</button></div>
+  </div>
+  <table id="tsOut"></table>
+  <hr style="border:0;border-top:1px solid var(--border);margin:22px 0">
+  <label data-en="5-Field Cron Expression (min hour dom month dow)" data-zh="5 段式 Cron 表达式（分 时 日 月 周）">5-Field Cron Expression (min hour dom month dow)</label>
+  <div class="row">
+    <div><input id="cronIn" type="text" value="15 * * * *"></div>
+    <div style="display:flex;align-items:center"><span id="cronDesc" class="ok"></span></div>
+  </div>
+</div>
+<div class="ad-slot">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6702418077134170" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer>
+  <div>&copy; 2009-2026 <a href="https://imuxuan.com/">imuxuan.com</a> &middot; <a href="https://blog.imuxuan.com/">blog.imuxuan.com</a> &middot; <a href="/about/" data-en="About" data-zh="关于">About</a> &middot; <a href="/privacy/" data-en="Privacy Policy" data-zh="隐私政策">Privacy Policy</a></div>
+  <div><a href="https://beian.miit.gov.cn/" rel="external nofollow" target="_blank">京ICP备19033033号</a></div>
+</footer>
+</div>
+<script src="/assets/common.js?v=20261127d"></script>
+<script>
+function setNow(){
+  document.getElementById('tsIn').value = Math.floor(Date.now()/1000);
+  renderTs();
+}
+function renderTs(){
+  let raw = document.getElementById('tsIn').value.trim();
+  let num = Number(raw);
+  if (!raw || isNaN(num)) {
+    document.getElementById('tsOut').innerHTML = '<tr><td class="err">Invalid timestamp</td></tr>';
+    return;
+  }
+  let ms = raw.length >= 13 ? num : num * 1000;
+  let d = new Date(ms);
+  const fmt = tz => new Intl.DateTimeFormat('en-CA', {timeZone:tz, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false}).format(d);
+  document.getElementById('tsOut').innerHTML = `
+    <tr><th>ISO-8601 (UTC)</th><td><code>${d.toISOString()}</code></td></tr>
+    <tr><th>Asia/Shanghai (UTC+8)</th><td><code>${fmt('Asia/Shanghai')}</code></td></tr>
+    <tr><th>America/Los_Angeles</th><td><code>${fmt('America/Los_Angeles')}</code></td></tr>
+    <tr><th>Seconds / Milliseconds</th><td><code>${Math.floor(ms/1000)}</code> / <code>${ms}</code></td></tr>`;
+}
+function renderCron(){
+  const parts = document.getElementById('cronIn').value.trim().split(/\s+/);
+  const out = document.getElementById('cronDesc');
+  if (parts.length !== 5) { out.className='err'; out.textContent='Expected 5 fields: min hour day month weekday'; return; }
+  out.className='ok';
+  out.textContent = `min=${parts[0]} | hour=${parts[1]} | day=${parts[2]} | month=${parts[3]} | dow=${parts[4]}`;
+}
+document.getElementById('tsIn').addEventListener('input', renderTs);
+document.getElementById('cronIn').addEventListener('input', renderCron);
+setNow(); renderCron();
+</script>
+</body>
+</html>

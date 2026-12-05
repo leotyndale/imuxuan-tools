@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AWS VPC &amp; Kubernetes Pod CIDR Subnet Planner | Imuxuan DevTools</title>
+<meta name="description" content="Calculate usable IP ranges, subnet masks, and broadcast addresses for AWS VPC, Aliyun VPC, and Kubernetes Pod/Service CIDR blocks locally.">
+<link rel="canonical" href="https://tools.imuxuan.com/aws-vpc-cidr-calculator/">
+<link rel="alternate" hreflang="en" href="https://tools.imuxuan.com/aws-vpc-cidr-calculator/">
+<link rel="alternate" hreflang="zh-CN" href="https://tools.imuxuan.com/zh/aws-vpc-cidr-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://tools.imuxuan.com/aws-vpc-cidr-calculator/">
+<meta property="og:title" content="AWS VPC &amp; Kubernetes Pod CIDR Subnet Planner | Imuxuan DevTools">
+<meta property="og:description" content="Calculate usable IP ranges, subnet masks, and broadcast addresses for AWS VPC, Aliyun VPC, and Kubernetes Pod/Service CIDR blocks locally.">
+<meta property="og:url" content="https://tools.imuxuan.com/aws-vpc-cidr-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tools.imuxuan.com/apple-touch-icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AWS VPC &amp; Kubernetes Pod CIDR Subnet Planner | Imuxuan DevTools">
+<meta name="twitter:description" content="Calculate usable IP ranges, subnet masks, and broadcast addresses for AWS VPC, Aliyun VPC, and Kubernetes Pod/Service CIDR blocks locally.">
+<meta name="twitter:image" content="https://tools.imuxuan.com/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="https://tools.imuxuan.com/llms.txt">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261130a">
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261130a">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>(function(){if(localStorage.getItem('imuxuan_tools_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
+<link rel="stylesheet" href="/assets/style.css?v=20261130a">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3NH7JFM');</script>
+<!-- End Google Tag Manager -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6702418077134170" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AWS VPC & Kubernetes CIDR Planner","url":"https://tools.imuxuan.com/aws-vpc-cidr-calculator/","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many usable IPs are in a /24 AWS VPC subnet?","acceptedAnswer":{"@type":"Answer","text":"A /24 block has 256 total addresses; after AWS reserves 5 system IPs, 251 usable IPs remain."}},{"@type":"Question","name":"What CIDR range is recommended for production VPCs?","acceptedAnswer":{"@type":"Answer","text":"RFC 1918 private blocks (10.0.0.0/16, 172.16.0.0/16, or 192.168.0.0/16) with non-overlapping /20 or /24 subnets per availability zone."}},{"@type":"Question","name":"How should I size Kubernetes Pod CIDRs?","acceptedAnswer":{"@type":"Answer","text":"Ensure Pod CIDR, Service CIDR, and VPC Node CIDR never overlap; a /16 Pod CIDR with /24 per node supports up to 256 nodes and ~110 pods per node."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tools.imuxuan.com/"},{"@type":"ListItem","position":2,"name":"Ops & Network","item":"https://tools.imuxuan.com/category/ops/"},{"@type":"ListItem","position":3,"name":"AWS VPC & Kubernetes CIDR Planner","item":"https://tools.imuxuan.com/aws-vpc-cidr-calculator/"}]}</script>
+<script>var _hmt = _hmt || [];(function() {var hm = document.createElement("script");hm.src = "https://hm.baidu.com/hm.js?e43e40b41d741225ccd9eb34b49f2533";var s = document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm, s);})();</script>
+</head>
+<body data-engine="ops-cidr">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3NH7JFM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div class="wrap">
+<nav class="nav">
+  <a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 64 64" fill="none"><path d="M47 16C31 16 18.5 25.5 17 41.5c-.2 2.2 1.4 3.5 3.4 3.5 14.5 0 26.6-10.5 26.6-29z" fill="#fff"/><path d="M16 48c5.5-5.5 14-12.5 24-18.5" stroke="#059669" stroke-width="3.6" stroke-linecap="round"/><path d="M48 44l1.4 3.4L53 48.8l-3.6 1.4L48 53.5l-1.4-3.3L43 48.8l3.6-1.4L48 44z" fill="#fef08a"/></svg></span><span>Imuxuan DevTools</span></a>
+  <div class="nav-links">
+    <a href="/ai-token-calculator/">AI Token</a>
+    <a href="/vram-calculator/">LLM VRAM</a>
+    <a href="/image-compressor/">Image Compress</a>
+    <a href="/json-formatter/">JSON</a>
+    <a href="https://blog.imuxuan.com/" target="_blank" rel="noopener">Tech Blog</a>
+    <button id="themeToggle" class="icon-btn" onclick="toggleTheme()" title="Theme" aria-label="Toggle color theme">🌙</button>
+    <a id="langToggle" class="lang-btn" href="/zh/aws-vpc-cidr-calculator/">中文</a>
+  </div>
+</nav>
+<div class="breadcrumb">
+  <a href="/">Home</a><span>/</span>
+  <a href="/category/ops/">Ops &amp; Network</a><span>/</span>
+  <span>AWS VPC &amp; Kubernetes CIDR Planner</span>
+</div>
+<section class="hero tool-hero">
+  <h1>AWS VPC &amp; Kubernetes CIDR Planner</h1>
+  <p>Plan RFC 1918 VPC blocks (/16 to /28), calculate usable host IPs (accounting for cloud reserved IPs), and avoid overlapping subnets.</p>
+</section>
+<div class="panel" id="tool-root"></div>
+<div class="panel" data-affiliate="cloud" style="border-left:4px solid #059669"></div>
+<div class="ad-slot">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6702418077134170" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<div class="panel">
+  <h2>How It Works &amp; Reference</h2>
+  <p style="color:var(--muted);margin:0">Remember that cloud providers reserve extra IPs in every subnet beyond standard network and broadcast addresses (AWS reserves 5 IPs per subnet: .0 network, .1 router, .2 DNS, .3 future use, .255 broadcast; Aliyun reserves 4). Always pick a /24 or larger for busy Kubernetes node subnets.</p>
+</div>
+<div class="panel">
+  <h2>Cloud VPC Subnet Usable IP Reference</h2>
+  <table><thead><tr><th>CIDR</th><th>Total IPs</th><th>AWS Usable (-5)</th><th>Aliyun Usable (-4)</th></tr></thead><tbody>
+  <tr><td>/16</td><td>65,536</td><td>65,531</td><td>65,532</td></tr>
+<tr><td>/20</td><td>4,096</td><td>4,091</td><td>4,092</td></tr>
+<tr><td>/24</td><td>256</td><td>251</td><td>252</td></tr>
+<tr><td>/26</td><td>64</td><td>59</td><td>60</td></tr>
+<tr><td>/28</td><td>16</td><td>11</td><td>12</td></tr>
+  </tbody></table>
+</div>
+<div class="panel">
+  <h2>Frequently Asked Questions</h2>
+  <details class="faq-item" open>
+  <summary>How many usable IPs are in a /24 AWS VPC subnet?</summary>
+  <p>A /24 block has 256 total addresses; after AWS reserves 5 system IPs, 251 usable IPs remain.</p>
+</details>
+<details class="faq-item" open>
+  <summary>What CIDR range is recommended for production VPCs?</summary>
+  <p>RFC 1918 private blocks (10.0.0.0/16, 172.16.0.0/16, or 192.168.0.0/16) with non-overlapping /20 or /24 subnets per availability zone.</p>
+</details>
+<details class="faq-item" open>
+  <summary>How should I size Kubernetes Pod CIDRs?</summary>
+  <p>Ensure Pod CIDR, Service CIDR, and VPC Node CIDR never overlap; a /16 Pod CIDR with /24 per node supports up to 256 nodes and ~110 pods per node.</p>
+</details>
+</div>
+<div class="panel">
+  <h2>Related Tools</h2>
+  <div class="grid" style="margin-bottom:0">  <a class="card cat-ops" href="/cidr-subnet-calculator/" data-cat="ops" data-search="cidr-subnet-calculator ops Ops &amp; Network 运维与网络 IPv4 CIDR &amp; Subnet Calculator IPv4 CIDR 子网掩码与网段计算器 Calculate IPv4 CIDR subnet mask, wildcard mask, network/broadcast address, and usable host range for VPC &amp; router setup. 运维与云架构师必备 IPv4 CIDR 子网计算器，精准输出掩码、广播地址、可用主机数与起止 IP。 cidr subnet calculator ipv4 netmask wildcard vpc range">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg></div>
+      <span class="badge">Ops &amp; Network</span>
+    </div>
+    <h2>IPv4 CIDR &amp; Subnet Calculator</h2>
+    <p>Calculate IPv4 CIDR subnet mask, wildcard mask, network/broadcast address, and usable host range for VPC &amp; router setup.</p>
+  </a>
+  <a class="card cat-ops" href="/chmod-calculator/" data-cat="ops" data-search="chmod-calculator ops Ops &amp; Network 运维与网络 Linux Chmod Calculator Linux chmod 文件权限计算器 Interactive Linux chmod permissions calculator converting rwx checkboxes, symbolic strings, and octal modes like 755, 644, and 600. Linux chmod 权限可视化计算器，双向转换 755/644/600 数字权限与 rwxr-xr-x 字符权限。 linux chmod calculator 755 644 600 rwx permissions">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg></div>
+      <span class="badge">Ops &amp; Network</span>
+    </div>
+    <h2>Linux Chmod Calculator</h2>
+    <p>Interactive Linux chmod permissions calculator converting rwx checkboxes, symbolic strings, and octal modes like 755, 644, and 600.</p>
+  </a>
+  <a class="card cat-ai" href="/ai-token-calculator/" data-cat="ai" data-search="ai-token-calculator ai AI &amp; LLM AI 与大模型 AI Token Counter &amp; LLM API Cost Calculator AI Token 估算与大模型 API 成本计算器 Estimate input/output tokens and compare API costs across GPT, Claude, Gemini, and DeepSeek. 快速估算中英文文本 Token 数量，并实时对比主流大模型 API 调用成本。 ai token calculator llm api cost gpt claude gemini deepseek">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M5 18l.8 1.8L7.5 20.5l-1.7.7L5 23l-.8-1.8-1.7-.7 1.7-.7L5 18z"/></svg></div>
+      <span class="badge">AI &amp; LLM</span>
+    </div>
+    <h2>AI Token Counter &amp; LLM API Cost Calculator</h2>
+    <p>Estimate input/output tokens and compare API costs across GPT, Claude, Gemini, and DeepSeek.</p>
+  </a>
+  <a class="card cat-design" href="/android-dp-converter/" data-cat="design" data-search="android-dp-converter design Mobile &amp; UI 移动端与 UI Android DP / PX / SP &amp; Screen Density Converter Android DP / PX / SP 与屏幕密度换算 Convert px, dp, and sp across mdpi, hdpi, xhdpi, xxhdpi, and xxxhdpi with smallest-width qualifiers. 一键换算 mdpi 到 xxxhdpi 像素与 dp/sp，附带 sw360dp 等多屏幕适配值。 android dp px sp density converter xxhdpi smallest width">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg></div>
+      <span class="badge">Mobile &amp; UI</span>
+    </div>
+    <h2>Android DP / PX / SP &amp; Screen Density Converter</h2>
+    <p>Convert px, dp, and sp across mdpi, hdpi, xhdpi, xxhdpi, and xxxhdpi with smallest-width qualifiers.</p>
+  </a></div>
+</div>
+<footer>
+  <div>&copy; 2009-2026 <a href="https://imuxuan.com/">imuxuan.com</a> &middot; <a href="https://imuxuan.com/archive/">Archive</a> &middot; <a href="https://blog.imuxuan.com/">blog.imuxuan.com</a> &middot; <a href="/links/">Links</a> &middot; <a href="/about/">About</a> &middot; <a href="/privacy/">Privacy Policy</a></div>
+  <div><a href="https://beian.miit.gov.cn/" rel="external nofollow" target="_blank">京ICP备19033033号</a></div>
+</footer>
+</div>
+<script src="/assets/common.js?v=20261130a"></script>
+<script src="/assets/engines/ops.js?v=20261130a"></script>
+<script src="/assets/affiliate-config.js?v=20261205"></script>
+</body>
+</html>

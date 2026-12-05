@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gemma-3-27B-IT VRAM Requirements & GPU Calculator (Q4_K_M / FP8 / FP16) | Imuxuan DevTools</title>
+<meta name="description" content="Exact GPU VRAM calculator for Gemma-3-27B-IT (Dense). Q4_K_M needs ~22.3 GB VRAM, FP8/INT8 needs ~37.1 GB, FP16 needs ~67.0 GB. Check RTX 4090, RTX 5090, Mac, and Cloud GPU sizing.">
+<link rel="canonical" href="https://tools.imuxuan.com/vram-calculator/gemma-3-27b/">
+<meta property="og:title" content="Gemma-3-27B-IT VRAM Requirements & GPU Calculator (Q4_K_M / FP8 / FP16) | Imuxuan DevTools">
+<meta property="og:description" content="Exact GPU VRAM calculator for Gemma-3-27B-IT (Dense). Q4_K_M needs ~22.3 GB VRAM, FP8/INT8 needs ~37.1 GB, FP16 needs ~67.0 GB. Check RTX 4090, RTX 5090, Mac, and Cloud GPU sizing.">
+<meta property="og:url" content="https://tools.imuxuan.com/vram-calculator/gemma-3-27b/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tools.imuxuan.com/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261205">
+<link rel="stylesheet" href="/assets/style.css?v=20261205">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T3NH7JFM');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6702418077134170" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tools.imuxuan.com/"}, {"@type": "ListItem", "position": 2, "name": "LLM VRAM Calculator", "item": "https://tools.imuxuan.com/vram-calculator/"}, {"@type": "ListItem", "position": 3, "name": "Gemma-3-27B-IT", "item": "https://tools.imuxuan.com/vram-calculator/gemma-3-27b/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much VRAM does Gemma-3-27B-IT need in Q4_K_M?", "acceptedAnswer": {"@type": "Answer", "text": "Gemma-3-27B-IT requires approximately 15.9 GB for Q4_K_M weights plus 6.4 GB for 8K KV cache and runtime overhead, totaling ~22.3 GB VRAM. Recommended hardware: 1x RTX 3090 or RTX 4090 24GB / 36GB Mac."}}, {"@type": "Question", "name": "Can a single RTX 4090 (24GB) run Gemma-3-27B-IT?", "acceptedAnswer": {"@type": "Answer", "text": "In Q4_K_M at 8K context, Gemma-3-27B-IT uses ~22.3 GB VRAM. Status on a single 24GB RTX 4090: Fits (4K–8K context)."}}, {"@type": "Question", "name": "What is the best cloud GPU for hosting Gemma-3-27B-IT?", "acceptedAnswer": {"@type": "Answer", "text": "For production vLLM or Ollama hosting of Gemma-3-27B-IT (Dense), target 1x RTX 3090 or RTX 4090 24GB / 36GB Mac in 4-bit or 1x L40S / A6000 48GB or 2x RTX 4090 24GB in FP8 on on-demand GPU clouds such as RunPod or Vultr."}}]}</script>
+</head>
+<body data-engine="ai-vram" data-default-params="27.4" data-default-quant="0.58" data-model-name="Gemma-3-27B-IT">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3NH7JFM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div class="wrap">
+<nav class="nav">
+  <a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 64 64" fill="none"><path d="M47 16C31 16 18.5 25.5 17 41.5c-.2 2.2 1.4 3.5 3.4 3.5 14.5 0 26.6-10.5 26.6-29z" fill="#fff"/><path d="M16 48c5.5-5.5 14-12.5 24-18.5" stroke="#059669" stroke-width="3.6" stroke-linecap="round"/><path d="M48 44l1.4 3.4L53 48.8l-3.6 1.4L48 53.5l-1.4-3.3L43 48.8l3.6-1.4L48 44z" fill="#fef08a"/></svg></span><span>Imuxuan DevTools</span></a>
+  <div class="nav-links">
+    <a href="/ai-token-calculator/">AI Token</a>
+    <a href="/vram-calculator/">LLM VRAM</a>
+    <a href="/deepseek-vram-calculator/">DeepSeek VRAM</a>
+    <a href="/aws-vpc-cidr-calculator/">AWS CIDR</a>
+    <button id="themeToggle" class="icon-btn" onclick="toggleTheme()" title="Theme" aria-label="Toggle color theme">🌙</button>
+  </div>
+</nav>
+<div class="breadcrumb">
+  <a href="/">Home</a><span>/</span>
+  <a href="/vram-calculator/">LLM VRAM Calculator</a><span>/</span>
+  <span>Gemma-3-27B-IT</span>
+</div>
+<section class="hero tool-hero">
+  <h1>Gemma-3-27B-IT VRAM Calculator &amp; GPU Sizing</h1>
+  <p>Architecture: <strong>Dense</strong> (27.4B total params · max context 128K). At 8K context, <strong>Q4_K_M needs ~22.3 GB VRAM</strong> (1x RTX 3090 or RTX 4090 24GB / 36GB Mac) and <strong>FP8 needs ~37.1 GB VRAM</strong>.</p>
+</section>
+<div class="panel" id="tool-root"></div>
+<div class="panel" data-affiliate="gpu" style="border-left:4px solid #059669"></div>
+<div class="panel">
+  <h2>Gemma-3-27B-IT Memory Breakdown by Quantization (8K Context, Batch=1)</h2>
+  <table>
+    <thead><tr><th>Precision / Format</th><th>Model Weights</th><th>KV Cache + Overhead</th><th>Total Est. VRAM</th><th>Recommended GPU</th></tr></thead>
+    <tbody>
+      <tr><td><strong>IQ3_XS (3-bit)</strong></td><td>10.4 GB</td><td>5.6 GB</td><td><strong>16.0 GB</strong></td><td>1x RTX 4060 Ti 16GB / RTX 4080 16GB / 24GB Mac</td></tr>
+      <tr><td><strong>Q4_K_M / AWQ (4-bit)</strong></td><td>15.9 GB</td><td>6.4 GB</td><td><strong>22.3 GB</strong></td><td>1x RTX 3090 or RTX 4090 24GB / 36GB Mac</td></tr>
+      <tr><td><strong>FP8 / INT8 (8-bit)</strong></td><td>28.8 GB</td><td>8.3 GB</td><td><strong>37.1 GB</strong></td><td>1x L40S / A6000 48GB or 2x RTX 4090 24GB</td></tr>
+      <tr><td><strong>FP16 / BF16 (16-bit)</strong></td><td>54.8 GB</td><td>12.2 GB</td><td><strong>67.0 GB</strong></td><td>1x A100 80GB / H100 80GB / 128GB Mac Studio</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="panel">
+  <h2>Hardware Compatibility Check (Gemma-3-27B-IT in Q4_K_M ~22.3 GB)</h2>
+  <table>
+    <thead><tr><th>Hardware</th><th>Memory</th><th>Q4_K_M (8K Ctx) Fit</th></tr></thead>
+    <tbody>
+      <tr><td>NVIDIA RTX 3090 / RTX 4090</td><td>24 GB VRAM</td><td>Fits (4K–8K context)</td></tr>
+      <tr><td>NVIDIA RTX 5090</td><td>32 GB VRAM</td><td>Fits comfortably (headroom for 16K–32K ctx)</td></tr>
+      <tr><td>NVIDIA L40S / RTX A6000</td><td>48 GB VRAM</td><td>Fits comfortably (headroom for 16K–32K ctx)</td></tr>
+      <tr><td>NVIDIA A100 / H100 (Single)</td><td>80 GB VRAM</td><td>Fits comfortably (headroom for 16K–32K ctx)</td></tr>
+      <tr><td>Apple Mac Studio (Unified)</td><td>128 GB (approx. 96 GB GPU)</td><td>Fits comfortably (headroom for 16K–32K ctx)</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="panel">
+  <h2>Frequently Asked Questions</h2>
+  <details class="faq-item" open>
+    <summary>How much VRAM does Gemma-3-27B-IT need in Q4_K_M?</summary>
+    <p>Gemma-3-27B-IT requires ~15.9 GB for 4-bit Q4_K_M weights plus ~6.4 GB for 8K KV cache and CUDA runtime overhead, totaling <strong>22.3 GB VRAM</strong>.</p>
+  </details>
+  <details class="faq-item" open>
+    <summary>Can a single RTX 4090 (24GB) run Gemma-3-27B-IT?</summary>
+    <p>Fits (4K–8K context) at Q4_K_M and 8K context. For long-context serving or multi-user concurrency, consider an on-demand 48GB/80GB cloud GPU.</p>
+  </details>
+  <details class="faq-item">
+    <summary>How is VRAM calculated for Dense models?</summary>
+    <p>Total VRAM = (Total Parameters &times; Bytes per Parameter) + (KV Cache per 1K tokens &times; Context &times; Batch) + 15% runtime buffer. Even for Mixture-of-Experts models, all total weights (27.4B) must be loaded in memory.</p>
+  </details>
+</div>
+<div class="ad-slot">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6702418077134170" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<div class="panel">
+  <h2>Compare Other Open-Weight LLM VRAM Guides</h2>
+  <div><a class="tag-pill" href="/vram-calculator/deepseek-r1-1-5b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">DeepSeek-R1-Distill-Qwen-1.5B</a><a class="tag-pill" href="/vram-calculator/deepseek-r1-7b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">DeepSeek-R1-Distill-Qwen-7B</a><a class="tag-pill" href="/vram-calculator/deepseek-r1-8b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">DeepSeek-R1-Distill-Llama-8B</a><a class="tag-pill" href="/vram-calculator/deepseek-r1-14b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">DeepSeek-R1-Distill-Qwen-14B</a><a class="tag-pill" href="/vram-calculator/deepseek-r1-32b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">DeepSeek-R1-Distill-Qwen-32B</a><a class="tag-pill" href="/vram-calculator/qwen-3-8b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">Qwen3-8B</a><a class="tag-pill" href="/vram-calculator/qwen-3-14b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">Qwen3-14B</a><a class="tag-pill" href="/vram-calculator/qwen-3-30b-a3b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">Qwen3-30B-A3B MoE</a><a class="tag-pill" href="/vram-calculator/qwen-3-32b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">Qwen3-32B</a><a class="tag-pill" href="/vram-calculator/qwen-2-5-7b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">Qwen2.5-7B-Instruct</a></div>
+</div>
+<footer class="footer">
+  <span>Imuxuan DevTools · 100% client-side privacy tools</span>
+  <span><a href="/vram-calculator/">All VRAM Guides</a> · <a href="/ai-token-calculator/">AI Token Cost</a> · <a href="/privacy/">Privacy</a></span>
+</footer>
+</div>
+<script src="/assets/common.js?v=20261205"></script>
+<script src="/assets/engines/ai.js?v=20261205"></script>
+<script src="/assets/affiliate-config.js?v=20261205"></script>
+</body>
+</html>

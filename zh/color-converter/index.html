@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HEX / RGB / HSL / Android #AARRGGBB 颜色与对比度工具 | Imuxuan DevTools</title>
+<meta name="description" content="支持 HEX、RGB、HSL 与 Android #AARRGGBB 颜色互转及 WCAG 2.1 无障碍对比度检测。">
+<link rel="canonical" href="https://tools.imuxuan.com/zh/color-converter/">
+<link rel="alternate" hreflang="en" href="https://tools.imuxuan.com/color-converter/">
+<link rel="alternate" hreflang="zh-CN" href="https://tools.imuxuan.com/zh/color-converter/">
+<link rel="alternate" hreflang="x-default" href="https://tools.imuxuan.com/color-converter/">
+<meta property="og:title" content="HEX / RGB / HSL / Android #AARRGGBB 颜色与对比度工具 | Imuxuan DevTools">
+<meta property="og:description" content="支持 HEX、RGB、HSL 与 Android #AARRGGBB 颜色互转及 WCAG 2.1 无障碍对比度检测。">
+<meta property="og:url" content="https://tools.imuxuan.com/zh/color-converter/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tools.imuxuan.com/apple-touch-icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="HEX / RGB / HSL / Android #AARRGGBB 颜色与对比度工具 | Imuxuan DevTools">
+<meta name="twitter:description" content="支持 HEX、RGB、HSL 与 Android #AARRGGBB 颜色互转及 WCAG 2.1 无障碍对比度检测。">
+<meta name="twitter:image" content="https://tools.imuxuan.com/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="https://tools.imuxuan.com/llms.txt">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261130a">
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261130a">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>(function(){if(localStorage.getItem('imuxuan_tools_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
+<link rel="stylesheet" href="/assets/style.css?v=20261130a">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3NH7JFM');</script>
+<!-- End Google Tag Manager -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6702418077134170" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"颜色格式互转 & WCAG 对比度检测","url":"https://tools.imuxuan.com/zh/color-converter/","inLanguage":"zh-CN","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么 Android 的透明色值把透明度写在前面？","acceptedAnswer":{"@type":"Answer","text":"Android 的颜色规范将 Alpha 放在前两位（#AARRGGBB），而 CSS 放在末尾（#RRGGBBAA），本工具同时提供两种格式。"}},{"@type":"Question","name":"WCAG 对比度多少算合格？","acceptedAnswer":{"@type":"Answer","text":"正文普通文字需达到 4.5:1（AA 级）或 7.0:1（AAA 级），大号标题文字达到 3.0:1 即可。"}},{"@type":"Question","name":"支持 #f60 这种三位简写吗？","acceptedAnswer":{"@type":"Answer","text":"支持 3 位、6 位和 8 位十六进制色值。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://tools.imuxuan.com/zh/"},{"@type":"ListItem","position":2,"name":"移动端与 UI","item":"https://tools.imuxuan.com/zh/category/design/"},{"@type":"ListItem","position":3,"name":"颜色格式互转 & WCAG 对比度检测","item":"https://tools.imuxuan.com/zh/color-converter/"}]}</script>
+<script>var _hmt = _hmt || [];(function() {var hm = document.createElement("script");hm.src = "https://hm.baidu.com/hm.js?e43e40b41d741225ccd9eb34b49f2533";var s = document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm, s);})();</script>
+</head>
+<body data-engine="design-color">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3NH7JFM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div class="wrap">
+<nav class="nav">
+  <a class="brand" href="/zh"><span class="brand-mark"><svg viewBox="0 0 64 64" fill="none"><path d="M47 16C31 16 18.5 25.5 17 41.5c-.2 2.2 1.4 3.5 3.4 3.5 14.5 0 26.6-10.5 26.6-29z" fill="#fff"/><path d="M16 48c5.5-5.5 14-12.5 24-18.5" stroke="#059669" stroke-width="3.6" stroke-linecap="round"/><path d="M48 44l1.4 3.4L53 48.8l-3.6 1.4L48 53.5l-1.4-3.3L43 48.8l3.6-1.4L48 44z" fill="#fef08a"/></svg></span><span>Imuxuan DevTools</span></a>
+  <div class="nav-links">
+    <a href="/ai-token-calculator/">AI 计费</a>
+    <a href="/zh/vram-calculator/">显存计算</a>
+    <a href="/zh/image-compressor/">图片压缩</a>
+    <a href="/json-formatter/">JSON</a>
+    <a href="https://blog.imuxuan.com/" target="_blank" rel="noopener">技术博客</a>
+    <button id="themeToggle" class="icon-btn" onclick="toggleTheme()" title="Theme" aria-label="Toggle color theme">🌙</button>
+    <a id="langToggle" class="lang-btn" href="/color-converter/">English</a>
+  </div>
+</nav>
+<div class="breadcrumb">
+  <a href="/zh">首页</a><span>/</span>
+  <a href="/zh/category/design/">移动端与 UI</a><span>/</span>
+  <span>颜色格式互转 &amp; WCAG 对比度检测</span>
+</div>
+<section class="hero tool-hero">
+  <h1>颜色格式互转 &amp; WCAG 对比度检测</h1>
+  <p>一键互转 HEX、RGB、HSL 与 Android #AARRGGBB 带透明度色值，并实时检测文字对比度是否达到 WCAG AA/AAA。</p>
+</section>
+<div class="panel" id="tool-root"></div>
+<div class="ad-slot">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6702418077134170" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<div class="panel">
+  <h2>计算原理与使用说明</h2>
+  <p style="color:var(--muted);margin:0">输入 HEX 色值或使用取色器，可同步调节 Alpha 透明度得到 Android XML 常用的 #AARRGGBB 色值，并实时计算前景色与背景色的 WCAG 对比度。</p>
+</div>
+<div class="panel">
+  <h2>Android #AARRGGBB 透明度十六进制速查表</h2>
+  <table><thead><tr><th>不透明度</th><th>Alpha 前缀</th><th>白色示例</th></tr></thead><tbody>
+  <tr><td>100%</td><td>FF</td><td>#FFFFFFFF</td></tr>
+<tr><td>80%</td><td>CC</td><td>#CCFFFFFF</td></tr>
+<tr><td>60%</td><td>99</td><td>#99FFFFFF</td></tr>
+<tr><td>50%</td><td>80</td><td>#80FFFFFF</td></tr>
+<tr><td>20%</td><td>33</td><td>#33FFFFFF</td></tr>
+<tr><td>0%</td><td>00</td><td>#00FFFFFF</td></tr>
+  </tbody></table>
+</div>
+<div class="panel">
+  <h2>常见问题</h2>
+  <details class="faq-item" open>
+  <summary>为什么 Android 的透明色值把透明度写在前面？</summary>
+  <p>Android 的颜色规范将 Alpha 放在前两位（#AARRGGBB），而 CSS 放在末尾（#RRGGBBAA），本工具同时提供两种格式。</p>
+</details>
+<details class="faq-item" open>
+  <summary>WCAG 对比度多少算合格？</summary>
+  <p>正文普通文字需达到 4.5:1（AA 级）或 7.0:1（AAA 级），大号标题文字达到 3.0:1 即可。</p>
+</details>
+<details class="faq-item" open>
+  <summary>支持 #f60 这种三位简写吗？</summary>
+  <p>支持 3 位、6 位和 8 位十六进制色值。</p>
+</details>
+</div>
+<div class="panel">
+  <h2>相关工具推荐</h2>
+  <div class="grid" style="margin-bottom:0">  <a class="card cat-design" href="/android-dp-converter/" data-cat="design" data-search="android-dp-converter design Mobile &amp; UI 移动端与 UI Android DP / PX / SP &amp; Screen Density Converter Android DP / PX / SP 与屏幕密度换算 Convert px, dp, and sp across mdpi, hdpi, xhdpi, xxhdpi, and xxxhdpi with smallest-width qualifiers. 一键换算 mdpi 到 xxxhdpi 像素与 dp/sp，附带 sw360dp 等多屏幕适配值。 android dp px sp density converter xxhdpi smallest width">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg></div>
+      <span class="badge">移动端与 UI</span>
+    </div>
+    <h2>Android DP / PX / SP 与屏幕密度换算</h2>
+    <p>一键换算 mdpi 到 xxxhdpi 像素与 dp/sp，附带 sw360dp 等多屏幕适配值。</p>
+  </a>
+  <a class="card cat-design" href="/zh/px-to-rem/" data-cat="design" data-search="px-to-rem design Mobile &amp; UI 移动端与 UI CSS PX to REM / EM Converter CSS PX ↔ REM / EM 与间距对照表 Convert CSS px to rem and em based on custom root font-size, complete with a copyable typography &amp; spacing scale. 免费在线 CSS px 与 rem/em 单位双向换算工具，自动生成常用响应式字号和间距对照表。 px to rem converter css em root font size tailwind">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg></div>
+      <span class="badge">移动端与 UI</span>
+    </div>
+    <h2>CSS PX ↔ REM / EM 与间距对照表</h2>
+    <p>免费在线 CSS px 与 rem/em 单位双向换算工具，自动生成常用响应式字号和间距对照表。</p>
+  </a>
+  <a class="card cat-ai" href="/ai-token-calculator/" data-cat="ai" data-search="ai-token-calculator ai AI &amp; LLM AI 与大模型 AI Token Counter &amp; LLM API Cost Calculator AI Token 估算与大模型 API 成本计算器 Estimate input/output tokens and compare API costs across GPT, Claude, Gemini, and DeepSeek. 快速估算中英文文本 Token 数量，并实时对比主流大模型 API 调用成本。 ai token calculator llm api cost gpt claude gemini deepseek">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M5 18l.8 1.8L7.5 20.5l-1.7.7L5 23l-.8-1.8-1.7-.7 1.7-.7L5 18z"/></svg></div>
+      <span class="badge">AI 与大模型</span>
+    </div>
+    <h2>AI Token 估算与大模型 API 成本计算器</h2>
+    <p>快速估算中英文文本 Token 数量，并实时对比主流大模型 API 调用成本。</p>
+  </a>
+  <a class="card cat-dev" href="/json-formatter/" data-cat="dev" data-search="json-formatter dev Developer &amp; Code 开发编码工具 JSON Formatter, Validator &amp; Minifier JSON 格式化、校验与压缩工具 Beautify, validate, sort keys, and minify JSON locally in your browser. 纯本地 JSON 美化、语法校验、键排序与压缩，敏感接口数据不上传。 json formatter validator minifier pretty print">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+      <span class="badge">开发编码工具</span>
+    </div>
+    <h2>JSON 格式化、校验与压缩工具</h2>
+    <p>纯本地 JSON 美化、语法校验、键排序与压缩，敏感接口数据不上传。</p>
+  </a></div>
+</div>
+<footer>
+  <div>&copy; 2009-2026 <a href="https://imuxuan.com/">imuxuan.com</a> &middot; <a href="https://imuxuan.com/archive/">沐暄时光馆</a> &middot; <a href="https://blog.imuxuan.com/">blog.imuxuan.com</a> &middot; <a href="/zh/links/">友情链接</a> &middot; <a href="/about/">关于</a> &middot; <a href="/privacy/">隐私政策</a></div>
+  <div><a href="https://beian.miit.gov.cn/" rel="external nofollow" target="_blank">京ICP备19033033号</a></div>
+</footer>
+</div>
+<script src="/assets/common.js?v=20261130a"></script>
+<script src="/assets/engines/design.js?v=20261130a"></script>
+</body>
+</html>

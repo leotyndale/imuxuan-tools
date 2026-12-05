@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LLM GPU VRAM &amp; Cloud GPU Sizing Calculator | Imuxuan DevTools</title>
+<meta name="description" content="Estimate exact GPU VRAM needed to run 7B, 14B, 32B, 70B, or 405B LLMs locally or on cloud GPUs across FP16, INT8, and Q4_K_M quantization.">
+<link rel="canonical" href="https://tools.imuxuan.com/vram-calculator/">
+<link rel="alternate" hreflang="en" href="https://tools.imuxuan.com/vram-calculator/">
+<link rel="alternate" hreflang="zh-CN" href="https://tools.imuxuan.com/zh/vram-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://tools.imuxuan.com/vram-calculator/">
+<meta property="og:title" content="LLM GPU VRAM &amp; Cloud GPU Sizing Calculator | Imuxuan DevTools">
+<meta property="og:description" content="Estimate exact GPU VRAM needed to run 7B, 14B, 32B, 70B, or 405B LLMs locally or on cloud GPUs across FP16, INT8, and Q4_K_M quantization.">
+<meta property="og:url" content="https://tools.imuxuan.com/vram-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tools.imuxuan.com/apple-touch-icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LLM GPU VRAM &amp; Cloud GPU Sizing Calculator | Imuxuan DevTools">
+<meta name="twitter:description" content="Estimate exact GPU VRAM needed to run 7B, 14B, 32B, 70B, or 405B LLMs locally or on cloud GPUs across FP16, INT8, and Q4_K_M quantization.">
+<meta name="twitter:image" content="https://tools.imuxuan.com/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="https://tools.imuxuan.com/llms.txt">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261130a">
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261130a">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>(function(){if(localStorage.getItem('imuxuan_tools_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
+<link rel="stylesheet" href="/assets/style.css?v=20261130a">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3NH7JFM');</script>
+<!-- End Google Tag Manager -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6702418077134170" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"LLM VRAM & GPU Sizing Calculator","url":"https://tools.imuxuan.com/vram-calculator/","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much VRAM does a 70B model need in Q4?","acceptedAnswer":{"@type":"Answer","text":"At Q4_K_M (~0.55 bytes/param), weights alone take ~38.5 GB. With 8K context and framework overhead, plan for ~46–48 GB VRAM (e.g., 1x A100 80GB or 2x RTX 4090 24GB)."}},{"@type":"Question","name":"Why does context length increase VRAM?","acceptedAnswer":{"@type":"Answer","text":"Every token in the prompt and generation stores Key/Value tensors across all transformer layers and batch size. Increasing context from 4K to 64K multiplies KV cache memory by 16x."}},{"@type":"Question","name":"Is client-side calculation accurate for vLLM and llama.cpp?","acceptedAnswer":{"@type":"Answer","text":"Yes. The estimator models GQA compression and adds a 15% CUDA/vLLM allocator buffer so your deployment won't OOM."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tools.imuxuan.com/"},{"@type":"ListItem","position":2,"name":"AI & LLM","item":"https://tools.imuxuan.com/category/ai/"},{"@type":"ListItem","position":3,"name":"LLM VRAM & GPU Sizing Calculator","item":"https://tools.imuxuan.com/vram-calculator/"}]}</script>
+<script>var _hmt = _hmt || [];(function() {var hm = document.createElement("script");hm.src = "https://hm.baidu.com/hm.js?e43e40b41d741225ccd9eb34b49f2533";var s = document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm, s);})();</script>
+</head>
+<body data-engine="ai-vram">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3NH7JFM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div class="wrap">
+<nav class="nav">
+  <a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 64 64" fill="none"><path d="M47 16C31 16 18.5 25.5 17 41.5c-.2 2.2 1.4 3.5 3.4 3.5 14.5 0 26.6-10.5 26.6-29z" fill="#fff"/><path d="M16 48c5.5-5.5 14-12.5 24-18.5" stroke="#059669" stroke-width="3.6" stroke-linecap="round"/><path d="M48 44l1.4 3.4L53 48.8l-3.6 1.4L48 53.5l-1.4-3.3L43 48.8l3.6-1.4L48 44z" fill="#fef08a"/></svg></span><span>Imuxuan DevTools</span></a>
+  <div class="nav-links">
+    <a href="/ai-token-calculator/">AI Token</a>
+    <a href="/vram-calculator/">LLM VRAM</a>
+    <a href="/image-compressor/">Image Compress</a>
+    <a href="/json-formatter/">JSON</a>
+    <a href="https://blog.imuxuan.com/" target="_blank" rel="noopener">Tech Blog</a>
+    <button id="themeToggle" class="icon-btn" onclick="toggleTheme()" title="Theme" aria-label="Toggle color theme">🌙</button>
+    <a id="langToggle" class="lang-btn" href="/zh/vram-calculator/">中文</a>
+  </div>
+</nav>
+<div class="breadcrumb">
+  <a href="/">Home</a><span>/</span>
+  <a href="/category/ai/">AI &amp; LLM</a><span>/</span>
+  <span>LLM VRAM &amp; GPU Sizing Calculator</span>
+</div>
+<section class="hero tool-hero">
+  <h1>LLM VRAM &amp; GPU Sizing Calculator</h1>
+  <p>Calculate exact GPU memory for weights, KV cache, and context length across FP16, INT8, and Q4 quantization.</p>
+</section>
+<div class="panel" id="tool-root"></div>
+<div class="panel" data-affiliate="gpu" style="border-left:4px solid #059669"></div>
+
+<div class="panel" id="llm-model-directory">
+  <h2>Popular Open-Weight LLM VRAM Guides (42 Models)</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px">
+<a href="/vram-calculator/deepseek-r1-1-5b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">DeepSeek-R1-Distill-Qwen-1.5B</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~3.1 GB</div></a>
+<a href="/vram-calculator/deepseek-r1-7b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">DeepSeek-R1-Distill-Qwen-7B</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~7.2 GB</div></a>
+<a href="/vram-calculator/deepseek-r1-8b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">DeepSeek-R1-Distill-Llama-8B</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~7.4 GB</div></a>
+<a href="/vram-calculator/deepseek-r1-14b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">DeepSeek-R1-Distill-Qwen-14B</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~12.7 GB</div></a>
+<a href="/vram-calculator/deepseek-r1-32b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">DeepSeek-R1-Distill-Qwen-32B</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~25.9 GB</div></a>
+<a href="/vram-calculator/deepseek-r1-70b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">DeepSeek-R1-Distill-Llama-70B</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~52.5 GB</div></a>
+<a href="/vram-calculator/deepseek-r1-671b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">DeepSeek-R1 671B MoE</div><div style="font-size:12px;color:var(--muted)">MoE (37B active) · Q4_K_M ~456.2 GB</div></a>
+<a href="/vram-calculator/deepseek-v3-685b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">DeepSeek-V3 685B MoE</div><div style="font-size:12px;color:var(--muted)">MoE (37B active) · Q4_K_M ~465.5 GB</div></a>
+<a href="/vram-calculator/deepseek-v2-5-236b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">DeepSeek-V2.5 236B MoE</div><div style="font-size:12px;color:var(--muted)">MoE (21B active) · Q4_K_M ~166.0 GB</div></a>
+<a href="/vram-calculator/qwen-3-8b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">Qwen3-8B</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~7.6 GB</div></a>
+<a href="/vram-calculator/qwen-3-14b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">Qwen3-14B</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~12.7 GB</div></a>
+<a href="/vram-calculator/qwen-3-30b-a3b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">Qwen3-30B-A3B MoE</div><div style="font-size:12px;color:var(--muted)">MoE (3.3B active) · Q4_K_M ~24.4 GB</div></a>
+<a href="/vram-calculator/qwen-3-32b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">Qwen3-32B</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~25.9 GB</div></a>
+<a href="/vram-calculator/qwen-3-235b-a22b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">Qwen3-235B-A22B MoE</div><div style="font-size:12px;color:var(--muted)">MoE (22B active) · Q4_K_M ~165.4 GB</div></a>
+<a href="/vram-calculator/qwen-2-5-7b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">Qwen2.5-7B-Instruct</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~7.2 GB</div></a>
+<a href="/vram-calculator/qwen-2-5-14b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">Qwen2.5-14B-Instruct</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~12.7 GB</div></a>
+<a href="/vram-calculator/qwen-2-5-32b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">Qwen2.5-32B-Instruct</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~25.9 GB</div></a>
+<a href="/vram-calculator/qwen-2-5-72b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">Qwen2.5-72B-Instruct</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~53.9 GB</div></a>
+<a href="/vram-calculator/qwen-2-5-coder-32b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">Qwen2.5-Coder-32B-Instruct</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~25.9 GB</div></a>
+<a href="/vram-calculator/qwq-32b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">QwQ-32B Reasoning</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~25.9 GB</div></a>
+<a href="/vram-calculator/llama-4-scout-109b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">Llama-4-Scout 109B MoE</div><div style="font-size:12px;color:var(--muted)">MoE (17B active) · Q4_K_M ~81.3 GB</div></a>
+<a href="/vram-calculator/llama-4-maverick-400b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">Llama-4-Maverick 400B MoE</div><div style="font-size:12px;color:var(--muted)">MoE (17B active) · Q4_K_M ~275.4 GB</div></a>
+<a href="/vram-calculator/llama-3-3-70b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">Llama-3.3-70B-Instruct</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~52.5 GB</div></a>
+<a href="/vram-calculator/llama-3-1-8b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">Llama-3.1-8B-Instruct</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~7.4 GB</div></a>
+<a href="/vram-calculator/llama-3-1-70b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">Llama-3.1-70B-Instruct</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~52.5 GB</div></a>
+<a href="/vram-calculator/llama-3-1-405b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">Llama-3.1-405B-Instruct</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~278.8 GB</div></a>
+<a href="/vram-calculator/gemma-3-4b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">Gemma-3-4B-IT</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~5.0 GB</div></a>
+<a href="/vram-calculator/gemma-3-12b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">Gemma-3-12B-IT</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~11.0 GB</div></a>
+<a href="/vram-calculator/gemma-3-27b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">Gemma-3-27B-IT</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~22.3 GB</div></a>
+<a href="/vram-calculator/mistral-small-3-24b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">Mistral-Small-3 24B</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~20.0 GB</div></a>
+<a href="/vram-calculator/mistral-large-2-123b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">Mistral-Large-2 123B</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~90.7 GB</div></a>
+<a href="/vram-calculator/mixtral-8x7b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">Mixtral-8x7B MoE (46.7B)</div><div style="font-size:12px;color:var(--muted)">MoE (12.9B active) · Q4_K_M ~36.5 GB</div></a>
+<a href="/vram-calculator/mixtral-8x22b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">Mixtral-8x22B MoE (141B)</div><div style="font-size:12px;color:var(--muted)">MoE (39B active) · Q4_K_M ~102.7 GB</div></a>
+<a href="/vram-calculator/codestral-22b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">Codestral-22B</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~18.8 GB</div></a>
+<a href="/vram-calculator/phi-4-14b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">Phi-4 14B</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~12.6 GB</div></a>
+<a href="/vram-calculator/command-r-plus-104b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">Command-R+ 104B</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~78.0 GB</div></a>
+<a href="/vram-calculator/yi-1-5-34b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">Yi-1.5-34B-Chat</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~27.0 GB</div></a>
+<a href="/vram-calculator/glm-4-9b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">GLM-4-9B-Chat</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~8.4 GB</div></a>
+<a href="/vram-calculator/glm-4-32b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">GLM-4-32B</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~25.4 GB</div></a>
+<a href="/vram-calculator/starcoder2-15b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">StarCoder2-15B</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~13.4 GB</div></a>
+<a href="/vram-calculator/olmo-2-32b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">OLMo-2-32B-Instruct</div><div style="font-size:12px;color:var(--muted)">Dense · Q4_K_M ~25.5 GB</div></a>
+<a href="/vram-calculator/minimax-01-456b/" style="display:block;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg)"><div style="font-weight:700;font-size:14px">MiniMax-01 456B MoE</div><div style="font-size:12px;color:var(--muted)">MoE (45.9B active) · Q4_K_M ~312.8 GB</div></a>
+  </div>
+</div>
+<div class="ad-slot">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6702418077134170" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<div class="panel">
+  <h2>How It Works &amp; Reference</h2>
+  <p style="color:var(--muted);margin:0">Total inference VRAM = Model Weights + KV Cache + Activation/Framework Overhead (~15%). Weights scale as Params(B) * BytesPerParam (FP16=2B, INT8=1B, Q4=0.55B). Long contexts (32K–128K) dramatically grow KV cache unless GQA or quantized KV cache is enabled.</p>
+</div>
+<div class="panel">
+  <h2>LLM Inference VRAM Cheat Sheet (8K Context)</h2>
+  <table><thead><tr><th>Model</th><th>FP16 VRAM</th><th>Q4_K_M VRAM</th><th>Recommended GPU</th></tr></thead><tbody>
+  <tr><td>7B / 8B (Llama-3 / Qwen)</td><td>~17 GB</td><td>~6.5 GB</td><td>1x RTX 3060 12G / T4</td></tr>
+<tr><td>14B (Qwen2.5-14B)</td><td>~34 GB</td><td>~11.5 GB</td><td>1x RTX 4090 24G / A10</td></tr>
+<tr><td>32B (DeepSeek-R1-32B)</td><td>~76 GB</td><td>~23.5 GB</td><td>1x 4090 24G / L40S 48G</td></tr>
+<tr><td>70B / 72B (Llama-3 / Qwen)</td><td>~165 GB</td><td>~48 GB</td><td>1x A100 80G / 2x 4090</td></tr>
+  </tbody></table>
+</div>
+<div class="panel">
+  <h2>Frequently Asked Questions</h2>
+  <details class="faq-item" open>
+  <summary>How much VRAM does a 70B model need in Q4?</summary>
+  <p>At Q4_K_M (~0.55 bytes/param), weights alone take ~38.5 GB. With 8K context and framework overhead, plan for ~46–48 GB VRAM (e.g., 1x A100 80GB or 2x RTX 4090 24GB).</p>
+</details>
+<details class="faq-item" open>
+  <summary>Why does context length increase VRAM?</summary>
+  <p>Every token in the prompt and generation stores Key/Value tensors across all transformer layers and batch size. Increasing context from 4K to 64K multiplies KV cache memory by 16x.</p>
+</details>
+<details class="faq-item" open>
+  <summary>Is client-side calculation accurate for vLLM and llama.cpp?</summary>
+  <p>Yes. The estimator models GQA compression and adds a 15% CUDA/vLLM allocator buffer so your deployment won&#x27;t OOM.</p>
+</details>
+</div>
+<div class="panel">
+  <h2>Related Tools</h2>
+  <div class="grid" style="margin-bottom:0">  <a class="card cat-ai" href="/ai-token-calculator/" data-cat="ai" data-search="ai-token-calculator ai AI &amp; LLM AI 与大模型 AI Token Counter &amp; LLM API Cost Calculator AI Token 估算与大模型 API 成本计算器 Estimate input/output tokens and compare API costs across GPT, Claude, Gemini, and DeepSeek. 快速估算中英文文本 Token 数量，并实时对比主流大模型 API 调用成本。 ai token calculator llm api cost gpt claude gemini deepseek">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M5 18l.8 1.8L7.5 20.5l-1.7.7L5 23l-.8-1.8-1.7-.7 1.7-.7L5 18z"/></svg></div>
+      <span class="badge">AI &amp; LLM</span>
+    </div>
+    <h2>AI Token Counter &amp; LLM API Cost Calculator</h2>
+    <p>Estimate input/output tokens and compare API costs across GPT, Claude, Gemini, and DeepSeek.</p>
+  </a>
+  <a class="card cat-ai" href="/json-to-schema/" data-cat="ai" data-search="json-to-schema ai AI &amp; LLM AI 与大模型 JSON to Schema / TS / Kotlin / Swift JSON 一键转 JSON Schema / TS / Kotlin / Swift Convert any JSON payload into Draft 2020-12 JSON Schema for LLM Structured Outputs, TypeScript interfaces, Kotlin data classes, or Swift Codable structs locally. 纯本地把 JSON 转换成适用于大模型结构化输出的 JSON Schema，或 TypeScript / Kotlin / Swift 强类型实体代码。 json to json schema typescript kotlin swift generator structured output">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M5 18l.8 1.8L7.5 20.5l-1.7.7L5 23l-.8-1.8-1.7-.7 1.7-.7L5 18z"/></svg></div>
+      <span class="badge">AI &amp; LLM</span>
+    </div>
+    <h2>JSON to Schema / TS / Kotlin / Swift</h2>
+    <p>Convert any JSON payload into Draft 2020-12 JSON Schema for LLM Structured Outputs, TypeScript interfaces, Kotlin data classes, or Swift Codable structs locally.</p>
+  </a>
+  <a class="card cat-ai" href="/deepseek-vram-calculator/" data-cat="ai" data-search="deepseek-vram-calculator ai AI &amp; LLM AI 与大模型 DeepSeek-R1 &amp; V3 GPU VRAM Calculator DeepSeek-R1 / V3 显存与部署 GPU 计算器 Calculate exact VRAM and GPU cluster sizing for DeepSeek-R1 Distill 7B/14B/32B/70B and 671B MoE across FP8, INT8, and Q4_K_M quantization. 在线计算 DeepSeek-R1 与 V3 满血版/蒸馏版在 FP8、INT4、Q4 量化下的显存需求与多卡服务器选型方案。 deepseek r1 vram calculator deepseek v3 671b gpu memory fp8 q4 ollama vllm">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M5 18l.8 1.8L7.5 20.5l-1.7.7L5 23l-.8-1.8-1.7-.7 1.7-.7L5 18z"/></svg></div>
+      <span class="badge">AI &amp; LLM</span>
+    </div>
+    <h2>DeepSeek-R1 &amp; V3 GPU VRAM Calculator</h2>
+    <p>Calculate exact VRAM and GPU cluster sizing for DeepSeek-R1 Distill 7B/14B/32B/70B and 671B MoE across FP8, INT8, and Q4_K_M quantization.</p>
+  </a>
+  <a class="card cat-ai" href="/llama-vram-calculator/" data-cat="ai" data-search="llama-vram-calculator ai AI &amp; LLM AI 与大模型 Llama &amp; Qwen Local GPU VRAM Calculator Llama / Qwen 本地 Ollama 显存计算器 Calculate GPU VRAM and Apple Silicon unified memory requirements for Llama 3/4 and Qwen 7B, 14B, 32B, and 72B models in Ollama, llama.cpp, and vLLM. 快速估算 Ollama、llama.cpp 与 vLLM 本地部署 Llama 与 Qwen 系列开源模型所需显存与 Apple Silicon 统一内存。 llama 3 vram calculator qwen 32b 72b ollama gpu memory mac unified memory">
+    <div class="card-top">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M5 18l.8 1.8L7.5 20.5l-1.7.7L5 23l-.8-1.8-1.7-.7 1.7-.7L5 18z"/></svg></div>
+      <span class="badge">AI &amp; LLM</span>
+    </div>
+    <h2>Llama &amp; Qwen Local GPU VRAM Calculator</h2>
+    <p>Calculate GPU VRAM and Apple Silicon unified memory requirements for Llama 3/4 and Qwen 7B, 14B, 32B, and 72B models in Ollama, llama.cpp, and vLLM.</p>
+  </a></div>
+</div>
+<footer>
+  <div>&copy; 2009-2026 <a href="https://imuxuan.com/">imuxuan.com</a> &middot; <a href="https://imuxuan.com/archive/">Archive</a> &middot; <a href="https://blog.imuxuan.com/">blog.imuxuan.com</a> &middot; <a href="/links/">Links</a> &middot; <a href="/about/">About</a> &middot; <a href="/privacy/">Privacy Policy</a></div>
+  <div><a href="https://beian.miit.gov.cn/" rel="external nofollow" target="_blank">京ICP备19033033号</a></div>
+</footer>
+</div>
+<script src="/assets/common.js?v=20261130a"></script>
+<script src="/assets/engines/ai.js?v=20261130a"></script>
+<script src="/assets/affiliate-config.js?v=20261205"></script>
+</body>
+</html>

@@ -1,0 +1,422 @@
+[
+  {
+    "slug": "deepseek-r1-1-5b",
+    "name": "DeepSeek-R1-Distill-Qwen-1.5B",
+    "family": "DeepSeek-R1",
+    "params": 1.5,
+    "active": 1.5,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "128K"
+  },
+  {
+    "slug": "deepseek-r1-7b",
+    "name": "DeepSeek-R1-Distill-Qwen-7B",
+    "family": "DeepSeek-R1",
+    "params": 7.6,
+    "active": 7.6,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "128K"
+  },
+  {
+    "slug": "deepseek-r1-8b",
+    "name": "DeepSeek-R1-Distill-Llama-8B",
+    "family": "DeepSeek-R1",
+    "params": 8.0,
+    "active": 8.0,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "128K"
+  },
+  {
+    "slug": "deepseek-r1-14b",
+    "name": "DeepSeek-R1-Distill-Qwen-14B",
+    "family": "DeepSeek-R1",
+    "params": 14.8,
+    "active": 14.8,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "128K"
+  },
+  {
+    "slug": "deepseek-r1-32b",
+    "name": "DeepSeek-R1-Distill-Qwen-32B",
+    "family": "DeepSeek-R1",
+    "params": 32.8,
+    "active": 32.8,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "128K"
+  },
+  {
+    "slug": "deepseek-r1-70b",
+    "name": "DeepSeek-R1-Distill-Llama-70B",
+    "family": "DeepSeek-R1",
+    "params": 70.6,
+    "active": 70.6,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "128K"
+  },
+  {
+    "slug": "deepseek-r1-671b",
+    "name": "DeepSeek-R1 671B MoE",
+    "family": "DeepSeek-R1",
+    "params": 671.0,
+    "active": 37.0,
+    "default_quant": "1.05",
+    "arch": "MoE (37B active)",
+    "ctx": "128K"
+  },
+  {
+    "slug": "deepseek-v3-685b",
+    "name": "DeepSeek-V3 685B MoE",
+    "family": "DeepSeek-V3",
+    "params": 685.0,
+    "active": 37.0,
+    "default_quant": "1.05",
+    "arch": "MoE (37B active)",
+    "ctx": "128K"
+  },
+  {
+    "slug": "deepseek-v2-5-236b",
+    "name": "DeepSeek-V2.5 236B MoE",
+    "family": "DeepSeek",
+    "params": 236.0,
+    "active": 21.0,
+    "default_quant": "0.58",
+    "arch": "MoE (21B active)",
+    "ctx": "128K"
+  },
+  {
+    "slug": "qwen-3-8b",
+    "name": "Qwen3-8B",
+    "family": "Qwen3",
+    "params": 8.2,
+    "active": 8.2,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "128K"
+  },
+  {
+    "slug": "qwen-3-14b",
+    "name": "Qwen3-14B",
+    "family": "Qwen3",
+    "params": 14.8,
+    "active": 14.8,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "128K"
+  },
+  {
+    "slug": "qwen-3-30b-a3b",
+    "name": "Qwen3-30B-A3B MoE",
+    "family": "Qwen3",
+    "params": 30.5,
+    "active": 3.3,
+    "default_quant": "0.58",
+    "arch": "MoE (3.3B active)",
+    "ctx": "128K"
+  },
+  {
+    "slug": "qwen-3-32b",
+    "name": "Qwen3-32B",
+    "family": "Qwen3",
+    "params": 32.8,
+    "active": 32.8,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "128K"
+  },
+  {
+    "slug": "qwen-3-235b-a22b",
+    "name": "Qwen3-235B-A22B MoE",
+    "family": "Qwen3",
+    "params": 235.0,
+    "active": 22.0,
+    "default_quant": "0.58",
+    "arch": "MoE (22B active)",
+    "ctx": "128K"
+  },
+  {
+    "slug": "qwen-2-5-7b",
+    "name": "Qwen2.5-7B-Instruct",
+    "family": "Qwen2.5",
+    "params": 7.6,
+    "active": 7.6,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "128K"
+  },
+  {
+    "slug": "qwen-2-5-14b",
+    "name": "Qwen2.5-14B-Instruct",
+    "family": "Qwen2.5",
+    "params": 14.8,
+    "active": 14.8,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "128K"
+  },
+  {
+    "slug": "qwen-2-5-32b",
+    "name": "Qwen2.5-32B-Instruct",
+    "family": "Qwen2.5",
+    "params": 32.8,
+    "active": 32.8,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "128K"
+  },
+  {
+    "slug": "qwen-2-5-72b",
+    "name": "Qwen2.5-72B-Instruct",
+    "family": "Qwen2.5",
+    "params": 72.7,
+    "active": 72.7,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "128K"
+  },
+  {
+    "slug": "qwen-2-5-coder-32b",
+    "name": "Qwen2.5-Coder-32B-Instruct",
+    "family": "Qwen2.5",
+    "params": 32.8,
+    "active": 32.8,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "128K"
+  },
+  {
+    "slug": "qwq-32b",
+    "name": "QwQ-32B Reasoning",
+    "family": "Qwen",
+    "params": 32.8,
+    "active": 32.8,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "128K"
+  },
+  {
+    "slug": "llama-4-scout-109b",
+    "name": "Llama-4-Scout 109B MoE",
+    "family": "Llama-4",
+    "params": 109.0,
+    "active": 17.0,
+    "default_quant": "0.58",
+    "arch": "MoE (17B active)",
+    "ctx": "10M"
+  },
+  {
+    "slug": "llama-4-maverick-400b",
+    "name": "Llama-4-Maverick 400B MoE",
+    "family": "Llama-4",
+    "params": 400.0,
+    "active": 17.0,
+    "default_quant": "1.05",
+    "arch": "MoE (17B active)",
+    "ctx": "1M"
+  },
+  {
+    "slug": "llama-3-3-70b",
+    "name": "Llama-3.3-70B-Instruct",
+    "family": "Llama-3",
+    "params": 70.6,
+    "active": 70.6,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "128K"
+  },
+  {
+    "slug": "llama-3-1-8b",
+    "name": "Llama-3.1-8B-Instruct",
+    "family": "Llama-3",
+    "params": 8.0,
+    "active": 8.0,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "128K"
+  },
+  {
+    "slug": "llama-3-1-70b",
+    "name": "Llama-3.1-70B-Instruct",
+    "family": "Llama-3",
+    "params": 70.6,
+    "active": 70.6,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "128K"
+  },
+  {
+    "slug": "llama-3-1-405b",
+    "name": "Llama-3.1-405B-Instruct",
+    "family": "Llama-3",
+    "params": 405.0,
+    "active": 405.0,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "128K"
+  },
+  {
+    "slug": "gemma-3-4b",
+    "name": "Gemma-3-4B-IT",
+    "family": "Gemma-3",
+    "params": 4.3,
+    "active": 4.3,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "128K"
+  },
+  {
+    "slug": "gemma-3-12b",
+    "name": "Gemma-3-12B-IT",
+    "family": "Gemma-3",
+    "params": 12.2,
+    "active": 12.2,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "128K"
+  },
+  {
+    "slug": "gemma-3-27b",
+    "name": "Gemma-3-27B-IT",
+    "family": "Gemma-3",
+    "params": 27.4,
+    "active": 27.4,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "128K"
+  },
+  {
+    "slug": "mistral-small-3-24b",
+    "name": "Mistral-Small-3 24B",
+    "family": "Mistral",
+    "params": 24.0,
+    "active": 24.0,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "32K"
+  },
+  {
+    "slug": "mistral-large-2-123b",
+    "name": "Mistral-Large-2 123B",
+    "family": "Mistral",
+    "params": 123.0,
+    "active": 123.0,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "128K"
+  },
+  {
+    "slug": "mixtral-8x7b",
+    "name": "Mixtral-8x7B MoE (46.7B)",
+    "family": "Mistral",
+    "params": 46.7,
+    "active": 12.9,
+    "default_quant": "0.58",
+    "arch": "MoE (12.9B active)",
+    "ctx": "32K"
+  },
+  {
+    "slug": "mixtral-8x22b",
+    "name": "Mixtral-8x22B MoE (141B)",
+    "family": "Mistral",
+    "params": 141.0,
+    "active": 39.0,
+    "default_quant": "0.58",
+    "arch": "MoE (39B active)",
+    "ctx": "64K"
+  },
+  {
+    "slug": "codestral-22b",
+    "name": "Codestral-22B",
+    "family": "Mistral",
+    "params": 22.2,
+    "active": 22.2,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "32K"
+  },
+  {
+    "slug": "phi-4-14b",
+    "name": "Phi-4 14B",
+    "family": "Phi",
+    "params": 14.7,
+    "active": 14.7,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "16K"
+  },
+  {
+    "slug": "command-r-plus-104b",
+    "name": "Command-R+ 104B",
+    "family": "Cohere",
+    "params": 104.0,
+    "active": 104.0,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "128K"
+  },
+  {
+    "slug": "yi-1-5-34b",
+    "name": "Yi-1.5-34B-Chat",
+    "family": "Yi",
+    "params": 34.4,
+    "active": 34.4,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "32K"
+  },
+  {
+    "slug": "glm-4-9b",
+    "name": "GLM-4-9B-Chat",
+    "family": "GLM",
+    "params": 9.4,
+    "active": 9.4,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "128K"
+  },
+  {
+    "slug": "glm-4-32b",
+    "name": "GLM-4-32B",
+    "family": "GLM",
+    "params": 32.0,
+    "active": 32.0,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "128K"
+  },
+  {
+    "slug": "starcoder2-15b",
+    "name": "StarCoder2-15B",
+    "family": "BigCode",
+    "params": 15.9,
+    "active": 15.9,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "16K"
+  },
+  {
+    "slug": "olmo-2-32b",
+    "name": "OLMo-2-32B-Instruct",
+    "family": "AllenAI",
+    "params": 32.2,
+    "active": 32.2,
+    "default_quant": "0.58",
+    "arch": "Dense",
+    "ctx": "4K"
+  },
+  {
+    "slug": "minimax-01-456b",
+    "name": "MiniMax-01 456B MoE",
+    "family": "MiniMax",
+    "params": 456.0,
+    "active": 45.9,
+    "default_quant": "1.05",
+    "arch": "MoE (45.9B active)",
+    "ctx": "4M"
+  }
+]

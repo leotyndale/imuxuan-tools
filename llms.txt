@@ -1,0 +1,54 @@
+# Imuxuan DevTools (tools.imuxuan.com)
+
+Free, privacy-first, client-side utilities for developers, AI engineers, designers, and finance/ops workflows.
+- English Hub: https://tools.imuxuan.com/
+- 中文工具大厅: https://tools.imuxuan.com/zh/
+
+## Categories
+- AI & LLM (AI 与大模型): https://tools.imuxuan.com/category/ai/ | https://tools.imuxuan.com/zh/category/ai/
+- Image & QR (图片与二维码): https://tools.imuxuan.com/category/image/ | https://tools.imuxuan.com/zh/category/image/
+- Developer & Code (开发编码工具): https://tools.imuxuan.com/category/dev/ | https://tools.imuxuan.com/zh/category/dev/
+- Mobile & UI (移动端与 UI): https://tools.imuxuan.com/category/design/ | https://tools.imuxuan.com/zh/category/design/
+- Finance & SaaS (金融与 SaaS): https://tools.imuxuan.com/category/finance/ | https://tools.imuxuan.com/zh/category/finance/
+- Math & Units (数学与单位换算): https://tools.imuxuan.com/category/math/ | https://tools.imuxuan.com/zh/category/math/
+- Time & Cron (时间与 Cron): https://tools.imuxuan.com/category/time/ | https://tools.imuxuan.com/zh/category/time/
+- Ops & Network (运维与网络): https://tools.imuxuan.com/category/ops/ | https://tools.imuxuan.com/zh/category/ops/
+- SEO & Content (SEO 与内容): https://tools.imuxuan.com/category/seo/ | https://tools.imuxuan.com/zh/category/seo/
+- Security & Health (安全与健康效率): https://tools.imuxuan.com/category/life/ | https://tools.imuxuan.com/zh/category/life/
+
+## Tools
+- [AI Token Counter & LLM API Cost Calculator](https://tools.imuxuan.com/ai-token-calculator/): Estimate input/output tokens and compare API costs across GPT, Claude, Gemini, and DeepSeek.
+- [Android DP / PX / SP & Screen Density Converter](https://tools.imuxuan.com/android-dp-converter/): Convert px, dp, and sp across mdpi, hdpi, xhdpi, xxhdpi, and xxxhdpi with smallest-width qualifiers.
+- [JSON Formatter, Validator & Minifier](https://tools.imuxuan.com/json-formatter/): Beautify, validate, sort keys, and minify JSON locally in your browser.
+- [Unix Timestamp & Cron Expression Parser](https://tools.imuxuan.com/timestamp-cron/): Convert epoch seconds/ms to UTC & local time and preview Cron schedules.
+- [LLM VRAM & GPU Sizing Calculator](https://tools.imuxuan.com/vram-calculator/): Estimate exact GPU VRAM needed to run 7B, 14B, 32B, 70B, or 405B LLMs locally or on cloud GPUs across FP16, INT8, and Q4_K_M quantization.
+- [JSON to Schema / TS / Kotlin / Swift](https://tools.imuxuan.com/json-to-schema/): Convert any JSON payload into Draft 2020-12 JSON Schema for LLM Structured Outputs, TypeScript interfaces, Kotlin data classes, or Swift Codable structs locally.
+- [Local Image Compressor & WebP Converter](https://tools.imuxuan.com/image-compressor/): Compress JPG, PNG, and WebP images or convert formats and resize max width locally in your browser without uploading files.
+- [High-DPI QR Code Generator (SVG & PNG)](https://tools.imuxuan.com/qr-generator/): Create permanent, watermark-free QR codes for URLs, Wi-Fi, or plain text in your browser and export crisp SVG or high-resolution PNG.
+- [JWT Decoder & Claims Inspector](https://tools.imuxuan.com/jwt-decoder/): Safely decode JWT (JSON Web Token) headers, claims, and human-readable exp/iat dates locally in your browser.
+- [Base64, Base64URL & URL Codec](https://tools.imuxuan.com/base64-url-codec/): Encode and decode UTF-8 text using Base64, Base64URL, or URL percent-encoding locally in your browser.
+- [JavaScript Regex Tester & Highlighter](https://tools.imuxuan.com/regex-tester/): Test and debug JavaScript regular expressions with real-time match highlighting, capture group extraction, and developer presets.
+- [Text & Code Diff Checker](https://tools.imuxuan.com/text-diff/): Compare two text blocks, config files, or code snippets line-by-line with added/removed highlighting in your browser.
+- [Color Converter & WCAG Contrast Checker](https://tools.imuxuan.com/color-converter/): Convert CSS HEX, RGB, HSL, and Android #AARRGGBB color codes and verify WCAG 2.1 AA/AAA text contrast ratios.
+- [CSS PX to REM / EM Converter](https://tools.imuxuan.com/px-to-rem/): Convert CSS px to rem and em based on custom root font-size, complete with a copyable typography & spacing scale.
+- [Compound Interest & DCA Calculator](https://tools.imuxuan.com/compound-interest-calculator/): Calculate compound interest with monthly contributions, compounding frequency, and a full year-by-year breakdown table.
+- [SaaS Unit Economics & Margin Calculator](https://tools.imuxuan.com/saas-margin-calculator/): Calculate SaaS MRR, ARR, gross margin %, LTV, LTV:CAC ratio, and CAC payback period from active subscribers and churn.
+- [Network Speed & Data Size Converter](https://tools.imuxuan.com/data-speed-converter/): Convert Mbps and Gbps bandwidth into MB/s download speeds, estimate file transfer time, and convert decimal GB vs binary GiB.
+- [Binary / Octal / Decimal / Hex Converter](https://tools.imuxuan.com/base-converter/): Convert binary, octal, decimal, hexadecimal, and arbitrary radix (2–36) numbers using BigInt precision in your browser.
+- [World Timezone & Meeting Converter](https://tools.imuxuan.com/timezone-converter/): Convert times across UTC, China (CST), US Pacific/Eastern, UK, Europe, and Japan with automatic Daylight Saving Time.
+- [IPv4 CIDR & Subnet Calculator](https://tools.imuxuan.com/cidr-subnet-calculator/): Calculate IPv4 CIDR subnet mask, wildcard mask, network/broadcast address, and usable host range for VPC & router setup.
+- [Linux Chmod Calculator](https://tools.imuxuan.com/chmod-calculator/): Interactive Linux chmod permissions calculator converting rwx checkboxes, symbolic strings, and octal modes like 755, 644, and 600.
+- [Word, Character & Reading Time Counter](https://tools.imuxuan.com/word-counter/): Free online word counter, CJK character counter, and reading time calculator for writers, SEO editors, and developers.
+- [GA4 Campaign UTM Link Builder](https://tools.imuxuan.com/utm-builder/): Generate GA4-compliant UTM tracking URLs with source, medium, campaign, term, and content parameters cleanly encoded.
+- [Password, UUID v4 & WebCrypto Hash](https://tools.imuxuan.com/password-hash-generator/): Generate cryptographically secure passwords, UUID v4 identifiers, and SHA-256/SHA-512 hashes locally via WebCrypto.
+- [BMI, BMR & TDEE Calorie Calculator](https://tools.imuxuan.com/bmi-tdee-calculator/): Calculate BMI, BMR (Mifflin-St Jeor), and TDEE daily calories for weight loss, maintenance, or muscle gain.
+- [DeepSeek-R1 & V3 GPU VRAM Calculator](https://tools.imuxuan.com/deepseek-vram-calculator/): Calculate exact VRAM and GPU cluster sizing for DeepSeek-R1 Distill 7B/14B/32B/70B and 671B MoE across FP8, INT8, and Q4_K_M quantization.
+- [Llama & Qwen Local GPU VRAM Calculator](https://tools.imuxuan.com/llama-vram-calculator/): Calculate GPU VRAM and Apple Silicon unified memory requirements for Llama 3/4 and Qwen 7B, 14B, 32B, and 72B models in Ollama, llama.cpp, and vLLM.
+- [JSON to TypeScript Interface Generator](https://tools.imuxuan.com/json-to-typescript/): Convert sample JSON payloads into clean, strongly typed TypeScript interfaces with automatic nested object extraction directly in your browser.
+- [JSON to Kotlin Data Class Generator](https://tools.imuxuan.com/json-to-kotlin/): Instantly convert JSON payloads into clean Kotlin data classes with nested models and List<T> collections locally in your browser.
+- [PNG & JPG to WebP Online Converter](https://tools.imuxuan.com/webp-converter/): Convert PNG and JPG images to modern WebP format locally in your browser with custom quality and resize controls — zero upload limits.
+- [Wi-Fi & Permanent QR Code Generator](https://tools.imuxuan.com/wifi-qr-generator/): Generate permanent, watermark-free Wi-Fi login QR codes and website QR codes in SVG or high-DPI PNG directly in your browser.
+- [URL Encoder & Query String Decoder](https://tools.imuxuan.com/url-encoder-decoder/): Fast online URL percent encoder and decoder for UTF-8 strings, OAuth redirect_uri parameters, and Base64URL tokens — 100% client-side.
+- [JSON & Config Diff Checker](https://tools.imuxuan.com/json-diff-checker/): Compare two JSON payloads, YAML manifests, or environment config files locally in your browser with clear added/removed line highlighting.
+- [AWS VPC & Kubernetes CIDR Planner](https://tools.imuxuan.com/aws-vpc-cidr-calculator/): Calculate usable IP ranges, subnet masks, and broadcast addresses for AWS VPC, Aliyun VPC, and Kubernetes Pod/Service CIDR blocks locally.
+- [AI SaaS Unit Economics & Margin Calculator](https://tools.imuxuan.com/ai-saas-unit-economics/): Calculate AI SaaS gross margin after LLM token costs, MRR/ARR projections, LTV/CAC ratio, and CAC payback period locally in your browser.
