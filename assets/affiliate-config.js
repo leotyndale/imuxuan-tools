@@ -6,12 +6,12 @@ window.IMUXUAN_AFFILIATES = {
   runpod: {
     name: "RunPod Cloud GPU",
     tagline: "RTX 4090 / A6000 48GB / H100 from $0.34/hr · 1-click vLLM & Ollama",
-    url: "https://www.runpod.io/console/gpu-cloud?ref=imuxuan"
+    url: "https://runpod.io?ref=20i9zfl1"
   },
   vultr: {
     name: "Vultr Cloud GPU & VPS",
-    tagline: "Dedicated NVIDIA L40S / A100 / H100 + VPC networking · $250 free credit",
-    url: "https://www.vultr.com/products/cloud-gpu/?ref=imuxuan"
+    tagline: "Dedicated NVIDIA L40S / A100 / H100 + VPC networking · $300 free credit",
+    url: "https://www.vultr.com/?ref=9940470"
   },
   vastai: {
     name: "Vast.ai On-Demand GPU",
