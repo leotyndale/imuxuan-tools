@@ -16,12 +16,12 @@ window.IMUXUAN_AFFILIATES = {
   vastai: {
     name: "Vast.ai On-Demand GPU",
     tagline: "Lowest-cost community & datacenter GPUs for local LLM fine-tuning & inference",
-    url: "https://cloud.vast.ai/?ref_id=imuxuan"
+    url: "https://cloud.vast.ai/?ref_id=901164"
   },
   digitalocean: {
     name: "DigitalOcean GPU & Droplets",
     tagline: "Simple cloud VPC & H100 GPU Droplets · $200 credit for new accounts",
-    url: "https://www.digitalocean.com/products/gpu-droplets?refcode=imuxuan"
+    url: "https://www.digitalocean.com/products/gpu-droplets?refcode=b20bbbc9bd49"
   },
   jetbrains: {
     name: "Chat Memory AI History & MCP (JetBrains Plugin)",
