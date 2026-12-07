@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أداة تنقيح البيانات الشخصية KSA PDPL و UAE DIFC بدون رفع سحابي | Imuxuan DevTools</title>
+<meta name="description" content="تنقيح فوري داخل المتصفح لرقم الهوية السعودية والإقامة (Luhn) والهوية الإماراتية وأرقام الآيبان الخليجية والرقم الضريبي ZATCA قبل مشاركة نصوص الذكاء الاصطناعي.">
+<link rel="canonical" href="https://tools.imuxuan.com/ar/ksa-pdpl-pii-redactor/">
+<link rel="alternate" hreflang="ar" href="https://tools.imuxuan.com/ar/ksa-pdpl-pii-redactor/">
+<link rel="alternate" hreflang="x-default" href="https://tools.imuxuan.com/ar/ksa-pdpl-pii-redactor/">
+<meta property="og:title" content="أداة تنقيح البيانات الشخصية KSA PDPL و UAE DIFC بدون رفع سحابي">
+<meta property="og:description" content="احمِ بيانات مؤسستك قبل لصق السجلات في نماذج الذكاء الاصطناعي. معالجة محلية 100% داخل المتصفح.">
+<meta property="og:url" content="https://tools.imuxuan.com/ar/ksa-pdpl-pii-redactor/">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261130a">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>(function(){if(localStorage.getItem('imuxuan_tools_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
+<link rel="stylesheet" href="/assets/style.css?v=20261130a">
+<style>
+  code, pre, textarea, .ltr-num { direction: ltr; unicode-bidi: isolate; text-align: left; }
+  .pdpl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  @media (max-width: 760px) { .pdpl-grid { grid-template-columns: 1fr; } }
+  textarea.pdpl-box { width: 100%; min-height: 210px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; padding: 12px; border-radius: 8px; border: 1px solid var(--border, #cbd5e1); background: var(--bg, #fff); color: var(--fg, #0f172a); }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6702418077134170" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"KSA PDPL & UAE DIFC Local PII Redactor","url":"https://tools.imuxuan.com/ar/ksa-pdpl-pii-redactor/","inLanguage":"ar","applicationCategory":"SecurityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل يتم إرسال النصوص أو أرقام الهوية إلى أي خادم خارجي؟","acceptedAnswer":{"@type":"Answer","text":"لا مطلقاً. تعمل جميع الخوارزميات محلياً 100% داخل متصفحك بدون أي اتصال شبكي، بما يتوافق مع نظام حماية البيانات الشخصية السعودي (PDPL) وضوابط الهيئة الوطنية للأمن السيبراني (NCA)."}},{"@type":"Question","name":"كيف تتحقق الأداة من رقم الهوية السعودية والإقامة بدون أخطاء؟","acceptedAnswer":{"@type":"Answer","text":"تستخدم الأداة التحقق الرياضي Luhn Mod-10 لأرقام الهوية السعودية المكونة من 10 خانات، ومعيار ISO 7064 Mod-97 للتحقق من أرقام الآيبان الخليجية (SA/AE/QA/KW/BH/OM)."}}]}</script>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav">
+  <a class="brand" href="/"><span>Imuxuan DevTools · العربية</span></a>
+  <div class="nav-links">
+    <a href="/ar/vram-calculator/jais-70b/">JAIS-70B</a>
+    <a href="/ar/vram-calculator/allam-34b/">ALLaM-34B</a>
+    <a href="/ar/vram-calculator/falcon-180b/">Falcon-180B</a>
+    <button id="themeToggle" class="icon-btn" onclick="toggleTheme()" aria-label="تبديل المظهر">🌙</button>
+    <a class="lang-btn" href="/">English</a>
+  </div>
+</nav>
+<section class="hero tool-hero">
+  <h1>أداة تنقيح البيانات الشخصية (<span class="ltr-num">KSA PDPL / UAE DIFC</span>) محلياً</h1>
+  <p>إخفاء فوري لرقم الهوية السعودية والإقامة، الهوية الإماراتية، أرقام الآيبان الخليجية، والرقم الضريبي (<span class="ltr-num">ZATCA</span>) ومفاتيح <span class="ltr-num">API</span> داخل متصفحك بنسبة 100% بدون رفع سحابي.</p>
+</section>
+<div class="panel">
+  <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center">
+    <strong>المعالجة المحلية الفورية (تعمل حتى في وضع الطيران)</strong>
+    <div style="display:flex;gap:8px">
+      <button class="btn" id="btnSample" type="button">إدراج مثال تجريبي</button>
+      <button class="btn btn-sec" id="btnCopy" type="button">نسخ النص المنقح</button>
+    </div>
+  </div>
+  <div class="pdpl-grid">
+    <div>
+      <label for="pdplInput" style="display:block;margin-bottom:6px;font-weight:600">النص الأصلي (سجلات برمجية أو محادثات AI)</label>
+      <textarea id="pdplInput" class="pdpl-box" placeholder="Paste logs, IBANs (SA...), Saudi ID (1.../2...), Emirates ID (784-...), or API keys..."></textarea>
+    </div>
+    <div>
+      <label for="pdplOutput" style="display:block;margin-bottom:6px;font-weight:600">المخرج الآمن المتوافق مع PDPL</label>
+      <textarea id="pdplOutput" class="pdpl-box" readonly></textarea>
+    </div>
+  </div>
+  <div class="kpi-grid" style="margin-top:12px">
+    <div class="kpi"><div class="k-label">إجمالي العناصر المحجوبة</div><div class="k-val ltr-num" id="kRedacted">0</div></div>
+    <div class="kpi"><div class="k-label">الرفع السحابي</div><div class="k-val ltr-num">0 Bytes</div></div>
+  </div>
+</div>
+<div class="panel" data-affiliate="dev" style="border-right:4px solid #059669"></div>
+<div class="ad-slot">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6702418077134170" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<div class="panel">
+  <h2>أتمتة الحماية داخل بيئة التطوير (<span class="ltr-num">IntelliJ / PyCharm / Android Studio</span>)</h2>
+  <p style="color:var(--muted);margin:0">للفرق الهندسية في الرياض ودبي وأبوظبي: يمكنك تفعيل نفس قواعد التحقق الرياضي (<span class="ltr-num">Luhn Mod-10 &amp; ISO 7064 Mod-97</span>) تلقائياً قبل تصدير أي سجل محادثة ذكاء اصطناعي عبر إضافة <strong>Chat Memory AI History &amp; MCP Pro</strong> المعتمدة رسمياً في متجر JetBrains.</p>
+</div>
+</div>
+<script src="/assets/common.js?v=20261130a"></script>
+<script src="/assets/affiliate-config.js?v=20261205a"></script>
+<script>
+(function(){
+  function luhn10(s){
+    if(!/^\d{10}$/.test(s)) return false;
+    let sum=0, dbl=false;
+    for(let i=s.length-1;i>=0;i--){
+      let d=s.charCodeAt(i)-48;
+      if(dbl){ d*=2; if(d>9) d-=9; }
+      sum+=d; dbl=!dbl;
+    }
+    return sum%10===0;
+  }
+  function iban97(iban){
+    const c=iban.replace(/\s+/g,'').toUpperCase();
+    if(c.length<15||c.length>34) return false;
+    const r=c.slice(4)+c.slice(0,4);
+    let rem=0;
+    for(let i=0;i<r.length;i++){
+      const code=r.charCodeAt(i);
+      const v=code>=65&&code<=90?code-55:(code>=48&&code<=57?code-48:-1);
+      if(v<0) return false;
+      rem=(v>=10?(rem*100+v):(rem*10+v))%97;
+    }
+    return rem===1;
+  }
+  function runRedact(){
+    const raw=document.getElementById('pdplInput').value;
+    let count=0;
+    const rep=(tag)=>(m)=>{ count++; return tag; };
+    let out=raw
+      .replace(/\bsk-[A-Za-z0-9_-]{16,}\b/g, rep('[REDACTED_API_KEY]'))
+      .replace(/\bgh[pousr]_[A-Za-z0-9]{20,}\b/g, rep('[REDACTED_GITHUB_TOKEN]'))
+      .replace(/\b784-?\d{4}-?\d{7}-?\d\b/g, rep('[REDACTED_UAE_EMIRATES_ID]'))
+      .replace(/\b(?:SA\d{22}|AE\d{21}|QA\d{2}[A-Z0-9]{4}\d{21}|KW[A-Z0-9]{4}\d{22}|BH[A-Z0-9]{4}\d{14}|OM\d{2}\d{3}\d{16})\b/g, m=>iban97(m)?(count++,'[REDACTED_GCC_IBAN]'):m)
+      .replace(/\b3\d{13}3\b/g, rep('[REDACTED_KSA_ZATCA_VAT]'))
+      .replace(/(?<!\d)\+(?:966|971|974|965|973|968)[\s-]?\d[\d\s-]{7,10}\b/g, rep('[REDACTED_GCC_PHONE]'))
+      .replace(/\b[12]\d{9}\b/g, m=>luhn10(m)?(count++,'[REDACTED_KSA_ID_IQAMA]'):m)
+      .replace(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g, rep('[REDACTED_EMAIL]'));
+    document.getElementById('pdplOutput').value=out;
+    document.getElementById('kRedacted').textContent=String(count);
+  }
+  document.getElementById('pdplInput').addEventListener('input', runRedact);
+  document.getElementById('btnSample').addEventListener('click', ()=>{
+    document.getElementById('pdplInput').value='Customer: +966 50 123 4567\nSaudi IBAN: SA0380000000608010167519\nEmirates ID: 784-1990-1234567-1\nZATCA VAT: 300000000000003\nAPI Key: sk-proj-1234567890abcdef123456';
+    runRedact();
+  });
+  document.getElementById('btnCopy').addEventListener('click', ()=>{
+    navigator.clipboard?.writeText(document.getElementById('pdplOutput').value);
+  });
+})();
+</script>
+</body>
+</html>

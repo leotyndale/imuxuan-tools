@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة ذاكرة GPU لنموذج Falcon-180B الإماراتي (TII) | Imuxuan DevTools</title>
+<meta name="description" content="تقدير حجم الذاكرة العنقودية (Multi-GPU VRAM) لتشغيل نموذج Falcon-180B من معهد الابتكار التكنولوجي بأبوظبي.">
+<link rel="canonical" href="https://tools.imuxuan.com/ar/vram-calculator/falcon-180b/">
+<link rel="alternate" hreflang="ar" href="https://tools.imuxuan.com/ar/vram-calculator/falcon-180b/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261130a">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>(function(){if(localStorage.getItem('imuxuan_tools_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
+<link rel="stylesheet" href="/assets/style.css?v=20261130a">
+<style>.kpi-val, select, input[type="number"], code { direction: ltr; unicode-bidi: isolate; }</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6702418077134170" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Falcon-180B TII LLM VRAM Calculator","url":"https://tools.imuxuan.com/ar/vram-calculator/falcon-180b/","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body data-engine="ai-vram" data-default-params="180" data-default-quant="0.58" data-model-name="Falcon-180B">
+<div class="wrap">
+<nav class="nav">
+  <a class="brand" href="/"><span>Imuxuan DevTools · العربية</span></a>
+  <div class="nav-links">
+    <a href="/ar/ksa-pdpl-pii-redactor/">PDPL تنقيح</a>
+    <a href="/ar/vram-calculator/jais-70b/">JAIS-70B</a>
+    <a href="/ar/vram-calculator/allam-34b/">ALLaM-34B</a>
+    <button id="themeToggle" class="icon-btn" onclick="toggleTheme()" aria-label="تبديل المظهر">🌙</button>
+    <a class="lang-btn" href="/vram-calculator/">English</a>
+  </div>
+</nav>
+<section class="hero tool-hero">
+  <h1>حاسبة ذاكرة GPU لنموذج <span dir="ltr">Falcon-180B</span> الإماراتي</h1>
+  <p>احسب متطلبات عنقود كروت الشاشة (<span dir="ltr">A100 / H100 80GB</span>) لنشر نموذج <span dir="ltr">Falcon-180B</span> من معهد الابتكار التكنولوجي (<span dir="ltr">TII</span>) في أبوظبي.</p>
+</section>
+<div class="panel" id="tool-root"></div>
+<div class="panel" data-affiliate="gpu" style="border-right:4px solid #059669"></div>
+<div class="ad-slot">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6702418077134170" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<div class="panel">
+  <h2>توصيات العتاد لنموذج <span dir="ltr">Falcon-180B</span></h2>
+  <p style="color:var(--muted);margin:0">يتطلب نموذج <span dir="ltr">Falcon-180B</span> في صيغة <span dir="ltr">Q4_K_M</span> نحو ~104 GB لأوزان النموذج فقط، مما يجعل عنقود <span dir="ltr">2x A100 80GB</span> أو <span dir="ltr">4x L40S 48GB</span> الخيار الأمثل للإنتاج السريع.</p>
+</div>
+</div>
+<script src="/assets/common.js?v=20261130a"></script>
+<script src="/assets/engines/ai.js?v=20261130a"></script>
+<script src="/assets/affiliate-config.js?v=20261205a"></script>
+</body>
+</html>
