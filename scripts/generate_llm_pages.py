@@ -165,7 +165,7 @@ def build_page(m: dict, peers: list[dict]) -> str:
 <meta property="og:url" content="{url}">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://tools.imuxuan.com/apple-touch-icon.png">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261205">
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261208a">
 <link rel="stylesheet" href="/assets/style.css?v=20261205">
 <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','GTM-T3NH7JFM');</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6702418077134170" crossorigin="anonymous"></script>
