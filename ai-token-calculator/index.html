@@ -11,7 +11,6 @@
 <meta property="og:url" content="https://tools.imuxuan.com/ai-token-calculator/">
 <meta property="og:type" content="website">
 <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://tools.imuxuan.com/llms.txt">
-<rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='18' fill='%23ffffff'>I</text></svg>">
 <script>(function(){if(localStorage.getItem('imuxuan_tools_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
 <link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261208a">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -25,6 +24,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6702418077134170" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"LLM Token & API Cost Calculator","url":"https://tools.imuxuan.com/ai-token-calculator/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tools.imuxuan.com/"},{"@type":"ListItem","position":2,"name":"AI & LLM","item":"https://tools.imuxuan.com/category/ai/"},{"@type":"ListItem","position":3,"name":"LLM Token & API Cost Calculator","item":"https://tools.imuxuan.com/ai-token-calculator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many characters equal one LLM token in English vs Chinese?","acceptedAnswer":{"@type":"Answer","text":"Modern BPE tokenizers (OpenAI tiktoken, Gemini SentencePiece, DeepSeek) average roughly 4 ASCII characters (about 0.75 words) per token for English prose, 3.0–3.5 characters per token for JSON/code, and 1.2–1.8 characters per token for Chinese/Japanese/Korean text."}},{"@type":"Question","name":"Why are output tokens priced 3x–8x higher than input tokens?","acceptedAnswer":{"@type":"Answer","text":"Prefill (input prompt processing) runs in parallel across all prompt tokens and is compute-bound, whereas autoregressive decoding (output tokens) generates one token per forward pass and is memory-bandwidth-bound on KV cache reads."}},{"@type":"Question","name":"When is self-hosting an open-weight LLM cheaper than API tokens?","acceptedAnswer":{"@type":"Answer","text":"Once sustained traffic exceeds 30M–50M tokens per day or requires strict zero-egress privacy, hosting DeepSeek-R1-Distill-32B or Qwen3-32B via vLLM on an on-demand 48GB GPU (L40S/A6000) typically lowers effective cost per million tokens by 60%–80%."}}]}</script>
 <script>var _hmt = _hmt || [];(function() {var hm = document.createElement("script");hm.src = "https://hm.baidu.com/hm.js?e43e40b41d741225ccd9eb34b49f2533";var s = document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm, s);})();</script>
 </head>
 <body>
@@ -58,6 +59,38 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <tbody id="aiTable"></tbody>
   </table>
   <p style="color:var(--muted);font-size:12px;margin-top:10px" data-en="* Token heuristic: ~4 chars/token for ASCII/English, ~1.5 chars/token for CJK. Rates are indicative USD per 1M tokens." data-zh="* 估算规则：英文/代码约 4 字符 ≈ 1 Token，中文约 1.5 字 ≈ 1 Token；价格为参考美元标准。">* Token heuristic: ~4 chars/token for ASCII/English, ~1.5 chars/token for CJK. Rates are indicative USD per 1M tokens.</p>
+</div>
+<div class="panel" data-affiliate="gpu" style="border-left:4px solid #059669"></div>
+<div class="panel">
+  <h2>How Tokenization &amp; LLM API Pricing Work</h2>
+  <p style="color:var(--muted)">Production AI billing splits every request into <strong>input (prefill)</strong> and <strong>output (decode)</strong> tokens. Because autoregressive decoding reads the full KV cache on every generated token, output tokens cost <strong>3&times; to 8&times;</strong> more per million than input tokens. Enabling prompt caching on repeated system instructions cuts input costs by 50%–90%, while batch APIs halve non-realtime workloads.</p>
+  <table>
+    <thead><tr><th>Content Type</th><th>Chars / Token</th><th>1,000 Words / Chars</th><th>Optimization Lever</th></tr></thead>
+    <tbody>
+      <tr><td><strong>English Prose</strong></td><td>~4.0 chars</td><td>~750 words &asymp; 1,000 tokens</td><td>Concise system prompts + prompt caching</td></tr>
+      <tr><td><strong>JSON / Source Code</strong></td><td>~3.0–3.5 chars</td><td>Compact keys save 20%–35%</td><td>Strip whitespace &amp; unused schema fields</td></tr>
+      <tr><td><strong>Chinese / CJK Text</strong></td><td>~1.5 chars</td><td>1,500 chars &asymp; 1,000 tokens</td><td>Use CJK-tuned tokenizers (Qwen / DeepSeek)</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="panel">
+  <h2>API Tokens vs Self-Hosted Cloud GPU Break-Even</h2>
+  <p style="color:var(--muted)">If your monthly API spend passes <strong>$200–$400/mo</strong> or your team processes sensitive source code and PII, self-hosting open-weight models like DeepSeek-R1-Distill-32B or Qwen3-32B on dedicated cloud GPUs eliminates per-token margin. Check exact GPU sizing with our <a href="/vram-calculator/">LLM VRAM Calculator</a>, <a href="/deepseek-vram-calculator/">DeepSeek-R1 VRAM Guide</a>, and <a href="/ai-saas-unit-economics/">AI SaaS Unit Economics Calculator</a>.</p>
+</div>
+<div class="panel">
+  <h2>Frequently Asked Questions</h2>
+  <details class="faq-item" open>
+    <summary>How many characters equal one LLM token in English vs Chinese?</summary>
+    <p>English text averages ~4 characters per token, dense JSON/code averages ~3.2 characters, and Chinese/CJK averages ~1.5 characters per token depending on vocabulary coverage.</p>
+  </details>
+  <details class="faq-item" open>
+    <summary>Why do output tokens cost more than input tokens?</summary>
+    <p>Input prompts are processed in parallel during prefill, while output tokens are generated sequentially one step at a time, making decode memory-bandwidth bound.</p>
+  </details>
+  <details class="faq-item">
+    <summary>When is self-hosting on RunPod or Vultr cheaper than proprietary APIs?</summary>
+    <p>At steady utilization above 30M–50M tokens/day, a single L40S or RTX 4090 node running vLLM in FP8/AWQ typically cuts unit inference cost by 60%–80%.</p>
+  </details>
 </div>
 <div class="ad-slot">
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6702418077134170" data-ad-format="auto" data-full-width-responsive="true"></ins>

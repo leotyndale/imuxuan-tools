@@ -11,7 +11,6 @@
 <meta property="og:url" content="https://tools.imuxuan.com/android-dp-converter/">
 <meta property="og:type" content="website">
 <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://tools.imuxuan.com/llms.txt">
-<rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='18' fill='%23ffffff'>I</text></svg>">
 <script>(function(){if(localStorage.getItem('imuxuan_tools_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
 <link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261208a">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -25,6 +24,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6702418077134170" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Android DP PX SP Converter","url":"https://tools.imuxuan.com/android-dp-converter/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tools.imuxuan.com/"},{"@type":"ListItem","position":2,"name":"Dev & Mobile","item":"https://tools.imuxuan.com/category/dev/"},{"@type":"ListItem","position":3,"name":"Android DP PX SP Converter","item":"https://tools.imuxuan.com/android-dp-converter/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the exact formula to convert dp to px on Android?","acceptedAnswer":{"@type":"Answer","text":"px = dp * (dpi / 160). At baseline mdpi (160 dpi), 1 dp equals 1 px. On xxhdpi (480 dpi, 3x scale), 16 dp equals 48 px."}},{"@type":"Question","name":"When should I use sp instead of dp in Jetpack Compose and XML?","acceptedAnswer":{"@type":"Answer","text":"Always use sp (scale-independent pixels) for typography so text respects the user's system font-size accessibility settings. Use dp for spacing, padding, touch targets (minimum 48dp), and container dimensions."}},{"@type":"Question","name":"How do Figma 1x/3x design specs map to Android dp?","acceptedAnswer":{"@type":"Answer","text":"Designers commonly export Figma frames at 360x800 (1x baseline = direct dp) or 1080x2400 (3x xxhdpi). Divide 1080px-wide Figma coordinates by 3 to obtain dp values."}}]}</script>
 <script>var _hmt = _hmt || [];(function() {var hm = document.createElement("script");hm.src = "https://hm.baidu.com/hm.js?e43e40b41d741225ccd9eb34b49f2533";var s = document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm, s);})();</script>
 </head>
 <body>
@@ -64,6 +65,40 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <tbody id="dpTable"></tbody>
   </table>
   <div style="margin-top:16px"><label data-en="Jetpack Compose & XML Ready Snippet" data-zh="Jetpack Compose / XML 代码片段">Jetpack Compose &amp; XML Ready Snippet</label><pre id="dpSnippet"></pre><button class="btn btn-sec" onclick="copyText(document.getElementById('dpSnippet').textContent, this)" data-en="Copy Snippet" data-zh="复制代码">Copy Snippet</button></div>
+</div>
+<div class="panel" data-affiliate="dev" style="border-left:4px solid #059669"></div>
+<div class="panel">
+  <h2>Android Density Formula &amp; Design Handoff Guide</h2>
+  <p style="color:var(--muted)">Android normalizes physical pixel variations using <strong>density-independent pixels (dp)</strong> anchored to <code>160 dpi</code> (<code>mdpi</code>): <code>px = dp &times; (dpi / 160)</code>. Whether converting <code>360dp</code> Figma frames or <code>1080px</code> xxhdpi screenshots, keeping layouts on Material 3&rsquo;s 4dp/8dp spatial grid prevents sub-pixel blur across devices.</p>
+  <table>
+    <thead><tr><th>Bucket</th><th>DPI</th><th>Scale</th><th>Common Screen Width (px &rarr; dp)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>mdpi</strong></td><td>160 dpi</td><td>1.0x</td><td>360 px &rarr; 360 dp (baseline)</td></tr>
+      <tr><td><strong>hdpi</strong></td><td>240 dpi</td><td>1.5x</td><td>540 px &rarr; 360 dp</td></tr>
+      <tr><td><strong>xhdpi</strong></td><td>320 dpi</td><td>2.0x</td><td>720 px &rarr; 360 dp</td></tr>
+      <tr><td><strong>xxhdpi</strong></td><td>480 dpi</td><td>3.0x</td><td>1080 px &rarr; 360 dp (most flagship phones)</td></tr>
+      <tr><td><strong>xxxhdpi</strong></td><td>640 dpi</td><td>4.0x</td><td>1440 px &rarr; 360 dp (QHD+ / launcher icons)</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="panel">
+  <h2>Jetpack Compose &amp; Accessibility Checklist</h2>
+  <p style="color:var(--muted)">Reserve <strong>sp</strong> strictly for <code>fontSize</code> and <code>lineHeight</code> so Android 14+ non-linear font scaling works cleanly for low-vision users, and enforce at least <strong>48.dp &times; 48.dp</strong> clickable bounds on interactive controls. Need CSS or Kotlin model helpers too? Try our <a href="/px-to-rem/">CSS PX to REM Converter</a>, <a href="/json-to-kotlin/">JSON to Kotlin Data Class Generator</a>, and <a href="/json-formatter/">JSON Formatter</a>.</p>
+</div>
+<div class="panel">
+  <h2>Frequently Asked Questions</h2>
+  <details class="faq-item" open>
+    <summary>What is the exact formula to convert dp to px on Android?</summary>
+    <p><code>px = dp &times; (dpi / 160)</code>. On a standard <code>xxhdpi</code> (480 dpi, 3x) phone, <code>16.dp</code> renders at <code>48 px</code>.</p>
+  </details>
+  <details class="faq-item" open>
+    <summary>When should I use sp instead of dp?</summary>
+    <p>Use <code>sp</code> for text sizes so typography scales with user accessibility preferences, and <code>dp</code> for padding, margins, icons, and component bounds.</p>
+  </details>
+  <details class="faq-item">
+    <summary>How do I convert a 1080px Figma mockup to Android dp?</summary>
+    <p>A 1080px-wide mobile canvas corresponds to <code>xxhdpi</code> (3x). Divide pixel measurements by 3 (for example, <code>48px</code> padding = <code>16.dp</code>).</p>
+  </details>
 </div>
 <div class="ad-slot">
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6702418077134170" data-ad-format="auto" data-full-width-responsive="true"></ins>

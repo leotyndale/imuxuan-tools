@@ -11,7 +11,6 @@
 <meta property="og:url" content="https://tools.imuxuan.com/json-formatter/">
 <meta property="og:type" content="website">
 <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://tools.imuxuan.com/llms.txt">
-<rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='18' fill='%23ffffff'>I</text></svg>">
 <script>(function(){if(localStorage.getItem('imuxuan_tools_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
 <link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261208a">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -25,6 +24,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6702418077134170" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"JSON Formatter & Validator","url":"https://tools.imuxuan.com/json-formatter/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tools.imuxuan.com/"},{"@type":"ListItem","position":2,"name":"Dev & Code","item":"https://tools.imuxuan.com/category/dev/"},{"@type":"ListItem","position":3,"name":"JSON Formatter & Validator","item":"https://tools.imuxuan.com/json-formatter/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my JSON payload uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. All parsing, formatting, key sorting, and minification execute 100% locally inside your browser using native JavaScript JSON.parse and JSON.stringify, making it safe for API keys, JWT claims, and staging configs."}},{"@type":"Question","name":"Why does my JSON fail RFC 8259 validation?","acceptedAnswer":{"@type":"Answer","text":"The most frequent syntax errors are trailing commas after the last property or array item, single-quoted strings instead of double quotes, unescaped newlines inside strings, and JavaScript comments."}}]}</script>
 <script>var _hmt = _hmt || [];(function() {var hm = document.createElement("script");hm.src = "https://hm.baidu.com/hm.js?e43e40b41d741225ccd9eb34b49f2533";var s = document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm, s);})();</script>
 </head>
 <body>
@@ -54,6 +55,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <button class="btn btn-sec" onclick="copyText(document.getElementById('jsonIn').value, this)" data-en="Copy Output" data-zh="复制结果">Copy Output</button>
   </div>
   <div id="jsonMsg"></div>
+</div>
+<div class="panel" data-affiliate="dev" style="border-left:4px solid #059669"></div>
+<div class="panel">
+  <h2>Private Client-Side JSON Validation &amp; Common RFC 8259 Pitfalls</h2>
+  <p style="color:var(--muted)">Unlike server-backed formatters that log payloads, this tool parses and pretty-prints JSON strictly in browser memory with zero network calls. Deterministic <strong>Sort Keys</strong> makes comparing API responses, Kubernetes manifests, or LLM Structured Outputs reproducible across Git diffs.</p>
+  <table>
+    <thead><tr><th>Common Error</th><th>Invalid Example</th><th>Valid RFC 8259 Fix</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Trailing Comma</strong></td><td><code>{"a": 1,}</code></td><td><code>{"a": 1}</code></td></tr>
+      <tr><td><strong>Single Quotes</strong></td><td><code>{'key': 'val'}</code></td><td><code>{"key": "val"}</code></td></tr>
+      <tr><td><strong>Comments</strong></td><td><code>// comment</code></td><td>Remove comments (use JSON5/JSONC only in configs)</td></tr>
+    </tbody>
+  </table>
+  <p style="color:var(--muted);margin-top:12px">Need strong types or diffing? Jump to <a href="/json-to-schema/">JSON to Schema / TypeScript / Kotlin / Swift</a>, <a href="/json-diff-checker/">JSON Diff Checker</a>, or <a href="/jwt-decoder/">JWT Decoder</a>.</p>
 </div>
 <div class="ad-slot">
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6702418077134170" data-ad-format="auto" data-full-width-responsive="true"></ins>
@@ -88,5 +103,6 @@ function fmtJson(spaces, doSort){
   }
 }
 </script>
+<script src="/assets/affiliate-config.js?v=20261205"></script>
 </body>
 </html>
