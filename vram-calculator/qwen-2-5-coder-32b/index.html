@@ -3,19 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Qwen2.5-Coder-32B-Instruct VRAM Requirements & GPU Calculator (Q4_K_M / FP8 / FP16) | Imuxuan DevTools</title>
-<meta name="description" content="Exact GPU VRAM calculator for Qwen2.5-Coder-32B-Instruct (Dense). Q4_K_M needs ~25.9 GB VRAM, FP8/INT8 needs ~43.6 GB, FP16 needs ~79.5 GB. Check RTX 4090, RTX 5090, Mac, and Cloud GPU sizing.">
+<title>Qwen2.5-Coder-32B-Instruct VRAM Calculator: KV Cache & vLLM Flags | Imuxuan</title>
+<meta name="description" content="Exact Qwen2.5-Coder-32B-Instruct (Dense) VRAM calculator: Q4_K_M ~24.3 GB, FP8 ~41.6 GB, FP16 ~76.5 GB at 8K ctx. Includes 64-layer KV cache math, tok/s & vLLM/llama.cpp CLI.">
 <link rel="canonical" href="https://tools.imuxuan.com/vram-calculator/qwen-2-5-coder-32b/">
-<meta property="og:title" content="Qwen2.5-Coder-32B-Instruct VRAM Requirements & GPU Calculator (Q4_K_M / FP8 / FP16) | Imuxuan DevTools">
-<meta property="og:description" content="Exact GPU VRAM calculator for Qwen2.5-Coder-32B-Instruct (Dense). Q4_K_M needs ~25.9 GB VRAM, FP8/INT8 needs ~43.6 GB, FP16 needs ~79.5 GB. Check RTX 4090, RTX 5090, Mac, and Cloud GPU sizing.">
+<meta property="og:title" content="Qwen2.5-Coder-32B-Instruct VRAM Calculator: KV Cache & vLLM Flags | Imuxuan">
+<meta property="og:description" content="Exact Qwen2.5-Coder-32B-Instruct (Dense) VRAM calculator: Q4_K_M ~24.3 GB, FP8 ~41.6 GB, FP16 ~76.5 GB at 8K ctx. Includes 64-layer KV cache math, tok/s & vLLM/llama.cpp CLI.">
 <meta property="og:url" content="https://tools.imuxuan.com/vram-calculator/qwen-2-5-coder-32b/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://tools.imuxuan.com/apple-touch-icon.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261208a">
 <link rel="stylesheet" href="/assets/style.css?v=20261205">
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T3NH7JFM');</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6702418077134170" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Qwen2.5-Coder-32B-Instruct VRAM & KV Cache Calculator", "url": "https://tools.imuxuan.com/vram-calculator/qwen-2-5-coder-32b/", "inLanguage": "en", "applicationCategory": "DeveloperApplication", "operatingSystem": "All", "isAccessibleForFree": true, "dateModified": "2026-12-08", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["64-layer GQA (8 KV heads) KV cache memory math", "Copy-paste vLLM, llama.cpp (-ngl) & Ollama CLI flags", "RTX 4090 / RTX 5090 / Apple Silicon tok/s throughput matrix"], "author": {"@type": "Person", "name": "Leo Tyndale", "url": "https://github.com/leotyndale", "sameAs": ["https://github.com/leotyndale", "https://dev.to/leotyndale"]}, "description": "Exact Qwen2.5-Coder-32B-Instruct (Dense) VRAM calculator: Q4_K_M ~24.3 GB, FP8 ~41.6 GB, FP16 ~76.5 GB at 8K ctx. Includes 64-layer KV cache math, tok/s & vLLM/llama.cpp CLI."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tools.imuxuan.com/"}, {"@type": "ListItem", "position": 2, "name": "LLM VRAM Calculator", "item": "https://tools.imuxuan.com/vram-calculator/"}, {"@type": "ListItem", "position": 3, "name": "Qwen2.5-Coder-32B-Instruct", "item": "https://tools.imuxuan.com/vram-calculator/qwen-2-5-coder-32b/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much VRAM does Qwen2.5-Coder-32B-Instruct need in Q4_K_M?", "acceptedAnswer": {"@type": "Answer", "text": "Qwen2.5-Coder-32B-Instruct requires approximately 19.0 GB for Q4_K_M weights plus 6.9 GB for 8K KV cache and runtime overhead, totaling ~25.9 GB VRAM. Recommended hardware: 1x RTX 5090 32GB / 48GB Mac / 1x L40S 48GB."}}, {"@type": "Question", "name": "Can a single RTX 4090 (24GB) run Qwen2.5-Coder-32B-Instruct?", "acceptedAnswer": {"@type": "Answer", "text": "In Q4_K_M at 8K context, Qwen2.5-Coder-32B-Instruct uses ~25.9 GB VRAM. Status on a single 24GB RTX 4090: Needs +1.9 GB (use lower quant or cloud GPU)."}}, {"@type": "Question", "name": "What is the best cloud GPU for hosting Qwen2.5-Coder-32B-Instruct?", "acceptedAnswer": {"@type": "Answer", "text": "For production vLLM or Ollama hosting of Qwen2.5-Coder-32B-Instruct (Dense), target 1x RTX 5090 32GB / 48GB Mac / 1x L40S 48GB in 4-bit or 1x L40S / A6000 48GB or 2x RTX 4090 24GB in FP8 on on-demand GPU clouds such as RunPod or Vultr."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much VRAM does Qwen2.5-Coder-32B-Instruct need in Q4_K_M?", "acceptedAnswer": {"@type": "Answer", "text": "Qwen2.5-Coder-32B-Instruct requires ~19.0 GB for Q4_K_M weights plus ~5.3 GB for 8K KV cache (0.250 GB/1K) and runtime overhead, totaling ~24.3 GB VRAM (or ~31.1 GB at 32K context). Recommended hardware: 1x RTX 5090 32GB / 48GB Mac / 1x L40S 48GB."}}, {"@type": "Question", "name": "Can a single RTX 4090 (24GB) run Qwen2.5-Coder-32B-Instruct?", "acceptedAnswer": {"@type": "Answer", "text": "In Q4_K_M at 8K context, Qwen2.5-Coder-32B-Instruct uses ~24.3 GB VRAM. On a 24GB RTX 4090 (1008 GB/s), you can offload 57/64 layers in llama.cpp (~38 tok/s when fully in VRAM)."}}, {"@type": "Question", "name": "What is the best vLLM command for Qwen2.5-Coder-32B-Instruct?", "acceptedAnswer": {"@type": "Answer", "text": "Run `vllm serve Qwen/Qwen2.5-Coder-32B-Instruct --tensor-parallel-size 1 --max-model-len 16384 --gpu-memory-utilization 0.92 --kv-cache-dtype fp8` on 1x RTX 5090 32GB / 48GB Mac / 1x L40S 48GB."}}]}</script>
 </head>
 <body data-engine="ai-vram" data-default-params="32.8" data-default-quant="0.58" data-model-name="Qwen2.5-Coder-32B-Instruct">
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3NH7JFM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -37,32 +39,45 @@
 </div>
 <section class="hero tool-hero">
   <h1>Qwen2.5-Coder-32B-Instruct VRAM Calculator &amp; GPU Sizing</h1>
-  <p>Architecture: <strong>Dense</strong> (32.8B total params · max context 128K). At 8K context, <strong>Q4_K_M needs ~25.9 GB VRAM</strong> (1x RTX 5090 32GB / 48GB Mac / 1x L40S 48GB) and <strong>FP8 needs ~43.6 GB VRAM</strong>.</p>
+  <p>Architecture: <strong>Dense</strong> (32.8B total params · 64 layers · max context 128K). At 8K context, <strong>Q4_K_M needs ~24.3 GB VRAM</strong> (1x RTX 5090 32GB / 48GB Mac / 1x L40S 48GB) and <strong>FP8 needs ~41.6 GB VRAM</strong>.</p>
 </section>
 <div class="panel" id="tool-root"></div>
 <div class="panel" data-affiliate="gpu" style="border-left:4px solid #059669"></div>
 <div class="panel">
-  <h2>Qwen2.5-Coder-32B-Instruct Memory Breakdown by Quantization (8K Context, Batch=1)</h2>
+  <h2>Exact Hardware &amp; KV Cache Summary (Qwen2.5-Coder-32B-Instruct)</h2>
+  <p style="margin-bottom:8px">Standard GQA (64 layers, 8 KV heads, head_dim 128) uses ~0.250 GB FP16 KV cache per 1K tokens at batch=1. At 8K context, Q4_K_M totals <strong>24.3 GB</strong> (19.0 GB weights + 5.3 GB KV &amp; overhead), scaling to <strong>31.1 GB</strong> at 32K context. Compare all GPUs in the <a href="/vram-calculator/">Local AI Hardware &amp; LLM VRAM Calculator</a>.</p>
   <table>
-    <thead><tr><th>Precision / Format</th><th>Model Weights</th><th>KV Cache + Overhead</th><th>Total Est. VRAM</th><th>Recommended GPU</th></tr></thead>
+    <thead><tr><th>Precision / Format</th><th>Model Weights</th><th>KV Cache + Overhead (8K)</th><th>Total Est. VRAM</th><th>Recommended GPU</th></tr></thead>
     <tbody>
-      <tr><td><strong>IQ3_XS (3-bit)</strong></td><td>12.5 GB</td><td>5.9 GB</td><td><strong>18.4 GB</strong></td><td>1x RTX 3090 or RTX 4090 24GB / 36GB Mac</td></tr>
-      <tr><td><strong>Q4_K_M / AWQ (4-bit)</strong></td><td>19.0 GB</td><td>6.9 GB</td><td><strong>25.9 GB</strong></td><td>1x RTX 5090 32GB / 48GB Mac / 1x L40S 48GB</td></tr>
-      <tr><td><strong>FP8 / INT8 (8-bit)</strong></td><td>34.4 GB</td><td>9.2 GB</td><td><strong>43.6 GB</strong></td><td>1x L40S / A6000 48GB or 2x RTX 4090 24GB</td></tr>
-      <tr><td><strong>FP16 / BF16 (16-bit)</strong></td><td>65.6 GB</td><td>13.9 GB</td><td><strong>79.5 GB</strong></td><td>1x A100 80GB / H100 80GB / 128GB Mac Studio</td></tr>
+      <tr><td><strong>IQ3_XS (3-bit)</strong></td><td>12.5 GB</td><td>4.5 GB</td><td><strong>17.0 GB</strong></td><td>1x RTX 3090 or RTX 4090 24GB / 36GB Mac</td></tr>
+      <tr><td><strong>Q4_K_M / AWQ (4-bit)</strong></td><td>19.0 GB</td><td>5.3 GB</td><td><strong>24.3 GB</strong></td><td>1x RTX 5090 32GB / 48GB Mac / 1x L40S 48GB</td></tr>
+      <tr><td><strong>FP8 / INT8 (8-bit)</strong></td><td>34.4 GB</td><td>7.2 GB</td><td><strong>41.6 GB</strong></td><td>1x L40S / A6000 48GB or 2x RTX 4090 24GB</td></tr>
+      <tr><td><strong>FP16 / BF16 (16-bit)</strong></td><td>65.6 GB</td><td>10.9 GB</td><td><strong>76.5 GB</strong></td><td>1x A100 80GB / H100 80GB / 128GB Mac Studio</td></tr>
     </tbody>
   </table>
 </div>
 <div class="panel">
-  <h2>Hardware Compatibility Check (Qwen2.5-Coder-32B-Instruct in Q4_K_M ~25.9 GB)</h2>
+  <h2>Ready-to-Run Serving CLI (Qwen/Qwen2.5-Coder-32B-Instruct)</h2>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:8px">Copy-paste flags tuned for Qwen2.5-Coder-32B-Instruct (64 layers, 16K context, 1x GPU tensor parallel):</p>
+  <pre style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px;overflow-x:auto;font-size:12.5px"><code># vLLM (Production OpenAI-compatible server)
+vllm serve Qwen/Qwen2.5-Coder-32B-Instruct --tensor-parallel-size 1 --max-model-len 16384 --gpu-memory-utilization 0.92 --kv-cache-dtype fp8
+
+# llama.cpp (24GB RTX 4090 layer offload: 57/64 layers on GPU)
+llama-server -hf Qwen/Qwen2.5-Coder-32B-Instruct -ngl 57 -c 16384 -fa
+
+# Ollama (Flash Attention + q8_0 KV cache)
+OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=q8_0 ollama run qwen2.5-coder-32b-instruct</code></pre>
+</div>
+<div class="panel">
+  <h2>Hardware Compatibility &amp; Theoretical Decode Speed (Qwen2.5-Coder-32B-Instruct Q4_K_M ~24.3 GB)</h2>
   <table>
-    <thead><tr><th>Hardware</th><th>Memory</th><th>Q4_K_M (8K Ctx) Fit</th></tr></thead>
+    <thead><tr><th>Hardware</th><th>Memory &amp; Bandwidth</th><th>Q4_K_M (8K Ctx) Fit &amp; Est. Speed</th></tr></thead>
     <tbody>
-      <tr><td>NVIDIA RTX 3090 / RTX 4090</td><td>24 GB VRAM</td><td>Needs +1.9 GB (use lower quant or cloud GPU)</td></tr>
-      <tr><td>NVIDIA RTX 5090</td><td>32 GB VRAM</td><td>Fits comfortably (headroom for 16K–32K ctx)</td></tr>
-      <tr><td>NVIDIA L40S / RTX A6000</td><td>48 GB VRAM</td><td>Fits comfortably (headroom for 16K–32K ctx)</td></tr>
-      <tr><td>NVIDIA A100 / H100 (Single)</td><td>80 GB VRAM</td><td>Fits comfortably (headroom for 16K–32K ctx)</td></tr>
-      <tr><td>Apple Mac Studio (Unified)</td><td>128 GB (approx. 96 GB GPU)</td><td>Fits comfortably (headroom for 16K–32K ctx)</td></tr>
+      <tr><td>NVIDIA RTX 3090 / RTX 4090</td><td>24 GB · 1,008 GB/s</td><td>OOM (+0.3 GB) · <a href="https://runpod.io?ref=20i9zfl1" target="_blank" rel="sponsored noopener noreferrer">Rent Cloud GPU</a></td></tr>
+      <tr><td>NVIDIA RTX 5090</td><td>32 GB · 1,792 GB/s</td><td>Fits comfortably (16K–32K ctx · ~68 tok/s)</td></tr>
+      <tr><td>NVIDIA L40S / RTX A6000</td><td>48 GB · 864 GB/s</td><td>Fits comfortably (16K–32K ctx · ~33 tok/s)</td></tr>
+      <tr><td>NVIDIA H100 (Single PCIe/SXM)</td><td>80 GB · 3,350 GB/s</td><td>Fits comfortably (16K–32K ctx · ~127 tok/s)</td></tr>
+      <tr><td>Apple M4 Max Studio</td><td>128 GB (~96 GB GPU) · 546 GB/s</td><td>Fits comfortably (16K–32K ctx · ~21 tok/s)</td></tr>
     </tbody>
   </table>
 </div>
@@ -70,15 +85,15 @@
   <h2>Frequently Asked Questions</h2>
   <details class="faq-item" open>
     <summary>How much VRAM does Qwen2.5-Coder-32B-Instruct need in Q4_K_M?</summary>
-    <p>Qwen2.5-Coder-32B-Instruct requires ~19.0 GB for 4-bit Q4_K_M weights plus ~6.9 GB for 8K KV cache and CUDA runtime overhead, totaling <strong>25.9 GB VRAM</strong>.</p>
+    <p>Qwen2.5-Coder-32B-Instruct requires ~19.0 GB for 4-bit Q4_K_M weights plus ~5.3 GB for 8K KV cache and CUDA runtime overhead, totaling <strong>24.3 GB VRAM</strong> (31.1 GB at 32K context).</p>
   </details>
   <details class="faq-item" open>
     <summary>Can a single RTX 4090 (24GB) run Qwen2.5-Coder-32B-Instruct?</summary>
-    <p>Needs +1.9 GB (use lower quant or cloud GPU) at Q4_K_M and 8K context. For long-context serving or multi-user concurrency, consider an on-demand 48GB/80GB cloud GPU.</p>
+    <p>OOM (+0.3 GB) · <a href="https://runpod.io?ref=20i9zfl1" target="_blank" rel="sponsored noopener noreferrer">Rent Cloud GPU</a>. With llama.cpp hybrid CPU/GPU offload, you can keep 57 of 64 layers in 24GB VRAM.</p>
   </details>
   <details class="faq-item">
-    <summary>How is VRAM calculated for Dense models?</summary>
-    <p>Total VRAM = (Total Parameters &times; Bytes per Parameter) + (KV Cache per 1K tokens &times; Context &times; Batch) + 15% runtime buffer. Even for Mixture-of-Experts models, all total weights (32.8B) must be loaded in memory.</p>
+    <summary>How is KV cache calculated for Dense (64 layers)?</summary>
+    <p>Standard GQA (64 layers, 8 KV heads, head_dim 128) uses ~0.250 GB FP16 KV cache per 1K tokens at batch=1. Total VRAM = Weights + (KV per 1K tokens &times; Context_K) + 12% CUDA/vLLM allocator buffer.</p>
   </details>
 </div>
 <div class="ad-slot">
@@ -86,8 +101,9 @@
   <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
 <div class="panel">
-  <h2>Compare Other Open-Weight LLM VRAM Guides</h2>
-  <div><a class="tag-pill" href="/vram-calculator/deepseek-r1-1-5b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">DeepSeek-R1-Distill-Qwen-1.5B</a><a class="tag-pill" href="/vram-calculator/deepseek-r1-7b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">DeepSeek-R1-Distill-Qwen-7B</a><a class="tag-pill" href="/vram-calculator/deepseek-r1-8b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">DeepSeek-R1-Distill-Llama-8B</a><a class="tag-pill" href="/vram-calculator/deepseek-r1-14b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">DeepSeek-R1-Distill-Qwen-14B</a><a class="tag-pill" href="/vram-calculator/deepseek-r1-32b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">DeepSeek-R1-Distill-Qwen-32B</a><a class="tag-pill" href="/vram-calculator/deepseek-r1-70b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">DeepSeek-R1-Distill-Llama-70B</a><a class="tag-pill" href="/vram-calculator/qwen-3-8b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">Qwen3-8B</a><a class="tag-pill" href="/vram-calculator/qwen-3-14b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">Qwen3-14B</a><a class="tag-pill" href="/vram-calculator/qwen-3-30b-a3b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">Qwen3-30B-A3B MoE</a><a class="tag-pill" href="/vram-calculator/qwen-3-32b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">Qwen3-32B</a></div>
+  <h2>Similar VRAM-Tier Models &amp; API Cost Comparison</h2>
+  <div style="margin-bottom:8px"><a class="tag-pill" href="/vram-calculator/deepseek-r1-14b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">DeepSeek-R1-Distill-Qwen-14B</a><a class="tag-pill" href="/vram-calculator/deepseek-r1-32b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">DeepSeek-R1-Distill-Qwen-32B</a><a class="tag-pill" href="/vram-calculator/qwen-3-14b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">Qwen3-14B</a></div>
+  <p style="font-size:13px;color:var(--muted);margin:0">Hosting locally vs paying per token? <a href="/ai-token-calculator/">Compare self-hosted GPU cost vs API token pricing &rarr;</a></p>
 </div>
 <footer class="footer">
   <span>Imuxuan DevTools · 100% client-side privacy tools</span>

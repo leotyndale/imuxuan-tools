@@ -3,19 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DeepSeek-V3 685B MoE VRAM Requirements & GPU Calculator (Q4_K_M / FP8 / FP16) | Imuxuan DevTools</title>
-<meta name="description" content="Exact GPU VRAM calculator for DeepSeek-V3 685B MoE (MoE (37B active)). Q4_K_M needs ~465.5 GB VRAM, FP8/INT8 needs ~835.8 GB, FP16 needs ~1584.1 GB. Check RTX 4090, RTX 5090, Mac, and Cloud GPU sizing.">
+<title>DeepSeek-V3 685B MoE VRAM Calculator: KV Cache & vLLM Flags | Imuxuan</title>
+<meta name="description" content="Exact DeepSeek-V3 685B MoE (MoE (37B active)) VRAM calculator: Q4_K_M ~446.4 GB, FP8 ~807.0 GB, FP16 ~1535.8 GB at 8K ctx. Includes 61-layer KV cache math, tok/s & vLLM/llama.cpp CLI.">
 <link rel="canonical" href="https://tools.imuxuan.com/vram-calculator/deepseek-v3-685b/">
-<meta property="og:title" content="DeepSeek-V3 685B MoE VRAM Requirements & GPU Calculator (Q4_K_M / FP8 / FP16) | Imuxuan DevTools">
-<meta property="og:description" content="Exact GPU VRAM calculator for DeepSeek-V3 685B MoE (MoE (37B active)). Q4_K_M needs ~465.5 GB VRAM, FP8/INT8 needs ~835.8 GB, FP16 needs ~1584.1 GB. Check RTX 4090, RTX 5090, Mac, and Cloud GPU sizing.">
+<meta property="og:title" content="DeepSeek-V3 685B MoE VRAM Calculator: KV Cache & vLLM Flags | Imuxuan">
+<meta property="og:description" content="Exact DeepSeek-V3 685B MoE (MoE (37B active)) VRAM calculator: Q4_K_M ~446.4 GB, FP8 ~807.0 GB, FP16 ~1535.8 GB at 8K ctx. Includes 61-layer KV cache math, tok/s & vLLM/llama.cpp CLI.">
 <meta property="og:url" content="https://tools.imuxuan.com/vram-calculator/deepseek-v3-685b/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://tools.imuxuan.com/apple-touch-icon.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261208a">
 <link rel="stylesheet" href="/assets/style.css?v=20261205">
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T3NH7JFM');</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6702418077134170" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "DeepSeek-V3 685B MoE VRAM & KV Cache Calculator", "url": "https://tools.imuxuan.com/vram-calculator/deepseek-v3-685b/", "inLanguage": "en", "applicationCategory": "DeveloperApplication", "operatingSystem": "All", "isAccessibleForFree": true, "dateModified": "2026-12-08", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["61-layer MLA KV cache memory math", "Copy-paste vLLM, llama.cpp (-ngl) & Ollama CLI flags", "RTX 4090 / RTX 5090 / Apple Silicon tok/s throughput matrix"], "author": {"@type": "Person", "name": "Leo Tyndale", "url": "https://github.com/leotyndale", "sameAs": ["https://github.com/leotyndale", "https://dev.to/leotyndale"]}, "description": "Exact DeepSeek-V3 685B MoE (MoE (37B active)) VRAM calculator: Q4_K_M ~446.4 GB, FP8 ~807.0 GB, FP16 ~1535.8 GB at 8K ctx. Includes 61-layer KV cache math, tok/s & vLLM/llama.cpp CLI."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tools.imuxuan.com/"}, {"@type": "ListItem", "position": 2, "name": "LLM VRAM Calculator", "item": "https://tools.imuxuan.com/vram-calculator/"}, {"@type": "ListItem", "position": 3, "name": "DeepSeek-V3 685B MoE", "item": "https://tools.imuxuan.com/vram-calculator/deepseek-v3-685b/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much VRAM does DeepSeek-V3 685B MoE need in Q4_K_M?", "acceptedAnswer": {"@type": "Answer", "text": "DeepSeek-V3 685B MoE requires approximately 397.3 GB for Q4_K_M weights plus 68.2 GB for 8K KV cache and runtime overhead, totaling ~465.5 GB VRAM. Recommended hardware: 8x H200 141GB or 8x–16x H100 80GB cluster."}}, {"@type": "Question", "name": "Can a single RTX 4090 (24GB) run DeepSeek-V3 685B MoE?", "acceptedAnswer": {"@type": "Answer", "text": "In Q4_K_M at 8K context, DeepSeek-V3 685B MoE uses ~465.5 GB VRAM. Status on a single 24GB RTX 4090: Needs +441.5 GB (use lower quant or cloud GPU)."}}, {"@type": "Question", "name": "What is the best cloud GPU for hosting DeepSeek-V3 685B MoE?", "acceptedAnswer": {"@type": "Answer", "text": "For production vLLM or Ollama hosting of DeepSeek-V3 685B MoE (MoE (37B active)), target 8x H200 141GB or 8x–16x H100 80GB cluster in 4-bit or 8x H200 141GB or 8x–16x H100 80GB cluster in FP8 on on-demand GPU clouds such as RunPod or Vultr."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much VRAM does DeepSeek-V3 685B MoE need in Q4_K_M?", "acceptedAnswer": {"@type": "Answer", "text": "DeepSeek-V3 685B MoE requires ~397.3 GB for Q4_K_M weights plus ~49.1 GB for 8K KV cache (0.067 GB/1K) and runtime overhead, totaling ~446.4 GB VRAM (or ~448.2 GB at 32K context). Recommended hardware: 8x H200 141GB or 8x–16x H100 80GB cluster."}}, {"@type": "Question", "name": "Can a single RTX 4090 (24GB) run DeepSeek-V3 685B MoE?", "acceptedAnswer": {"@type": "Answer", "text": "In Q4_K_M at 8K context, DeepSeek-V3 685B MoE uses ~446.4 GB VRAM. On a 24GB RTX 4090 (1008 GB/s), you can offload 3/61 layers in llama.cpp (~34 tok/s when fully in VRAM)."}}, {"@type": "Question", "name": "What is the best vLLM command for DeepSeek-V3 685B MoE?", "acceptedAnswer": {"@type": "Answer", "text": "Run `vllm serve deepseek-ai/DeepSeek-V3 --tensor-parallel-size 8 --max-model-len 16384 --gpu-memory-utilization 0.92 --kv-cache-dtype fp8` on 8x H200 141GB or 8x–16x H100 80GB cluster."}}]}</script>
 </head>
 <body data-engine="ai-vram" data-default-params="685.0" data-default-quant="1.05" data-model-name="DeepSeek-V3 685B MoE">
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3NH7JFM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -37,32 +39,45 @@
 </div>
 <section class="hero tool-hero">
   <h1>DeepSeek-V3 685B MoE VRAM Calculator &amp; GPU Sizing</h1>
-  <p>Architecture: <strong>MoE (37B active)</strong> (685.0B total params · max context 128K). At 8K context, <strong>Q4_K_M needs ~465.5 GB VRAM</strong> (8x H200 141GB or 8x–16x H100 80GB cluster) and <strong>FP8 needs ~835.8 GB VRAM</strong>.</p>
+  <p>Architecture: <strong>MoE (37B active)</strong> (685.0B total params · 61 layers · max context 128K). At 8K context, <strong>Q4_K_M needs ~446.4 GB VRAM</strong> (8x H200 141GB or 8x–16x H100 80GB cluster) and <strong>FP8 needs ~807.0 GB VRAM</strong>.</p>
 </section>
 <div class="panel" id="tool-root"></div>
 <div class="panel" data-affiliate="gpu" style="border-left:4px solid #059669"></div>
 <div class="panel">
-  <h2>DeepSeek-V3 685B MoE Memory Breakdown by Quantization (8K Context, Batch=1)</h2>
+  <h2>Exact Hardware &amp; KV Cache Summary (DeepSeek-V3 685B MoE)</h2>
+  <p style="margin-bottom:8px">DeepSeek MLA (Multi-Head Latent Attention, 61 layers, compressed latent dim 576) cuts KV cache to ~0.067 GB per 1K tokens (~85–90% smaller than standard MHA). At 8K context, Q4_K_M totals <strong>446.4 GB</strong> (397.3 GB weights + 49.1 GB KV &amp; overhead), scaling to <strong>448.2 GB</strong> at 32K context. Compare all GPUs in the <a href="/vram-calculator/">Local AI Hardware &amp; LLM VRAM Calculator</a>.</p>
   <table>
-    <thead><tr><th>Precision / Format</th><th>Model Weights</th><th>KV Cache + Overhead</th><th>Total Est. VRAM</th><th>Recommended GPU</th></tr></thead>
+    <thead><tr><th>Precision / Format</th><th>Model Weights</th><th>KV Cache + Overhead (8K)</th><th>Total Est. VRAM</th><th>Recommended GPU</th></tr></thead>
     <tbody>
-      <tr><td><strong>IQ3_XS (3-bit)</strong></td><td>260.3 GB</td><td>47.7 GB</td><td><strong>308.0 GB</strong></td><td>4x H100 80GB or 4x A100 80GB</td></tr>
-      <tr><td><strong>Q4_K_M / AWQ (4-bit)</strong></td><td>397.3 GB</td><td>68.2 GB</td><td><strong>465.5 GB</strong></td><td>8x H200 141GB or 8x–16x H100 80GB cluster</td></tr>
-      <tr><td><strong>FP8 / INT8 (8-bit)</strong></td><td>719.2 GB</td><td>116.5 GB</td><td><strong>835.8 GB</strong></td><td>8x H200 141GB or 8x–16x H100 80GB cluster</td></tr>
-      <tr><td><strong>FP16 / BF16 (16-bit)</strong></td><td>1370.0 GB</td><td>214.1 GB</td><td><strong>1584.1 GB</strong></td><td>8x H200 141GB or 8x–16x H100 80GB cluster</td></tr>
+      <tr><td><strong>IQ3_XS (3-bit)</strong></td><td>260.3 GB</td><td>32.6 GB</td><td><strong>292.9 GB</strong></td><td>4x H100 80GB or 4x A100 80GB</td></tr>
+      <tr><td><strong>Q4_K_M / AWQ (4-bit)</strong></td><td>397.3 GB</td><td>49.1 GB</td><td><strong>446.4 GB</strong></td><td>8x H200 141GB or 8x–16x H100 80GB cluster</td></tr>
+      <tr><td><strong>FP8 / INT8 (8-bit)</strong></td><td>719.2 GB</td><td>87.7 GB</td><td><strong>807.0 GB</strong></td><td>8x H200 141GB or 8x–16x H100 80GB cluster</td></tr>
+      <tr><td><strong>FP16 / BF16 (16-bit)</strong></td><td>1370.0 GB</td><td>165.8 GB</td><td><strong>1535.8 GB</strong></td><td>8x H200 141GB or 8x–16x H100 80GB cluster</td></tr>
     </tbody>
   </table>
 </div>
 <div class="panel">
-  <h2>Hardware Compatibility Check (DeepSeek-V3 685B MoE in Q4_K_M ~465.5 GB)</h2>
+  <h2>Ready-to-Run Serving CLI (deepseek-ai/DeepSeek-V3)</h2>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:8px">Copy-paste flags tuned for DeepSeek-V3 685B MoE (61 layers, 16K context, 8x GPU tensor parallel):</p>
+  <pre style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px;overflow-x:auto;font-size:12.5px"><code># vLLM (Production OpenAI-compatible server)
+vllm serve deepseek-ai/DeepSeek-V3 --tensor-parallel-size 8 --max-model-len 16384 --gpu-memory-utilization 0.92 --kv-cache-dtype fp8
+
+# llama.cpp (24GB RTX 4090 layer offload: 3/61 layers on GPU)
+llama-server -hf deepseek-ai/DeepSeek-V3 -ngl 3 -c 16384 -fa
+
+# Ollama (Flash Attention + q8_0 KV cache)
+OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=q8_0 ollama run deepseek-v3</code></pre>
+</div>
+<div class="panel">
+  <h2>Hardware Compatibility &amp; Theoretical Decode Speed (DeepSeek-V3 685B MoE Q4_K_M ~446.4 GB)</h2>
   <table>
-    <thead><tr><th>Hardware</th><th>Memory</th><th>Q4_K_M (8K Ctx) Fit</th></tr></thead>
+    <thead><tr><th>Hardware</th><th>Memory &amp; Bandwidth</th><th>Q4_K_M (8K Ctx) Fit &amp; Est. Speed</th></tr></thead>
     <tbody>
-      <tr><td>NVIDIA RTX 3090 / RTX 4090</td><td>24 GB VRAM</td><td>Needs +441.5 GB (use lower quant or cloud GPU)</td></tr>
-      <tr><td>NVIDIA RTX 5090</td><td>32 GB VRAM</td><td>Needs +433.5 GB (use lower quant or cloud GPU)</td></tr>
-      <tr><td>NVIDIA L40S / RTX A6000</td><td>48 GB VRAM</td><td>Needs +417.5 GB (use lower quant or cloud GPU)</td></tr>
-      <tr><td>NVIDIA A100 / H100 (Single)</td><td>80 GB VRAM</td><td>Needs +385.5 GB (use lower quant or cloud GPU)</td></tr>
-      <tr><td>Apple Mac Studio (Unified)</td><td>128 GB (approx. 96 GB GPU)</td><td>Needs +369.5 GB (use lower quant or cloud GPU)</td></tr>
+      <tr><td>NVIDIA RTX 3090 / RTX 4090</td><td>24 GB · 1,008 GB/s</td><td>OOM (+422.4 GB) · <a href="https://runpod.io?ref=20i9zfl1" target="_blank" rel="sponsored noopener noreferrer">Rent Cloud GPU</a></td></tr>
+      <tr><td>NVIDIA RTX 5090</td><td>32 GB · 1,792 GB/s</td><td>OOM (+414.4 GB) · <a href="https://runpod.io?ref=20i9zfl1" target="_blank" rel="sponsored noopener noreferrer">Rent Cloud GPU</a></td></tr>
+      <tr><td>NVIDIA L40S / RTX A6000</td><td>48 GB · 864 GB/s</td><td>OOM (+398.4 GB) · <a href="https://runpod.io?ref=20i9zfl1" target="_blank" rel="sponsored noopener noreferrer">Rent Cloud GPU</a></td></tr>
+      <tr><td>NVIDIA H100 (Single PCIe/SXM)</td><td>80 GB · 3,350 GB/s</td><td>OOM (+366.4 GB) · <a href="https://runpod.io?ref=20i9zfl1" target="_blank" rel="sponsored noopener noreferrer">Rent Cloud GPU</a></td></tr>
+      <tr><td>Apple M4 Max Studio</td><td>128 GB (~96 GB GPU) · 546 GB/s</td><td>OOM (+350.4 GB) · <a href="https://runpod.io?ref=20i9zfl1" target="_blank" rel="sponsored noopener noreferrer">Rent Cloud GPU</a></td></tr>
     </tbody>
   </table>
 </div>
@@ -70,15 +85,15 @@
   <h2>Frequently Asked Questions</h2>
   <details class="faq-item" open>
     <summary>How much VRAM does DeepSeek-V3 685B MoE need in Q4_K_M?</summary>
-    <p>DeepSeek-V3 685B MoE requires ~397.3 GB for 4-bit Q4_K_M weights plus ~68.2 GB for 8K KV cache and CUDA runtime overhead, totaling <strong>465.5 GB VRAM</strong>.</p>
+    <p>DeepSeek-V3 685B MoE requires ~397.3 GB for 4-bit Q4_K_M weights plus ~49.1 GB for 8K KV cache and CUDA runtime overhead, totaling <strong>446.4 GB VRAM</strong> (448.2 GB at 32K context).</p>
   </details>
   <details class="faq-item" open>
     <summary>Can a single RTX 4090 (24GB) run DeepSeek-V3 685B MoE?</summary>
-    <p>Needs +441.5 GB (use lower quant or cloud GPU) at Q4_K_M and 8K context. For long-context serving or multi-user concurrency, consider an on-demand 48GB/80GB cloud GPU.</p>
+    <p>OOM (+422.4 GB) · <a href="https://runpod.io?ref=20i9zfl1" target="_blank" rel="sponsored noopener noreferrer">Rent Cloud GPU</a>. With llama.cpp hybrid CPU/GPU offload, you can keep 3 of 61 layers in 24GB VRAM.</p>
   </details>
   <details class="faq-item">
-    <summary>How is VRAM calculated for MoE (37B active) models?</summary>
-    <p>Total VRAM = (Total Parameters &times; Bytes per Parameter) + (KV Cache per 1K tokens &times; Context &times; Batch) + 15% runtime buffer. Even for Mixture-of-Experts models, all total weights (685.0B) must be loaded in memory.</p>
+    <summary>How is KV cache calculated for MoE (37B active) (61 layers)?</summary>
+    <p>DeepSeek MLA (Multi-Head Latent Attention, 61 layers, compressed latent dim 576) cuts KV cache to ~0.067 GB per 1K tokens (~85–90% smaller than standard MHA). Total VRAM = Weights + (KV per 1K tokens &times; Context_K) + 12% CUDA/vLLM allocator buffer.</p>
   </details>
 </div>
 <div class="ad-slot">
@@ -86,8 +101,9 @@
   <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
 <div class="panel">
-  <h2>Compare Other Open-Weight LLM VRAM Guides</h2>
-  <div><a class="tag-pill" href="/vram-calculator/deepseek-r1-671b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">DeepSeek-R1 671B MoE</a><a class="tag-pill" href="/vram-calculator/deepseek-r1-1-5b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">DeepSeek-R1-Distill-Qwen-1.5B</a><a class="tag-pill" href="/vram-calculator/deepseek-r1-7b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">DeepSeek-R1-Distill-Qwen-7B</a><a class="tag-pill" href="/vram-calculator/deepseek-r1-8b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">DeepSeek-R1-Distill-Llama-8B</a><a class="tag-pill" href="/vram-calculator/deepseek-r1-14b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">DeepSeek-R1-Distill-Qwen-14B</a><a class="tag-pill" href="/vram-calculator/deepseek-r1-32b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">DeepSeek-R1-Distill-Qwen-32B</a><a class="tag-pill" href="/vram-calculator/deepseek-r1-70b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">DeepSeek-R1-Distill-Llama-70B</a><a class="tag-pill" href="/vram-calculator/deepseek-v2-5-236b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">DeepSeek-V2.5 236B MoE</a><a class="tag-pill" href="/vram-calculator/qwen-3-8b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">Qwen3-8B</a><a class="tag-pill" href="/vram-calculator/qwen-3-14b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">Qwen3-14B</a></div>
+  <h2>Similar VRAM-Tier Models &amp; API Cost Comparison</h2>
+  <div style="margin-bottom:8px"><a class="tag-pill" href="/vram-calculator/deepseek-r1-671b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">DeepSeek-R1 671B MoE</a><a class="tag-pill" href="/vram-calculator/deepseek-r1-1-5b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">DeepSeek-R1-Distill-Qwen-1.5B</a><a class="tag-pill" href="/vram-calculator/deepseek-r1-7b/" style="display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;text-decoration:none;color:var(--fg);margin:4px">DeepSeek-R1-Distill-Qwen-7B</a></div>
+  <p style="font-size:13px;color:var(--muted);margin:0">Hosting locally vs paying per token? <a href="/ai-token-calculator/">Compare self-hosted GPU cost vs API token pricing &rarr;</a></p>
 </div>
 <footer class="footer">
   <span>Imuxuan DevTools · 100% client-side privacy tools</span>
