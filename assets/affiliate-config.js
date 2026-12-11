@@ -60,8 +60,56 @@ window.IMUXUAN_AFFILIATES = {
         '</div>' +
       '</div>';
   }
+  function renderTieredAffiliateCard(el, opts) {
+    const aff = window.IMUXUAN_AFFILIATES;
+    if (!aff) return;
+    const mode = el.dataset.affiliateTiered || "gpu";
+    if (opts && opts.vram !== undefined) el.dataset.vramHint = String(opts.vram);
+    if (opts && opts.monthlySpend !== undefined) el.dataset.monthlySpend = String(opts.monthlySpend);
+    const vram = Number(el.dataset.vramHint || 24);
+    const spend = Number(el.dataset.monthlySpend || 0);
+
+    let headline = "Out of Local VRAM? Spin Up Dedicated GPU in 60s";
+    let sub = aff.runpod.name + ": " + aff.runpod.tagline;
+    let primary = aff.runpod;
+    let secondary = aff.vultr;
+
+    if (mode === "token" && spend >= 300) {
+      headline = "Monthly API Spend > $300? Switch to Flat-Rate GPU Hosting";
+      sub = "Self-host vLLM on RunPod or Vultr VPC to cut recurring token bills by 60%+";
+    } else if (vram > 48) {
+      headline = "Need Multi-GPU 80GB+ Cluster (" + vram + " GB VRAM)?";
+      sub = "Vultr Dedicated H100/A100 VPC ($300 credit) · DigitalOcean GPU Droplets ($200 credit)";
+      primary = aff.vultr;
+      secondary = aff.digitalocean;
+    } else if (vram > 24) {
+      headline = "Need 48 GB VRAM (" + vram + " GB Required)?";
+      sub = "RunPod A6000 / L40S 48GB (~$0.44–$0.79/hr) · 1-click vLLM for full 32K context";
+    } else {
+      headline = "Run 24 GB Class Models Without Buying Hardware";
+      sub = "RunPod RTX 4090 24GB (~$0.34/hr) · Vast.ai on-demand GPUs";
+      secondary = aff.vastai;
+    }
+
+    const hEl = el.querySelector("[data-aff-headline]");
+    const sEl = el.querySelector("[data-aff-sub]");
+    const pEl = el.querySelector("[data-aff-primary]");
+    const secEl = el.querySelector("[data-aff-secondary]");
+    if (hEl) hEl.textContent = headline;
+    if (sEl) sEl.textContent = sub;
+    if (pEl) { pEl.href = primary.url; pEl.textContent = primary.name + " →"; }
+    if (secEl) { secEl.href = secondary.url; secEl.textContent = secondary.name; }
+  }
+  window.updateTieredAffiliate = function (opts) {
+    document.querySelectorAll("[data-affiliate-tiered]").forEach(function (el) {
+      renderTieredAffiliateCard(el, opts);
+    });
+  };
   function init() {
     document.querySelectorAll("[data-affiliate]").forEach(renderAffiliateCard);
+    document.querySelectorAll("[data-affiliate-tiered]").forEach(function (el) {
+      renderTieredAffiliateCard(el);
+    });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

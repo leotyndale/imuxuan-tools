@@ -1,0 +1,80 @@
+[
+  {
+    "slug": "deepseek-r1-api-cost",
+    "id": "deepseek/deepseek-r1",
+    "name": "DeepSeek-R1 (671B Reasoning)",
+    "provider": "DeepSeek",
+    "input_per_1m": 0.55,
+    "output_per_1m": 2.19,
+    "cache_hit_per_1m": 0.14,
+    "context_window": "128K",
+    "open_weights": true,
+    "vram_slug": "deepseek-r1-671b",
+    "break_even_note": "If monthly API spend exceeds $350, compare self-hosting quantized DeepSeek-R1 or 32B Distill on RunPod."
+  },
+  {
+    "slug": "deepseek-v3-api-cost",
+    "id": "deepseek/deepseek-chat",
+    "name": "DeepSeek-V3 (Chat)",
+    "provider": "DeepSeek",
+    "input_per_1m": 0.27,
+    "output_per_1m": 1.10,
+    "cache_hit_per_1m": 0.07,
+    "context_window": "128K",
+    "open_weights": true,
+    "vram_slug": "deepseek-v3-685b",
+    "break_even_note": "Ultra-low API rate; self-hosting makes sense mainly for data residency or zero-rate-limit throughput."
+  },
+  {
+    "slug": "claude-sonnet-4-api-cost",
+    "id": "anthropic/claude-sonnet-4",
+    "name": "Claude Sonnet 4",
+    "provider": "Anthropic",
+    "input_per_1m": 3.00,
+    "output_per_1m": 15.00,
+    "cache_hit_per_1m": 0.30,
+    "context_window": "200K",
+    "open_weights": false,
+    "vram_slug": null,
+    "break_even_note": "High output token cost ($15/1M); offloading batch tasks to open-weight 32B/70B on RunPod cuts spend by 70%+."
+  },
+  {
+    "slug": "gpt-4o-api-cost",
+    "id": "openai/gpt-4o",
+    "name": "GPT-4o",
+    "provider": "OpenAI",
+    "input_per_1m": 2.50,
+    "output_per_1m": 10.00,
+    "cache_hit_per_1m": 1.25,
+    "context_window": "128K",
+    "open_weights": false,
+    "vram_slug": null,
+    "break_even_note": "Consider hybrid routing: keep complex reasoning on GPT-4o and route classification/extraction to self-hosted Qwen3-32B."
+  },
+  {
+    "slug": "gemini-2-5-flash-api-cost",
+    "id": "google/gemini-2.5-flash",
+    "name": "Gemini 2.5 Flash",
+    "provider": "Google",
+    "input_per_1m": 0.15,
+    "output_per_1m": 0.60,
+    "cache_hit_per_1m": 0.0375,
+    "context_window": "1M",
+    "open_weights": false,
+    "vram_slug": null,
+    "break_even_note": "Best-in-class commercial price-performance for high-volume 1M-context pipelines."
+  },
+  {
+    "slug": "qwen3-235b-a22b-api-cost",
+    "id": "qwen/qwen3-235b-a22b",
+    "name": "Qwen3-235B-A22B MoE",
+    "provider": "Alibaba / OpenRouter",
+    "input_per_1m": 0.20,
+    "output_per_1m": 0.60,
+    "cache_hit_per_1m": null,
+    "context_window": "128K",
+    "open_weights": true,
+    "vram_slug": "qwen-3-235b-a22b",
+    "break_even_note": "Open-weight MoE with 22B active params; deployable on 2x A100/H100 80GB for predictable flat-rate inference."
+  }
+]
