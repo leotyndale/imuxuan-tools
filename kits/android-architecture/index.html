@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Android &amp; Cross-Platform Arch Kit + GDE Async Audit | Imuxuan DevTools</title>
+<meta name="description" content="Production APK size/SO bloat scanner, Compose responsive dimens generator, ANR/startup triage playbooks, and 48h GDE async architecture audit.">
+<link rel="canonical" href="https://tools.imuxuan.com/kits/android-architecture/">
+<meta property="og:title" content="Android &amp; Cross-Platform Arch Kit + GDE Async Audit | Imuxuan DevTools">
+<meta property="og:description" content="Practical Android performance, APK size governance, on-device AI quantization matrix, and 48h async architecture audit by an Android GDE.">
+<meta property="og:url" content="https://tools.imuxuan.com/kits/android-architecture/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tools.imuxuan.com/apple-touch-icon.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261208a">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>(function(){if(localStorage.getItem('imuxuan_tools_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
+<link rel="stylesheet" href="/assets/style.css?v=20261130a">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3NH7JFM');</script>
+<!-- End Google Tag Manager -->
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3NH7JFM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div class="wrap">
+<nav class="nav">
+  <a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 64 64" fill="none"><path d="M47 16C31 16 18.5 25.5 17 41.5c-.2 2.2 1.4 3.5 3.4 3.5 14.5 0 26.6-10.5 26.6-29z" fill="#fff"/><path d="M16 48c5.5-5.5 14-12.5 24-18.5" stroke="#059669" stroke-width="3.6" stroke-linecap="round"/><path d="M48 44l1.4 3.4L53 48.8l-3.6 1.4L48 53.5l-1.4-3.3L43 48.8l3.6-1.4L48 44z" fill="#fef08a"/></svg></span><span>Imuxuan DevTools</span></a>
+  <div class="nav-links">
+    <a href="/kits/" data-en="Kits" data-zh="实战套件">Kits</a>
+    <a href="/chat-memory/" data-en="MCP Kit" data-zh="MCP 套件">MCP Kit</a>
+    <a href="/android-dp-converter/" data-en="Android DP" data-zh="DP 换算">Android DP</a>
+    <a href="https://blog.imuxuan.com/" target="_blank" rel="noopener" data-en="Tech Blog" data-zh="技术博客">Tech Blog</a>
+    <button id="themeToggle" class="icon-btn" onclick="toggleTheme()" title="Theme" aria-label="Toggle color theme">🌙</button>
+    <button id="langToggle" class="lang-btn" onclick="toggleLang()">中文</button>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <a href="/" data-en="Home" data-zh="首页">Home</a><span>/</span>
+  <a href="/kits/" data-en="Kits" data-zh="实战套件">Kits</a><span>/</span>
+  <span data-en="Android Architecture & GDE Audit" data-zh="Android 架构实战包与异步体检">Android Architecture &amp; GDE Audit</span>
+</div>
+
+<section class="hero">
+  <div class="trust-row" style="justify-content:flex-start;margin-bottom:12px">
+    <span class="trust-chip"><span class="trust-dot"></span><span data-en="Android GDE" data-zh="Google Android GDE">Android GDE</span></span>
+    <span class="trust-chip"><span class="trust-dot"></span><span data-en="10+ Years Mobile Architecture" data-zh="10 年无线架构沉淀">10+ Years Mobile Architecture</span></span>
+    <span class="trust-chip"><span class="trust-dot"></span><span data-en="Zero Employer IP" data-zh="100% 脱敏通用方法论">Zero Employer IP</span></span>
+  </div>
+  <h1 data-en="Android &amp; Cross-Platform High-Concurrency Arch Kit" data-zh="Android / 跨端高并发架构与端侧 AI 排障实战包">Android &amp; Cross-Platform High-Concurrency Arch Kit</h1>
+  <p data-en="Actionable engineering scripts and battle-tested playbooks for APK bloat governance, startup/ANR triage, Compose responsive dimens generation, and 2026 on-device AI quantization." data-zh="面向中高级无线工程师与团队 Tech Lead 的工程实战包：含 APK 体积/SO 冗余扫描脚本、Compose 多分辨率批量生成器、冷启动/ANR 排障手册与 2026 端侧 AI 量化矩阵。">Actionable engineering scripts and battle-tested playbooks for APK bloat governance, startup/ANR triage, Compose responsive dimens generation, and 2026 on-device AI quantization.</p>
+  <div class="btn-row" style="margin-top:18px">
+    <a class="btn" data-checkout="mbd_android_kit" data-track-cta="android_kit_cn" href="#" data-en="Get CN Edition (¥79 · WeChat/Alipay)" data-zh="获取国内实战包（¥79 · 微信/支付宝）">Get CN Edition (¥79 · WeChat/Alipay)</a>
+    <a class="btn btn-sec" data-checkout="creem_android_kit" data-track-cta="android_kit_global" href="#" data-en="Get Global Edition ($29 · Card/PayPal)" data-zh="获取海外版（$29 · 国际卡/PayPal）">Get Global Edition ($29 · Card/PayPal)</a>
+  </div>
+  <p style="font-size:12.5px;color:var(--muted2);margin-top:8px" data-en="Direct WeChat/Alipay &amp; Global checkout ready: pre-order via email instantly or 1-click checkout once payment links are live." data-zh="已直通微信/支付宝与海外支付预购，填链接即切换一键结算。">Direct WeChat/Alipay &amp; Global checkout ready: pre-order via email instantly or 1-click checkout once payment links are live.</p>
+</section>
+
+<div class="panel">
+  <h2 data-en="What Is Included in the Arch Kit (¥79 / $29)" data-zh="实战包核心交付物清单（¥79 / $29）">What Is Included in the Arch Kit (¥79 / $29)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th data-en="Asset" data-zh="交付组件">Asset</th>
+        <th data-en="Description" data-zh="核心解决的问题">Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>apk_bloat_auditor.py</code></td>
+        <td data-en="Zero-dependency APK/AAB analyzer: flags uncompressed PNGs, redundant multi-ABI .so files, and duplicate resource names with a prioritized Markdown slimming report." data-zh="零依赖 APK/AAB 瘦身扫描器：自动检出大体积未压缩 PNG、多 ABI 冗余 SO 与重复资源名，输出优先级瘦身报告。">Zero-dependency APK/AAB analyzer: flags uncompressed PNGs, redundant multi-ABI .so files, and duplicate resource names with a prioritized Markdown slimming report.</td>
+      </tr>
+      <tr>
+        <td><code>dimens_batch_generator.py</code></td>
+        <td data-en="Generates complete values-sw320dp..sw600dp XML resources and Jetpack Compose ResponsiveDimens.kt from a single JSON/XML baseline." data-zh="从基准 JSON/XML 一键批量生成 values-sw320dp 至 sw600dp 全套 XML 与 Jetpack Compose ResponsiveDimens.kt。">Generates complete values-sw320dp..sw600dp XML resources and Jetpack Compose ResponsiveDimens.kt from a single JSON/XML baseline.</td>
+      </tr>
+      <tr>
+        <td data-en="Startup, ANR &amp; Jank Triage Playbook" data-zh="《冷启动 / 主线程卡顿 / ANR 排障 SOP》">Startup, ANR &amp; Jank Triage Playbook</td>
+        <td data-en="Step-by-step Perfetto trace metric thresholds, main-thread lock contention checklists, and Baseline Profile verification." data-zh="Perfetto Trace 关键指标阈值清单、主线程锁竞争排查表与 Baseline Profile 验证步骤。">Step-by-step Perfetto trace metric thresholds, main-thread lock contention checklists, and Baseline Profile verification.</td>
+      </tr>
+      <tr>
+        <td data-en="2026 On-Device AI &amp; Cross-Platform Matrices" data-zh="《2026 端侧 AI 量化矩阵 &amp; 跨端 CTO 选型表》">2026 On-Device AI &amp; Cross-Platform Matrices</td>
+        <td data-en="LiteRT / MediaPipe / llama.cpp mobile quantization &amp; NPU compatibility matrix + KMP vs. Flutter vs. RN TCO comparison." data-zh="LiteRT / MediaPipe / llama.cpp 移动端量化与内存预算矩阵 + KMP / Flutter / RN 量化选型对比。">LiteRT / MediaPipe / llama.cpp mobile quantization &amp; NPU compatibility matrix + KMP vs. Flutter vs. RN TCO comparison.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="panel" id="gde-audit" style="border-left:4px solid var(--accent)">
+  <div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin-bottom:4px" data-en="Advisory · Limited Weekly Slots" data-zh="专家服务 · 每周限额 1–2 单">Advisory · Limited Weekly Slots</div>
+  <h2 data-en="GDE 48-Hour Async Architecture Audit (¥999 / $199)" data-zh="GDE 异步架构体检（试水 ¥999 / $199 · 48h 脱敏书面报告）">GDE 48-Hour Async Architecture Audit (¥999 / $199)</h2>
+  <p style="color:var(--muted)" data-en="Submit sanitized Perfetto traces, APK reports, or public/sanitized repo structure. Within 48 hours, receive a concrete bottleneck diagnosis and prioritized remediation roadmap (plus 30-min async Q&amp;A)." data-zh="提交脱敏后的 Perfetto Trace、APK 分析报告或公开/脱敏架构说明，48 小时内交付可落地的性能/包体/端侧 AI 瓶颈诊断书面报告与优先级改造路线图（含 1 次异步追问）。">Submit sanitized Perfetto traces, APK reports, or public/sanitized repo structure. Within 48 hours, receive a concrete bottleneck diagnosis and prioritized remediation roadmap (plus 30-min async Q&amp;A).</p>
+  <div style="background:var(--subtle);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--muted);margin:12px 0">
+    <strong style="color:var(--text)" data-en="Compliance &amp; Non-Compete Boundary:" data-zh="合规与非竞业边界声明：">Compliance &amp; Non-Compete Boundary:</strong>
+    <span data-en=" Strictly excludes mobility, ride-hailing, and fintech domains. All reviews use sanitized or public artifacts only." data-zh=" 严禁涉足出行、网约车及金融科技（Fintech）竞业领域；仅审阅脱敏材料或公开仓库，不提供驻场或按人天外包开发。"> Strictly excludes mobility, ride-hailing, and fintech domains. All reviews use sanitized or public artifacts only.</span>
+  </div>
+  <div class="btn-row">
+    <a class="btn" data-checkout="mbd_audit_cn" data-track-cta="audit_book_cn" href="#" data-en="Book CN Audit (¥999 · 48h Report)" data-zh="预约国内异步体检（¥999 · 48h 报告）">Book CN Audit (¥999 · 48h Report)</a>
+    <a class="btn btn-sec" data-checkout="creem_audit_en" data-track-cta="audit_book_global" href="#" data-en="Book Global Audit ($199)" data-zh="预约海外异步体检（$199）">Book Global Audit ($199)</a>
+  </div>
+</div>
+
+<footer>
+  <div>&copy; 2009-2026 <a href="https://imuxuan.com/">imuxuan.com</a> &middot; <a href="https://blog.imuxuan.com/">blog.imuxuan.com</a> &middot; <a href="/kits/">Kits</a> &middot; <a href="/about/">About</a> &middot; <a href="/privacy/">Privacy Policy</a></div>
+  <div><a href="https://beian.miit.gov.cn/" rel="external nofollow" target="_blank">京ICP备19033033号</a></div>
+</footer>
+</div>
+<script src="/assets/common.js?v=20261211"></script>
+<script src="/assets/checkout-config.js?v=20261211"></script>
+</body>
+</html>

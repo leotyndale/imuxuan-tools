@@ -43,9 +43,14 @@
     localStorage.setItem('imuxuan_tools_lang', next);
     applyLang(next);
   };
+  window.pushTrackEvent = function(eventName, params){
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(Object.assign({ event: eventName, page_path: window.location.pathname }, params || {}));
+  };
   window.copyText = function(text, btn){
     if (!text) return;
     navigator.clipboard.writeText(text).then(() => {
+      window.pushTrackEvent('tool_copy', { button_text: btn ? btn.textContent.trim() : '' });
       if (!btn) return;
       const orig = btn.textContent;
       btn.textContent = (window.getLang() === 'zh') ? '已复制' : 'Copied!';
@@ -87,6 +92,23 @@
       searchEl.value = '';
       window.filterHub();
       searchEl.blur();
+    }
+  });
+
+  document.addEventListener('click', e => {
+    const ctaEl = e.target.closest('[data-track-cta]');
+    if (ctaEl) {
+      window.pushTrackEvent('cta_click', {
+        cta_name: ctaEl.getAttribute('data-track-cta') || '',
+        target_url: ctaEl.getAttribute('href') || ''
+      });
+    }
+    const affEl = e.target.closest('a[rel*="sponsored"]');
+    if (affEl) {
+      window.pushTrackEvent('affiliate_click', {
+        affiliate_url: affEl.getAttribute('href') || '',
+        affiliate_label: (affEl.textContent || '').trim()
+      });
     }
   });
 
