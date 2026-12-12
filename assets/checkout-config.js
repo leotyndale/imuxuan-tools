@@ -11,8 +11,8 @@ window.IMUXUAN_CHECKOUT = {
   creem_mcp_kit: "",
   mbd_android_kit: "",
   creem_android_kit: "",
-  mbd_audit_cn: "",
-  creem_audit_en: ""
+  mbd_audit_cn: "https://me.imuxuan.com/audit/",
+  creem_audit_en: "https://me.imuxuan.com/audit/"
 };
 
 (function () {
@@ -39,13 +39,13 @@ window.IMUXUAN_CHECKOUT = {
     },
     mbd_audit_cn: {
       isZh: true,
-      subject: "[GDE 异步架构体检预约] 48h 脱敏诊断报告 (¥999)",
-      body: "您好李老师，我希望预约 GDE 异步架构体检（¥999，48小时脱敏报告）。\n\n项目类型（非出行/网约车/金融科技）：\n核心痛点（启动/卡顿/包体/端侧AI）：\n期望交付时间："
+      subject: "[B2B 异步架构审计预约] 72h 脱敏诊断报告 (¥6,999 / ¥9,999)",
+      body: "您好李老师，我希望预约 B2B 异步架构与端侧 AI 审计（72小时脱敏书面报告，¥6,999 / ¥9,999）。\n\n项目类型（非出行/网约车/导航/金融科技）：\n核心痛点（启动/卡顿/包体/端侧AI/AI安全合规）：\n期望交付时间："
     },
     creem_audit_en: {
       isZh: false,
-      subject: "[GDE Async Architecture Audit] 48h Triage Report ($199)",
-      body: "Hi Leo, I would like to book the 48h Async Architecture Audit ($199).\n\nProject scope (non-mobility/fintech):\nPrimary bottleneck:\nRepo/trace availability:"
+      subject: "[B2B Async Architecture Audit] 72h Diagnostic Report ($999 / $1,499)",
+      body: "Hi Leo, I would like to book the 72h B2B Async Architecture & On-Device AI Audit ($999 / $1,499).\n\nProject scope (non-mobility/navigation/fintech):\nPrimary bottleneck:\nRedacted artifact availability:"
     }
   };
 

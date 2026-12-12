@@ -109,16 +109,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 
 <div class="panel" id="gde-audit" style="border-left:4px solid var(--accent)">
-  <div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin-bottom:4px" data-en="Advisory · Limited Weekly Slots" data-zh="专家服务 · 每周限额 1–2 单">Advisory · Limited Weekly Slots</div>
-  <h2 data-en="GDE 48-Hour Async Architecture Audit (¥999 / $199)" data-zh="GDE 异步架构体检（试水 ¥999 / $199 · 48h 脱敏书面报告）">GDE 48-Hour Async Architecture Audit (¥999 / $199)</h2>
-  <p style="color:var(--muted)" data-en="Submit sanitized Perfetto traces, APK reports, or public/sanitized repo structure. Within 48 hours, receive a concrete bottleneck diagnosis and prioritized remediation roadmap (plus 1 async follow-up Q&amp;A round)." data-zh="提交脱敏后的 Perfetto Trace、APK 分析报告或公开/脱敏架构说明，48 小时内交付可落地的性能/包体/端侧 AI 瓶颈诊断书面报告与优先级改造路线图（含 1 次异步追问）。">Submit sanitized Perfetto traces, APK reports, or public/sanitized repo structure. Within 48 hours, receive a concrete bottleneck diagnosis and prioritized remediation roadmap (plus 1 async follow-up Q&amp;A round).</p>
+  <div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin-bottom:4px" data-en="B2B Advisory · Limited Weekly Slots" data-zh="B2B 专家服务 · 每周限额 1–2 单">B2B Advisory · Limited Weekly Slots</div>
+  <h2 data-en="72-Hour Async Architecture &amp; On-Device AI Audit ($999 / $1,499)" data-zh="移动端、跨端与端侧 AI 异步架构审计（$999 / $1,499 · ¥6,999 / ¥9,999）">72-Hour Async Architecture &amp; On-Device AI Audit ($999 / $1,499)</h2>
+  <p style="color:var(--muted)" data-en="Submit sanitized Perfetto traces, APK/AAB reports, or architecture briefs. Within 72 hours, receive a prioritized remediation roadmap covering mobile performance, on-device inference, and SAFE-MCP controls (clearance-first PayPal Invoice / Creem / Wire)." data-zh="面向非竞业研发团队：提交脱敏后的 Perfetto Trace、APK/AAB 报告或架构说明，72 小时内交付可落地的性能/包体/端侧 AI 与 AI Coding 合规改造路线图（先 12h 非竞业核验再结算，支持 PayPal Invoice / Creem / 电汇）。">Submit sanitized Perfetto traces, APK/AAB reports, or architecture briefs. Within 72 hours, receive a prioritized remediation roadmap covering mobile performance, on-device inference, and SAFE-MCP controls (clearance-first PayPal Invoice / Creem / Wire).</p>
   <div style="background:var(--subtle);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--muted);margin:12px 0">
     <strong style="color:var(--text)" data-en="Compliance &amp; Non-Compete Boundary:" data-zh="合规与非竞业边界声明：">Compliance &amp; Non-Compete Boundary:</strong>
-    <span data-en=" Strictly excludes mobility, ride-hailing, and fintech domains. All reviews use sanitized or public artifacts only." data-zh=" 严禁涉足出行、网约车及金融科技（Fintech）竞业领域；仅审阅脱敏材料或公开仓库，不提供驻场或按人天外包开发。"> Strictly excludes mobility, ride-hailing, and fintech domains. All reviews use sanitized or public artifacts only.</span>
+    <span data-en=" Strictly excludes mobility, ride-hailing, navigation, and fintech domains. All reviews use sanitized or public artifacts only." data-zh=" 严禁涉足出行、网约车、导航及金融科技（Fintech）竞业领域；仅审阅脱敏材料或公开仓库，不提供驻场或按人天外包开发。"> Strictly excludes mobility, ride-hailing, navigation, and fintech domains. All reviews use sanitized or public artifacts only.</span>
   </div>
   <div class="btn-row">
-    <a class="btn" data-checkout="mbd_audit_cn" data-track-cta="audit_book_cn" href="#" data-en="Book CN Audit (¥999 · 48h Report)" data-zh="预约国内异步体检（¥999 · 48h 报告）">Book CN Audit (¥999 · 48h Report)</a>
-    <a class="btn btn-sec" data-checkout="creem_audit_en" data-track-cta="audit_book_global" href="#" data-en="Book Global Audit ($199)" data-zh="预约海外异步体检（$199）">Book Global Audit ($199)</a>
+    <a class="btn" href="https://me.imuxuan.com/audit/" target="_blank" rel="noopener" data-track-cta="audit_book_b2b" data-en="View Full Audit Tiers &amp; Book ($999+) →" data-zh="查看完整审计档位与预约（¥6,999 / $999 起）→">View Full Audit Tiers &amp; Book ($999+) →</a>
   </div>
 </div>
 
@@ -162,7 +161,7 @@ document.getElementById('androidLeadForm').addEventListener('submit', function(e
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
     body: JSON.stringify({
       email: email,
-      product: 'SKU-2 Android Arch Kit (¥79/$29) / GDE 48h Async Audit (¥999/$199)',
+      product: 'SKU-2 Android Arch Kit (¥79/$29) / B2B 72h Async Audit ($999/$1,499 via me.imuxuan.com/audit/)',
       lang: zh ? 'zh' : 'en',
       page: window.location.href,
       _subject: subject,
