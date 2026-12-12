@@ -56,7 +56,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <a class="btn" data-checkout="mbd_android_kit" data-track-cta="android_kit_cn" href="#" data-en="Get CN Edition (¥79 · WeChat/Alipay)" data-zh="获取国内实战包（¥79 · 微信/支付宝）">Get CN Edition (¥79 · WeChat/Alipay)</a>
     <a class="btn btn-sec" data-checkout="creem_android_kit" data-track-cta="android_kit_global" href="#" data-en="Get Global Edition ($29 · Card / Apple Pay)" data-zh="获取海外版（$29 · 国际卡 / Apple Pay）">Get Global Edition ($29 · Card / Apple Pay)</a>
   </div>
-  <p style="font-size:12.5px;color:var(--muted2);margin-top:8px" data-en="Direct WeChat/Alipay &amp; Global checkout ready: pre-order via email instantly or 1-click checkout once payment links are live." data-zh="已直通微信/支付宝与海外支付预购，填链接即切换一键结算。">Direct WeChat/Alipay &amp; Global checkout ready: pre-order via email instantly or 1-click checkout once payment links are live.</p>
+  <p style="font-size:12.5px;color:var(--muted2);margin-top:8px" data-en="Checkout KYC in final review (1–3 days): click above or leave your email below to lock in early-bird pricing or reserve a GDE Audit slot." data-zh="收银通道最终审核中（预计 1–3 天开通）：点击按钮或在下方留邮箱，锁定早鸟价或预约本周 GDE 体检名额。">Checkout KYC in final review (1–3 days): click above or leave your email below to lock in early-bird pricing or reserve a GDE Audit slot.</p>
 </section>
 
 <div class="panel">
@@ -89,6 +89,25 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </table>
 </div>
 
+<div class="panel">
+  <h2 data-en="Real Output Preview: apk_bloat_auditor.py Report" data-zh="真实输出样例：apk_bloat_auditor.py 瘦身扫描报告">Real Output Preview: apk_bloat_auditor.py Report</h2>
+  <p style="color:var(--muted);font-size:13.5px;margin-top:0" data-en="Zero-dependency Python 3 scanner included in the kit. Run directly on any release .apk or .aab in CI to expose multi-ABI .so waste, oversized PNGs, and uncompressed ZIP_STORED assets." data-zh="套件内置零依赖 Python 3 扫描器，可直接接入 CI 扫描任意 .apk / .aab，一眼定位多 ABI 冗余 SO、超大未压缩 PNG 与重复资源。">Zero-dependency Python 3 scanner included in the kit. Run directly on any release .apk or .aab in CI to expose multi-ABI .so waste, oversized PNGs, and uncompressed ZIP_STORED assets.</p>
+  <pre style="background:var(--subtle);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:12.5px;line-height:1.55"><code>$ python3 tools/apk_bloat_auditor.py app-release.apk --png-threshold-kb 50
+
+# APK Bloat Audit Report — app-release.apk
+- Compressed Size: 68.42 MB | Uncompressed: 114.80 MB | Entries: 4,219
+
+## Size Breakdown by Category
+| Category   | Compressed | Share  | Actionable Hint |
+| Native SO  | 34.18 MB   | 50.0%  | [WARN] 3 ABIs bundled (arm64-v8a + armeabi-v7a + x86_64) |
+| Resources  | 16.90 MB   | 24.7%  | 14 PNGs &gt;= 50 KB (est. -6.4 MB via lossless WebP) |
+| DEX        | 11.25 MB   | 16.4%  | Check R8 fullMode + unused SDK transitive deps |
+
+## Top Priority Wins (Est. Immediate Saving: -18.7 MB / -27.3%)
+1. Split ABI / Drop x86_64 in Play AAB -&gt; saves 12.30 MB
+2. Convert 14 oversized PNGs (res/drawable-xxhdpi/bg_hero_*.png) to WebP -&gt; saves 6.40 MB</code></pre>
+</div>
+
 <div class="panel" id="gde-audit" style="border-left:4px solid var(--accent)">
   <div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin-bottom:4px" data-en="Advisory · Limited Weekly Slots" data-zh="专家服务 · 每周限额 1–2 单">Advisory · Limited Weekly Slots</div>
   <h2 data-en="GDE 48-Hour Async Architecture Audit (¥999 / $199)" data-zh="GDE 异步架构体检（试水 ¥999 / $199 · 48h 脱敏书面报告）">GDE 48-Hour Async Architecture Audit (¥999 / $199)</h2>
@@ -103,12 +122,71 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 </div>
 
+<div class="panel">
+  <h2 data-en="Reserve Early-Bird Kit or GDE Audit Slot" data-zh="留邮箱锁定早鸟价 / 预约 GDE 异步体检名额">Reserve Early-Bird Kit or GDE Audit Slot</h2>
+  <p style="color:var(--muted);font-size:13.5px;margin-top:0" data-en="Leave your email and select your interest. We send the direct payment link or audit intake template within 24 hours." data-zh="留下邮箱并选择意向，收银通道开通后第一时间发送直购链接或 GDE 体检脱敏提交模板（24h 内回复）。">Leave your email and select your interest. We send the direct payment link or audit intake template within 24 hours.</p>
+  <form id="androidLeadForm" class="row" style="align-items:end">
+    <div>
+      <label for="androidLeadEmail" data-en="Work or Personal Email" data-zh="常用邮箱">Work or Personal Email</label>
+      <input id="androidLeadEmail" type="email" required placeholder="lead@company.com">
+    </div>
+    <div>
+      <button type="submit" class="btn" style="width:100%;justify-content:center" data-en="Reserve Kit / Audit Slot" data-zh="提交预约（套件 / 体检）">Reserve Kit / Audit Slot</button>
+    </div>
+  </form>
+  <div id="leadMsg"></div>
+</div>
+
 <footer>
   <div>&copy; 2009-2026 <a href="https://imuxuan.com/">imuxuan.com</a> &middot; <a href="https://blog.imuxuan.com/">blog.imuxuan.com</a> &middot; <a href="/kits/">Kits</a> &middot; <a href="/about/">About</a> &middot; <a href="/privacy/">Privacy Policy</a></div>
   <div><a href="https://beian.miit.gov.cn/" rel="external nofollow" target="_blank">京ICP备19033033号</a></div>
 </footer>
 </div>
 <script src="/assets/common.js?v=20261211"></script>
-<script src="/assets/checkout-config.js?v=20261211"></script>
+<script src="/assets/checkout-config.js?v=20261212"></script>
+<script>
+document.getElementById('androidLeadForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  var email = (document.getElementById('androidLeadEmail').value || '').trim();
+  if (!email) return;
+  if (window.pushTrackEvent) window.pushTrackEvent('cta_click', { cta_name: 'android_waitlist_submit' });
+  var btn = this.querySelector('button[type="submit"]');
+  var msg = document.getElementById('leadMsg');
+  var zh = window.getLang && window.getLang() === 'zh';
+  var subject = '[Android Arch Kit / GDE Audit Inquiry]';
+  btn.disabled = true;
+  msg.className = 'ok';
+  msg.textContent = zh ? '正在提交预约...' : 'Submitting your request...';
+  fetch('https://formsubmit.co/ajax/leotyndale@gmail.com', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({
+      email: email,
+      product: 'SKU-2 Android Arch Kit (¥79/$29) / GDE 48h Async Audit (¥999/$199)',
+      lang: zh ? 'zh' : 'en',
+      page: window.location.href,
+      _subject: subject,
+      _captcha: 'false'
+    })
+  }).then(function(r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function() {
+    msg.className = 'ok';
+    msg.innerHTML = zh
+      ? '预约已实时送达！我们将向 <strong>' + email.replace(/</g, '&lt;') + '</strong> 发送直购链接或 GDE 体检脱敏提交模板。'
+      : 'Saved! We will email the direct checkout link or GDE Audit intake template to <strong>' + email.replace(/</g, '&lt;') + '</strong>.';
+    document.getElementById('androidLeadEmail').value = '';
+  }).catch(function() {
+    var body = encodeURIComponent('Hi Leo,\n\nI am interested in the Android Arch Kit / GDE Async Audit. Email: ' + email);
+    msg.className = 'ok';
+    msg.innerHTML = zh
+      ? '网络提交受限，请直接 <a href="mailto:leotyndale@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + body + '">点此发邮件预约</a>，或发信至 <code>leotyndale@gmail.com</code>。'
+      : 'Network blocked form submission. <a href="mailto:leotyndale@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + body + '">Click here to email directly</a> or write to <code>leotyndale@gmail.com</code>.';
+  }).finally(function() {
+    btn.disabled = false;
+  });
+});
+</script>
 </body>
 </html>

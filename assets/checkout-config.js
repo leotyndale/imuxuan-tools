@@ -18,26 +18,32 @@ window.IMUXUAN_CHECKOUT = {
 (function () {
   var FALLBACK_META = {
     mbd_mcp_kit: {
-      subject: "[Preorder CN] Local-First AI Coding Privacy & MCP Kit (¥69)",
-      body: "Hi Leo, I want to purchase the Local-First AI Coding Privacy & MCP Kit (¥69 via WeChat/Alipay). Please send the checkout link or archive."
+      isZh: true,
+      subject: "[国内版早鸟预约] Local-First AI Coding 隐私脱敏与 MCP 套件 (¥69)",
+      body: "您好李老师，我想购买 Local-First AI Coding 隐私脱敏与 MCP 套件（国内版 ¥69，微信/支付宝）。通道过审后请发直购链接给我。"
     },
     creem_mcp_kit: {
+      isZh: false,
       subject: "[Preorder Global] Local-First AI Coding Privacy & MCP Kit ($19)",
-      body: "Hi Leo, I want to purchase the Local-First AI Coding Privacy & MCP Kit ($19). Please send the checkout link."
+      body: "Hi Leo, I want to purchase the Local-First AI Coding Privacy & MCP Kit ($19). Please send the checkout link once live."
     },
     mbd_android_kit: {
-      subject: "[Preorder CN] Android & Cross-Platform High-Concurrency Arch Kit (¥79)",
-      body: "Hi Leo, I want to purchase the Android & Cross-Platform Architecture Kit (¥79 via WeChat/Alipay). Please send the checkout link."
+      isZh: true,
+      subject: "[国内版早鸟预约] Android / 跨端高并发架构与端侧 AI 实战包 (¥79)",
+      body: "您好李老师，我想购买 Android / 跨端高并发架构实战包（国内版 ¥79，微信/支付宝）。通道过审后请发直购链接给我。"
     },
     creem_android_kit: {
+      isZh: false,
       subject: "[Preorder Global] Android & Cross-Platform High-Concurrency Arch Kit ($29)",
-      body: "Hi Leo, I want to purchase the Android & Cross-Platform Architecture Kit ($29). Please send the checkout link."
+      body: "Hi Leo, I want to purchase the Android & Cross-Platform Architecture Kit ($29). Please send the checkout link once live."
     },
     mbd_audit_cn: {
+      isZh: true,
       subject: "[GDE 异步架构体检预约] 48h 脱敏诊断报告 (¥999)",
       body: "您好李老师，我希望预约 GDE 异步架构体检（¥999，48小时脱敏报告）。\n\n项目类型（非出行/网约车/金融科技）：\n核心痛点（启动/卡顿/包体/端侧AI）：\n期望交付时间："
     },
     creem_audit_en: {
+      isZh: false,
       subject: "[GDE Async Architecture Audit] 48h Triage Report ($199)",
       body: "Hi Leo, I would like to book the 48h Async Architecture Audit ($199).\n\nProject scope (non-mobility/fintech):\nPrimary bottleneck:\nRepo/trace availability:"
     }
@@ -77,7 +83,7 @@ window.IMUXUAN_CHECKOUT = {
 
       if (!el.dataset.checkoutBound) {
         el.dataset.checkoutBound = "1";
-        el.addEventListener("click", function () {
+        el.addEventListener("click", function (ev) {
           var liveUrl = (cfg[key] || "").trim();
           pushTrack({
             event: "checkout_click",
@@ -85,6 +91,23 @@ window.IMUXUAN_CHECKOUT = {
             is_fallback: !liveUrl,
             page_path: window.location.pathname
           });
+          if (!liveUrl) {
+            var leadForm = document.getElementById("mcpLeadForm") || document.getElementById("androidLeadForm");
+            if (leadForm) {
+              ev.preventDefault();
+              leadForm.scrollIntoView({ behavior: "smooth", block: "center" });
+              var input = leadForm.querySelector("input[type='email']");
+              if (input) input.focus();
+              var msgBox = document.getElementById("leadMsg");
+              if (msgBox) {
+                var zh = meta.isZh || (window.getLang && window.getLang() === "zh");
+                msgBox.className = "ok";
+                msgBox.innerHTML = zh
+                  ? "收银通道审核中（预计 1–3 天内开通微信/支付宝与国际卡直付）。请在上方留下邮箱，开通第一时间发送直购链接与早鸟立减；也可直接发邮件至 <code>leotyndale@gmail.com</code>。"
+                  : "Direct checkout is in final KYC review (expected live in 1–3 days). Leave your email above to get the instant checkout link &amp; early-bird price, or email <code>leotyndale@gmail.com</code>.";
+              }
+            }
+          }
         });
       }
     });
