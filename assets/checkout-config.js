@@ -1,6 +1,10 @@
 /* Single-source-of-truth checkout links for Imuxuan DevTools Kits & GDE Advisory.
- * Fill in the 6 URLs below after creating the products on Mianbaoduo (CN) and Creem.io (Global).
+ * Fill in the 6 URLs below after Mianbaoduo creator approval & Creem live KYC activation.
  * Empty strings automatically degrade to a pre-filled direct order/waitlist email link.
+ * Ready Creem Live product links (uncomment once Sumsub KYC activates Live Payments):
+ *   creem_mcp_kit:     "https://www.creem.io/payment/prod_7P1FtRZLQ4ezkMGv8mWigA"
+ *   creem_android_kit: "https://www.creem.io/payment/prod_4wztcFkFouTiqfp55WTdEK"
+ *   creem_audit_en:    "https://www.creem.io/payment/prod_1T1cSxXM6FS6QzoLWiLmbB"
  */
 window.IMUXUAN_CHECKOUT = {
   mbd_mcp_kit: "",
